@@ -7,6 +7,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TeamKEK_v2", "TeamKEK_v2\Te
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Calendar_App_MVP", "Calendar_App_MVP\Calendar_App_MVP.csproj", "{8BEB68D0-6D05-433D-9508-6D66AF2FA0D5}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Team_KEK", "..\Team_KEK\Team_KEK\Team_KEK.csproj", "{F21EC02D-D371-4F01-8841-ACB8DAC2F16D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{8BEB68D0-6D05-433D-9508-6D66AF2FA0D5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8BEB68D0-6D05-433D-9508-6D66AF2FA0D5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8BEB68D0-6D05-433D-9508-6D66AF2FA0D5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F21EC02D-D371-4F01-8841-ACB8DAC2F16D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F21EC02D-D371-4F01-8841-ACB8DAC2F16D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F21EC02D-D371-4F01-8841-ACB8DAC2F16D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F21EC02D-D371-4F01-8841-ACB8DAC2F16D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
