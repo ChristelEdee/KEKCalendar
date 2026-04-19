@@ -1,0 +1,139 @@
+﻿using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using Calendar;
+
+namespace Calendar_App_MVP
+{
+    /// <summary>
+    /// Interaction logic for MainWindow.xaml
+    /// </summary>
+    public partial class MainWindow : Window
+    {
+        public Color backgroundColor = Colors.CornflowerBlue;
+        public Brush textColor = Brushes.DarkBlue;
+        public Brush btnColor = Brushes.CornflowerBlue;
+
+        public MainWindow()
+        {
+            InitializeComponent();
+
+            backgroundGradient.GradientStops[1].Color = backgroundColor;
+
+            foreach (Button btn in menu.Children)
+            {
+                btn.Background = btnColor;
+                btn.BorderBrush = textColor;
+            }
+
+            titleTxtB.Foreground = textColor;
+            stackTxt.Foreground = textColor;
+
+        }
+
+        private void blueThemeBtn_Click(object sender, RoutedEventArgs e)
+        {
+            //"Refreshing" the buttons:
+            foreach (Button btn in colorThemesGrid.Children)
+                btn.BorderBrush = Brushes.Transparent;
+
+            //Make the clicked button appear selected:
+            blueThemeBtn.BorderBrush = Brushes.White;
+
+            //Changing main background color:
+            backgroundGradient.GradientStops[1].Color = Colors.CornflowerBlue;
+
+            //Changing font colors:
+            titleTxtB.Foreground = Brushes.DarkBlue;
+            stackTxt.Foreground = Brushes.DarkBlue;
+
+            //Changing button styles:
+            existantCalendarBtn.Background = Brushes.CornflowerBlue;
+            existantCalendarBtn.BorderBrush = Brushes.DarkBlue;
+            newCalendarBtn.Background = Brushes.CornflowerBlue;
+            newCalendarBtn.BorderBrush = Brushes.DarkBlue;
+
+
+            //Updating fields:
+            backgroundColor = Colors.CornflowerBlue;
+            textColor = Brushes.DarkBlue;
+            btnColor = Brushes.CornflowerBlue;
+        }
+
+        private void greenThemeBtn_Click(object sender, RoutedEventArgs e)
+        {
+            //"Refreshing" the buttons:
+            foreach (Button btn in colorThemesGrid.Children)
+                btn.BorderBrush = Brushes.Transparent;
+
+            //Make the clicked button appear selected:
+            greenThemeBtn.BorderBrush = Brushes.White;
+
+            //Changing main background color:
+            backgroundGradient.GradientStops[1].Color = Colors.LawnGreen;
+
+            //Changing font colors:
+            titleTxtB.Foreground = Brushes.DarkGreen;
+            stackTxt.Foreground = Brushes.DarkGreen;
+
+            //Changing button styles:
+            existantCalendarBtn.Background = Brushes.Green;
+            existantCalendarBtn.BorderBrush = Brushes.DarkGreen;
+            newCalendarBtn.Background = Brushes.Green;
+            newCalendarBtn.BorderBrush = Brushes.DarkGreen;
+        }
+
+        private void purpleThemeBtn_Click(object sender, RoutedEventArgs e)
+        {
+            //"Refreshing" the buttons:
+            foreach (Button btn in colorThemesGrid.Children)
+                btn.BorderBrush = Brushes.Transparent;
+
+            //Make the clicked button appear selected:
+            purpleThemeBtn.BorderBrush = Brushes.White;
+
+            //Changing main background color:
+            backgroundGradient.GradientStops[1].Color = Colors.BlueViolet;
+
+            //Changing font colors:
+            titleTxtB.Foreground = Brushes.DarkOrchid;
+            stackTxt.Foreground = Brushes.DarkOrchid;
+
+            //Changing button styles:
+            existantCalendarBtn.Background = Brushes.BlueViolet;
+            existantCalendarBtn.BorderBrush = Brushes.DarkOrchid;
+            newCalendarBtn.Background = Brushes.BlueViolet;
+            newCalendarBtn.BorderBrush = Brushes.DarkOrchid;
+        }
+
+        private void darkThemeBtn_Click(object sender, RoutedEventArgs e)
+        {
+            //"Refreshing" the buttons:
+            foreach (Button btn in colorThemesGrid.Children)
+                btn.BorderBrush = Brushes.Transparent;
+
+            //Make the clicked button appear selected:
+            darkThemeBtn.BorderBrush = Brushes.White;
+
+            //Changing main background color:
+            backgroundGradient.GradientStops[1].Color = Colors.Black;
+
+            //Changing font colors:
+            titleTxtB.Foreground = Brushes.Black;
+            stackTxt.Foreground = Brushes.Black;
+
+            //Changing button styles:
+            existantCalendarBtn.Background = Brushes.Black;
+            existantCalendarBtn.BorderBrush = Brushes.White;
+            newCalendarBtn.Background = Brushes.Black;
+            newCalendarBtn.BorderBrush = Brushes.White;
+        }
+    }
+}

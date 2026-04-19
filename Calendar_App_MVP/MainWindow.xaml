@@ -6,7 +6,41 @@
         xmlns:local="clr-namespace:Calendar_App_MVP"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
 
+    <Window.Background>
+        <LinearGradientBrush x:Name="backgroundGradient" EndPoint="0.5,1" StartPoint="0.5,0">
+            <GradientStop Color="White" Offset="0"/>
+            <GradientStop Color="CornflowerBlue" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Background>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="250"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Name="titleTxtB" Grid.Row="0" Margin="10" TextAlignment="Center" FontSize="40" Background="WhiteSmoke" FontWeight="ExtraBlack" Foreground="DarkBlue">MY CALENDAR</TextBlock>
+
+        <Grid x:Name="colorThemesGrid" Grid.Row="1" HorizontalAlignment="Right">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Button Name="blueThemeBtn" Margin="10" Grid.Column="0" Height="17" Width="17" Background="CornflowerBlue" BorderBrush="White" BorderThickness="2" Click="blueThemeBtn_Click"></Button>
+            <Button Name="greenThemeBtn" Margin="10" Grid.Column="1" Height="17" Width="17" Background="LawnGreen" BorderBrush="Transparent" BorderThickness="2" Click="greenThemeBtn_Click"></Button>
+            <Button Name="purpleThemeBtn" Margin="10" Grid.Column="2" Height="17" Width="17" Background="BlueViolet" BorderBrush="Transparent" BorderThickness="2" Click="purpleThemeBtn_Click"></Button>
+            <Button Name="redThemeBtn" Margin="10" Grid.Column="3" Height="17" Width="17" Background="Red" BorderBrush="Transparent" BorderThickness="2" Click="redThemeBtn_Click"></Button>
+        </Grid>
+
+        <StackPanel x:Name="menu" Grid.Row="2" HorizontalAlignment="Center" Margin="10" Background="White">
+            <TextBlock Name="stackTxt" Margin="15,15,15,30" FontSize="20" FontWeight="Bold" Foreground="DarkBlue">What would you like to do?</TextBlock>
+            <Button Name="existantCalendarBtn" Margin="10" Padding="5" Background="CornflowerBlue" Foreground="White" FontSize="15" FontWeight="SemiBold" BorderBrush="DarkBlue" BorderThickness="2">Use Existant Calendar</Button>
+            <Button Name="newCalendarBtn" Margin="10" Padding="5" Background="CornflowerBlue" Foreground="White" FontSize="15" FontWeight="SemiBold" BorderBrush="DarkBlue" BorderThickness="2">Create New Calendar</Button>
+        </StackPanel>
     </Grid>
 </Window>
