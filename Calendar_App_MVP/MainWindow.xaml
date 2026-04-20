@@ -31,15 +31,15 @@
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
 
-            <Button Name="blueThemeBtn" Margin="10" Grid.Column="0" Height="17" Width="17" Background="CornflowerBlue" BorderBrush="White" BorderThickness="2" Click="blueThemeBtn_Click"></Button>
-            <Button Name="greenThemeBtn" Margin="10" Grid.Column="1" Height="17" Width="17" Background="LawnGreen" BorderBrush="Transparent" BorderThickness="2" Click="greenThemeBtn_Click"></Button>
+            <Button Name="blueThemeBtn" Margin="10" Grid.Column="0" Height="17" Width="17" Background="CornflowerBlue" BorderBrush="Transparent" BorderThickness="2" Click="blueThemeBtn_Click"></Button>
+            <Button Name="greenThemeBtn" Margin="10" Grid.Column="1" Height="17" Width="17" Background="Green" BorderBrush="Transparent" BorderThickness="2" Click="greenThemeBtn_Click"></Button>
             <Button Name="purpleThemeBtn" Margin="10" Grid.Column="2" Height="17" Width="17" Background="BlueViolet" BorderBrush="Transparent" BorderThickness="2" Click="purpleThemeBtn_Click"></Button>
             <Button Name="redThemeBtn" Margin="10" Grid.Column="3" Height="17" Width="17" Background="Red" BorderBrush="Transparent" BorderThickness="2" Click="redThemeBtn_Click"></Button>
         </Grid>
 
         <StackPanel x:Name="menu" Grid.Row="2" HorizontalAlignment="Center" Margin="10" Background="White">
             <TextBlock Name="stackTxt" Margin="15,15,15,30" FontSize="20" FontWeight="Bold" Foreground="DarkBlue">What would you like to do?</TextBlock>
-            <Button Name="existantCalendarBtn" Margin="10" Padding="5" Background="CornflowerBlue" Foreground="White" FontSize="15" FontWeight="SemiBold" BorderBrush="DarkBlue" BorderThickness="2">Use Existant Calendar</Button>
+            <Button Name="existantCalendarBtn" Margin="10" Padding="5" Background="CornflowerBlue" Foreground="White" FontSize="15" FontWeight="SemiBold" BorderBrush="DarkBlue" BorderThickness="2" Click="existantCalendarBtn_Click">Use Existant Calendar</Button>
             <Button Name="newCalendarBtn" Margin="10" Padding="5" Background="CornflowerBlue" Foreground="White" FontSize="15" FontWeight="SemiBold" BorderBrush="DarkBlue" BorderThickness="2">Create New Calendar</Button>
         </StackPanel>
     </Grid>

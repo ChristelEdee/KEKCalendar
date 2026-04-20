@@ -17,38 +17,43 @@ namespace Calendar_App_MVP
     /// </summary>
     public partial class MainWindow : Window
     {
-        public Color backgroundColor = Colors.CornflowerBlue;
-        public Brush textColor = Brushes.DarkBlue;
-        public Brush btnColor = Brushes.CornflowerBlue;
+
 
         public MainWindow()
         {
             InitializeComponent();
 
-            backgroundGradient.GradientStops[1].Color = backgroundColor;
+            // Keeping the color theme (in case of change in other windows) everytime this window opens:
+            backgroundGradient.GradientStops[1].Color = ColorThemeManager.backgroundColor;
 
             foreach (var child in menu.Children)
             {
                 if(child is Button btn)
                 {
-                    btn.Background = btnColor;
-                    btn.BorderBrush = textColor;
+                    btn.Background = ColorThemeManager.btnColor;
+                    btn.BorderBrush = ColorThemeManager.textColor;
                 }
            
             }
 
-            titleTxtB.Foreground = textColor;
-            stackTxt.Foreground = textColor;
+            titleTxtB.Foreground = ColorThemeManager.textColor;
+            stackTxt.Foreground = ColorThemeManager.textColor;
 
         }
 
 
         private void blueThemeBtn_Click(object sender, RoutedEventArgs e)
         {
-            //"Refreshing" the buttons:
+            //"Refreshing" the selected button:
             foreach (Button btn in colorThemesGrid.Children)
-                btn.BorderBrush = Brushes.Transparent;
-
+            {
+                if (btn.BorderBrush != Brushes.Transparent)
+                {
+                    btn.BorderBrush = Brushes.Transparent;
+                    break;
+                }
+            }
+              
             //Make the clicked button appear selected:
             blueThemeBtn.BorderBrush = Brushes.White;
 
@@ -67,22 +72,28 @@ namespace Calendar_App_MVP
 
 
             //Updating fields:
-            backgroundColor = Colors.CornflowerBlue;
-            textColor = Brushes.DarkBlue;
-            btnColor = Brushes.CornflowerBlue;
+            ColorThemeManager.backgroundColor = Colors.CornflowerBlue;
+            ColorThemeManager.textColor = Brushes.DarkBlue;
+            ColorThemeManager.btnColor = Brushes.CornflowerBlue;
         }
 
         private void greenThemeBtn_Click(object sender, RoutedEventArgs e)
         {
-            //"Refreshing" the buttons:
+            //"Refreshing" the selected button:
             foreach (Button btn in colorThemesGrid.Children)
-                btn.BorderBrush = Brushes.Transparent;
+            {
+                if (btn.BorderBrush != Brushes.Transparent)
+                {
+                    btn.BorderBrush = Brushes.Transparent;
+                    break;
+                }
+            }
 
             //Make the clicked button appear selected:
             greenThemeBtn.BorderBrush = Brushes.White;
 
             //Changing main background color:
-            backgroundGradient.GradientStops[1].Color = Colors.LawnGreen;
+            backgroundGradient.GradientStops[1].Color = Colors.Green;
 
             //Changing font colors:
             titleTxtB.Foreground = Brushes.DarkGreen;
@@ -95,16 +106,22 @@ namespace Calendar_App_MVP
             newCalendarBtn.BorderBrush = Brushes.DarkGreen;
 
             //Updating fields:
-            backgroundColor = Colors.LawnGreen;
-            textColor = Brushes.DarkGreen;
-            btnColor = Brushes.Green;
+            ColorThemeManager.backgroundColor = Colors.Green;
+            ColorThemeManager.textColor = Brushes.DarkGreen;
+            ColorThemeManager.btnColor = Brushes.Green;
         }
 
         private void purpleThemeBtn_Click(object sender, RoutedEventArgs e)
         {
-            //"Refreshing" the buttons:
+            //"Refreshing" the selected button:
             foreach (Button btn in colorThemesGrid.Children)
-                btn.BorderBrush = Brushes.Transparent;
+            {
+                if (btn.BorderBrush != Brushes.Transparent)
+                {
+                    btn.BorderBrush = Brushes.Transparent;
+                    break;
+                }
+            }
 
             //Make the clicked button appear selected:
             purpleThemeBtn.BorderBrush = Brushes.White;
@@ -123,16 +140,22 @@ namespace Calendar_App_MVP
             newCalendarBtn.BorderBrush = Brushes.DarkOrchid;
 
             //Updating fields:
-            backgroundColor = Colors.BlueViolet;
-            textColor = Brushes.DarkOrchid;
-            btnColor = Brushes.BlueViolet;
+            ColorThemeManager.backgroundColor = Colors.BlueViolet;
+            ColorThemeManager.textColor = Brushes.DarkOrchid;
+            ColorThemeManager.btnColor = Brushes.BlueViolet;
         }
 
         private void redThemeBtn_Click(object sender, RoutedEventArgs e)
         {
-            //"Refreshing" the buttons:
+            //"Refreshing" the selected button:
             foreach (Button btn in colorThemesGrid.Children)
-                btn.BorderBrush = Brushes.Transparent;
+            {
+                if (btn.BorderBrush != Brushes.Transparent)
+                {
+                    btn.BorderBrush = Brushes.Transparent;
+                    break;
+                }
+            }
 
             //Make the clicked button appear selected:
             redThemeBtn.BorderBrush = Brushes.White;
@@ -151,9 +174,16 @@ namespace Calendar_App_MVP
             newCalendarBtn.BorderBrush = Brushes.DarkRed;
 
             //Updating fields:
-            backgroundColor = Colors.IndianRed;
-            textColor = Brushes.DarkRed;
-            btnColor = Brushes.Red;
+            ColorThemeManager.backgroundColor = Colors.IndianRed;
+            ColorThemeManager.textColor = Brushes.DarkRed;
+            ColorThemeManager.btnColor = Brushes.Red;
+        }
+
+        private void existantCalendarBtn_Click(object sender, RoutedEventArgs e)
+        {
+            ExistantCalendar existantCalendarWindow = new ExistantCalendar();
+            this.Close();
+            existantCalendarWindow.Show();
         }
     }
 }
