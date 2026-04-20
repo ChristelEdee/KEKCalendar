@@ -361,3 +361,19 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+TestCalendarApp/output_test.Calendar
+TestCalendarApp/output_test_categories.cats
+TestCalendarApp/output_test_events.evts
+
+CalendarApp/_site
+CalendarApp/api
+CalendarApp/articles
+
+Calendar_App_MVP/log.txt
+Calendar_App_MVP/index.md
+TeamKEK_v2/log.txt
+
+.vshistory/
+Calendar_App_MVP/.vshistory/
+TeamKEK_v2/.vshistory/
