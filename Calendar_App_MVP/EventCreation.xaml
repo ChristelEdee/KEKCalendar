@@ -1,0 +1,77 @@
+﻿<Window x:Class="Calendar_App_MVP.EventCreation"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Calendar_App_MVP"
+        mc:Ignorable="d"
+        Title="EventCreation" Height="450" Width="800">
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="White" Offset="0"/>
+            <GradientStop Color="MidnightBlue" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Background>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="25"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Border Background="CornflowerBlue" Grid.ColumnSpan="3"></Border>
+        <StackPanel Orientation="Horizontal" Grid.Row="0">
+            <Button Content="Event" HorizontalAlignment="Left" FontSize="15" Foreground="White">
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0,1" EndPoint="0,0">
+                        <GradientStop Color="Cyan" Offset="-0.2"/>
+                        <GradientStop Color="Transparent" Offset="1"/>
+                    </LinearGradientBrush>
+                </Button.Background>
+            </Button>
+            <Button Content="Category" HorizontalAlignment="Left" FontSize="15" Background="Transparent" Foreground="White"></Button>
+        </StackPanel>
+        <TextBlock Grid.Row="0" Grid.Column="1" HorizontalAlignment="Center" Text="Event Creation" VerticalAlignment="Center" Foreground="White" FontWeight="Bold" FontSize="20"></TextBlock>
+        <Button Content="X" HorizontalAlignment="Right" FontSize="15" Background="Transparent" Grid.Column="3" Foreground="White"></Button>
+
+        <Border Grid.Row="1" Grid.Column="1" Background="CornflowerBlue" CornerRadius="30" Margin="10">
+            <Border.Effect>
+                <DropShadowEffect Color="Aqua" ShadowDepth="0" BlurRadius="30"/>
+            </Border.Effect>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Id" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="Aqua" FontSize="20"></TextBlock>
+                <TextBox Name="idInput" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Enter ID here" Width="200" Margin="0,15,0,0"></TextBox>
+
+                <TextBlock Text="Start Date Time" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="Aqua" FontSize="20"></TextBlock>
+                <TextBox Name="startDateTimeInput" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Enter startDateTime here" Width="200" Margin="0,15,0,0"></TextBox>
+
+                <TextBlock Text="Duration In Minutes" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="Aqua" FontSize="20"></TextBlock>
+                <TextBox Name="durationInMinutesInput" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Enter durationInMinutes here" Width="200" Margin="0,15,0,0"></TextBox>
+
+                <TextBlock Text="Details" Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="Aqua" FontSize="20"></TextBlock>
+                <TextBox Name="detailsInput" Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Enter details here" Width="200" Margin="0,15,0,0"></TextBox>
+
+                <TextBlock Text="Category" Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="Aqua" FontSize="20"></TextBlock>
+                <ComboBox Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,15,0,0"></ComboBox>
+
+                <Button Grid.Row="6" HorizontalAlignment="Center" VerticalAlignment="Top" Content="Add To Calendar" Width="100"></Button>
+                <Button Grid.Row="6" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Cancel event" Width="100"></Button>
+            </Grid>
+        </Border>
+
+        
+
+
+    </Grid>
+</Window>
