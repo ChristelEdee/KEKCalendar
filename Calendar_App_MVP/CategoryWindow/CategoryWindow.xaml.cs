@@ -48,10 +48,9 @@ namespace Calendar_App_MVP.CategoryWindow
         // Event Handlers
         private void EventsButton_Click(object sender, RoutedEventArgs e)
         {
-            
-            //EventsWindow eventsWindow = new EventsWindow(hc);
+            //EventCreation eventCreation = new EventCreation(hc);
             //this.Close();
-            //eventsWindow.Show();
+            //eventCreation.Show();
         }
 
         private void CategoryDescription_TextChanged(object sender, TextChangedEventArgs e)

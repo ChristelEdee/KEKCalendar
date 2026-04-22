@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -29,8 +30,23 @@ namespace Calendar_App_MVP.CategoryWindow
             if (string.IsNullOrWhiteSpace(description))
             {
                 _view.ShowError("Please enter a category description.");
-                return;
             }
+
+            List<Category> categories = _hc.categories.GetCategoriesList();
+
+            bool descIsInvalid = false;
+
+            foreach (Category category in categories)
+            {
+                if (category.Description == description)
+                {
+                    descIsInvalid = true;
+                    break;
+                }
+            }
+
+            if (descIsInvalid)
+                _view.ShowError($"That category description already exists!");
 
             Category.CategoryType type;
             switch (typeIndex)
