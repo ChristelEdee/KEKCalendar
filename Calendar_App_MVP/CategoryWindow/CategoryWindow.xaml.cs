@@ -14,7 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-namespace Calendar_App_MVP.CategoryWindow
+namespace Calendar_App_MVP
 {
     /// <summary>
     /// Interaction logic for CategoryWindow.xaml
@@ -26,22 +26,50 @@ namespace Calendar_App_MVP.CategoryWindow
 
         public CategoryWindow(HomeCalendar hc)
         {
-            _hc = hc; // store it for the toggle button event handler
             InitializeComponent();
+
+            //Handling the color theming
+            backgroundGradient.GradientStops[1].Color = ColorThemeManager.backgroundColor;
+
+            windowTitle.Foreground = ColorThemeManager.textColor;
+
+            CategoriesButton.Background = ColorThemeManager.btnColor;
+            CategoriesButton.BorderBrush = ColorThemeManager.textColor;
+
+            EventsButton.Background = ColorThemeManager.btnColor;
+            EventsButton.BorderBrush = ColorThemeManager.textColor;
+
+            foreach(var child in categoriesFormGrid.Children)
+            {
+                if(child is Label lbl)
+                {
+                    lbl.Foreground = ColorThemeManager.textColor;
+                }
+            }
+
+            AddCategoryButton.Background = ColorThemeManager.btnColor;
+            AddCategoryButton.BorderBrush= ColorThemeManager.textColor;
+
+            MessageBlock.Foreground = ColorThemeManager.textColor;
+
+
+            _hc = hc; // store it for the toggle button event handler      
             _presenter = new CategoryWindowPresenter(this, hc);
         }
 
         // Category Window View Interface Implementation
         public void ShowError(string message)
         {
+            MessageBlock.Visibility = Visibility.Visible;
             MessageBlock.Text = message;
-            MessageBlock.Foreground = System.Windows.Media.Brushes.Red;
+            MessageBlock.Foreground = Brushes.Black;
         }
 
         public void ShowMessage(string message)
         {
+            MessageBlock.Visibility = Visibility.Visible;
             MessageBlock.Text = message;
-            MessageBlock.Foreground = Brushes.DarkGreen;
+            MessageBlock.Foreground = Brushes.Black;
             CategoryDescription.Clear();
         }
 
@@ -64,6 +92,189 @@ namespace Calendar_App_MVP.CategoryWindow
             string description = CategoryDescription.Text;
             int typeIndex = CategoryTypeComboBox.SelectedIndex;
             _presenter.AddCategory(description, typeIndex);
+        }
+
+        private void blueThemeBtn_Click(object sender, RoutedEventArgs e)
+        {
+            //"Refreshing" the selected button:
+            foreach (Button btn in colorThemesGrid.Children)
+            {
+                if (btn.BorderBrush != Brushes.Transparent)
+                {
+                    btn.BorderBrush = Brushes.Transparent;
+                    break;
+                }
+            }
+
+            //Make the clicked button appear selected:
+            blueThemeBtn.BorderBrush = Brushes.White;
+
+            //Changing main background color:
+            backgroundGradient.GradientStops[1].Color = Colors.CornflowerBlue;
+
+            //Changing font colors:
+            windowTitle.Foreground = Brushes.DarkBlue;
+
+            foreach (var child in categoriesFormGrid.Children)
+            {
+                if (child is Label lbl)
+                {
+                    lbl.Foreground = Brushes.DarkBlue;
+                }
+            }
+
+            //Changing button styles:
+            CategoriesButton.Background = Brushes.CornflowerBlue;
+            CategoriesButton.BorderBrush = Brushes.DarkBlue;
+
+            EventsButton.Background = Brushes.CornflowerBlue;
+            EventsButton.BorderBrush = Brushes.DarkBlue;
+
+            AddCategoryButton.Background = Brushes.CornflowerBlue;
+            AddCategoryButton.BorderBrush = Brushes.DarkBlue;
+
+
+            //Updating fields:
+            ColorThemeManager.backgroundColor = Colors.CornflowerBlue;
+            ColorThemeManager.textColor = Brushes.DarkBlue;
+            ColorThemeManager.btnColor = Brushes.CornflowerBlue;
+        }
+
+        private void greenThemeBtn_Click(object sender, RoutedEventArgs e)
+        {
+            //"Refreshing" the selected button:
+            foreach (Button btn in colorThemesGrid.Children)
+            {
+                if (btn.BorderBrush != Brushes.Transparent)
+                {
+                    btn.BorderBrush = Brushes.Transparent;
+                    break;
+                }
+            }
+
+            //Make the clicked button appear selected:
+            greenThemeBtn.BorderBrush = Brushes.White;
+
+            //Changing main background color:
+            backgroundGradient.GradientStops[1].Color = Colors.Green;
+
+            //Changing font colors:
+            windowTitle.Foreground = Brushes.DarkGreen;
+
+            foreach (var child in categoriesFormGrid.Children)
+            {
+                if (child is Label lbl)
+                {
+                    lbl.Foreground = Brushes.DarkGreen;
+                }
+            }
+
+            //Changing button styles:
+            CategoriesButton.Background = Brushes.Green;
+            CategoriesButton.BorderBrush = Brushes.DarkGreen;
+
+            EventsButton.Background = Brushes.Green;
+            EventsButton.BorderBrush = Brushes.DarkGreen;
+
+            AddCategoryButton.Background = Brushes.Green;
+            AddCategoryButton.BorderBrush = Brushes.DarkGreen;
+
+            //Updating fields:
+            ColorThemeManager.backgroundColor = Colors.Green;
+            ColorThemeManager.textColor = Brushes.DarkGreen;
+            ColorThemeManager.btnColor = Brushes.Green;
+        }
+
+        private void purpleThemeBtn_Click(object sender, RoutedEventArgs e)
+        {
+            //"Refreshing" the selected button:
+            foreach (Button btn in colorThemesGrid.Children)
+            {
+                if (btn.BorderBrush != Brushes.Transparent)
+                {
+                    btn.BorderBrush = Brushes.Transparent;
+                    break;
+                }
+            }
+
+            //Make the clicked button appear selected:
+            purpleThemeBtn.BorderBrush = Brushes.White;
+
+            //Changing main background color:
+            backgroundGradient.GradientStops[1].Color = Colors.BlueViolet;
+
+            //Changing font colors:
+            windowTitle.Foreground = Brushes.DarkOrchid;
+
+            foreach (var child in categoriesFormGrid.Children)
+            {
+                if (child is Label lbl)
+                {
+                    lbl.Foreground = Brushes.DarkOrchid;
+                }
+            }
+
+            //Changing button styles:
+            CategoriesButton.Background = Brushes.BlueViolet;
+            CategoriesButton.BorderBrush = Brushes.DarkOrchid;
+
+            EventsButton.Background = Brushes.BlueViolet;
+            EventsButton.BorderBrush = Brushes.DarkOrchid;
+
+            AddCategoryButton.Background = Brushes.BlueViolet;
+            AddCategoryButton.BorderBrush = Brushes.DarkOrchid;
+
+
+            //Updating fields:
+            ColorThemeManager.backgroundColor = Colors.BlueViolet;
+            ColorThemeManager.textColor = Brushes.DarkOrchid;
+            ColorThemeManager.btnColor = Brushes.BlueViolet;
+        }
+
+        private void redThemeBtn_Click(object sender, RoutedEventArgs e)
+        {
+            //"Refreshing" the selected button:
+            foreach (Button btn in colorThemesGrid.Children)
+            {
+                if (btn.BorderBrush != Brushes.Transparent)
+                {
+                    btn.BorderBrush = Brushes.Transparent;
+                    break;
+                }
+            }
+
+            //Make the clicked button appear selected:
+            redThemeBtn.BorderBrush = Brushes.White;
+
+            //Changing main background color:
+            backgroundGradient.GradientStops[1].Color = Colors.IndianRed;
+
+            //Changing font colors:
+            windowTitle.Foreground = Brushes.DarkRed;
+
+            foreach (var child in categoriesFormGrid.Children)
+            {
+                if (child is Label lbl)
+                {
+                    lbl.Foreground = Brushes.DarkRed;
+                }
+            }
+
+            //Changing button styles:
+            CategoriesButton.Background = Brushes.Red;
+            CategoriesButton.BorderBrush = Brushes.DarkRed;
+
+            EventsButton.Background = Brushes.Red;
+            EventsButton.BorderBrush = Brushes.DarkRed;
+
+            AddCategoryButton.Background = Brushes.Red;
+            AddCategoryButton.BorderBrush = Brushes.DarkRed;
+
+
+            //Updating fields:
+            ColorThemeManager.backgroundColor = Colors.IndianRed;
+            ColorThemeManager.textColor = Brushes.DarkRed;
+            ColorThemeManager.btnColor = Brushes.Red;
         }
 
     }

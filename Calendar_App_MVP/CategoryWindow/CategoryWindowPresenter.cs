@@ -6,7 +6,7 @@ using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Calendar_App_MVP.CategoryWindow
+namespace Calendar_App_MVP
 {
     class CategoryWindowPresenter
     {
