@@ -1,5 +1,7 @@
 ﻿using Calendar;
+using Calendar_App_MVP;
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -21,6 +23,7 @@ namespace Calendar_App_MVP
     public partial class ExistantCalendar : Window, MainWindowViewInterface
     {
         private readonly MainWindowPresenter presenter;
+
         public ExistantCalendar()
         {
             InitializeComponent();
@@ -40,6 +43,7 @@ namespace Calendar_App_MVP
                     tB.Foreground = ColorThemeManager.textColor;
             }
 
+
             //The presenter:
             presenter = new MainWindowPresenter(this);
 
@@ -58,9 +62,7 @@ namespace Calendar_App_MVP
         {
             //EventsWindow eventsWindow = new EventsWindow(hc);
             //this.Close();
-            //eventsWindow.Show();
-
-           
+            //eventsWindow.Show();      
         }
 
         private void previousBtn_Click(object sender, RoutedEventArgs e)
