@@ -54,6 +54,15 @@ namespace Calendar_App_MVP
             errorMessage.Text = message;
         }
 
+        public void GoToEventsWindow(HomeCalendar hc)
+        {
+            //EventsWindow eventsWindow = new EventsWindow(hc);
+            //this.Close();
+            //eventsWindow.Show();
+
+           
+        }
+
         private void previousBtn_Click(object sender, RoutedEventArgs e)
         {
             MainWindow main = new MainWindow();

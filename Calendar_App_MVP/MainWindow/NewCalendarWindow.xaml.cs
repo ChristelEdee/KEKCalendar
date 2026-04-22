@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Calendar;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -51,6 +52,13 @@ namespace Calendar_App_MVP
         public void ShowError(string message)
         {
             errorMessage.Text = message;
+        }
+
+        public void GoToEventsWindow(HomeCalendar hc)
+        {
+            //EventsWindow eventsWindow = new EventsWindow(hc);
+            //this.Close();
+            //eventsWindow.Show();
         }
 
         private void previousBtn_Click(object sender, RoutedEventArgs e)
