@@ -29,7 +29,10 @@ namespace Calendar_App_MVP
             string database = $"{folderName}\\{databaseName}.db";
 
             if (File.Exists(database))
+            {
                 hc = new HomeCalendar(database, false);
+                view.GoToEventsWindow(hc);
+            }
             else
                 view.ShowError("File does not exist!");
 
@@ -43,6 +46,8 @@ namespace Calendar_App_MVP
 
             string database = $"{folderName}\\{databaseName}.db";
             hc = new HomeCalendar(database, true);
+            view.GoToEventsWindow(hc);
         }
+
     }
 }
