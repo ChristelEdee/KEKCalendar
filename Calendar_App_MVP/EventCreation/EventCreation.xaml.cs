@@ -24,11 +24,11 @@ namespace Calendar_App_MVP .EventCreation
         private readonly EventCreationPresenter _presenter;
         private readonly HomeCalendar _calendar;
 
-        public EventCreation(HomeCalendar calendar)
+        public EventCreation(HomeCalendar calendar, MainWindowPresenter presenter)
         {
             _calendar = calendar;
             InitializeComponent();
-            _presenter = new EventCreationPresenter(this, calendar);
+            _presenter = presenter.CreateEventsPresenter(this);
         }
         public void ShowError(string message)
         {
