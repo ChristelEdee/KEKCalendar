@@ -24,9 +24,12 @@ namespace Calendar_App_MVP
         private readonly CategoryWindowPresenter _presenter;
         private readonly HomeCalendar _hc;
 
-        public CategoryWindow(HomeCalendar hc)
+        public CategoryWindow(HomeCalendar hc, MainWindowPresenter presenter)
         {
+            
+            _hc = hc;
             InitializeComponent();
+            _presenter = presenter.CreateCategoryPresenter(this);
 
             //Handling the color theming
             backgroundGradient.GradientStops[1].Color = ColorThemeManager.backgroundColor;
@@ -52,9 +55,6 @@ namespace Calendar_App_MVP
 
             MessageBlock.Foreground = ColorThemeManager.textColor;
 
-
-            _hc = hc; // store it for the toggle button event handler      
-            _presenter = new CategoryWindowPresenter(this, hc);
         }
 
         // Category Window View Interface Implementation
