@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using Calendar;
 
 
-namespace Calendar_App_MVP.EventCreation
+namespace Calendar_App_MVP
 {
     class EventCreationPresenter
     {
