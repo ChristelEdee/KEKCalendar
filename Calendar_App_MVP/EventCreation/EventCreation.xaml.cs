@@ -62,5 +62,14 @@ namespace Calendar_App_MVP .EventCreation
             int category = 1; // temporary , will be replaced by a ComboBox in the future
             _presenter.AddEvent(startDateTime,duration,details,category);
         }
+        private void CancelButton_Click(object sender, RoutedEventArgs e)
+        {
+            startDateTimeInput.Text = "";
+            durationInMinutesInput.Text = "";
+            detailsInput.Text = "";
+            categorySelect.SelectedIndex = -1;
+
+            MessageDisplay.Text = "";
+        }
     }
 }
