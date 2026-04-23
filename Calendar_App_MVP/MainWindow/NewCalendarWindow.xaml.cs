@@ -78,5 +78,14 @@ namespace Calendar_App_MVP
             }
 
         }
+
+
+        //public void OpenEventsWindow()
+        //{
+        //    EventsWindow eventsWindow = new EventsWindow(presenter);
+        //    this.Close();
+        //    eventsWindow.Show(); 
+
+        //}
     }
 }

@@ -34,6 +34,7 @@ namespace Calendar_App_MVP
             {
                 hc = new HomeCalendar(database, false);
                 databasePath = database;
+                view.OpenEventsWindow();
             }
             else
                 view.ShowError("File does not exist!");
@@ -55,5 +56,14 @@ namespace Calendar_App_MVP
             hc = new HomeCalendar(database, true);
         }
 
+        //public EventsWindowPresenter CreateEventsPresenter(EventViewInterface view)
+        //{
+        //    return new EventsWindowPresenter(view, hc);
+        //}
+
+        public CategoryWindowPresenter CreateCategoryPresenter(CategoryWindowViewInterface view)
+        {
+            return new CategoryWindowPresenter(view, hc);
+        }
     }
 }
