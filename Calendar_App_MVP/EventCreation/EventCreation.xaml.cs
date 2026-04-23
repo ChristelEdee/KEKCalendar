@@ -42,10 +42,18 @@ namespace Calendar_App_MVP .EventCreation
         }
         private void AddEventButton_click(object sender, RoutedEventArgs e)
         {
-            int id = int.Parse(idInput.Text);
-            DateTime startDateTime = DateTime.Parse(startDateTimeInput.Text);
-            double Duration = double.Parse(durationInMinutesInput.Text);
+            if (!DateTime.TryParse(startDateTimeInput.Text, out DateTime startDateTime))
+            {
+                ShowError("Start date time must be a valid date time."); return;
+            }
+            if (!double.TryParse(durationInMinutesInput.Text, out double duration))
+            {
+                ShowError("Duration must be a valid number."); return;
+            }
+            
             String details = detailsInput.Text;
+            int category = 1; // temporary , will be replaced by a ComboBox in the future
+            _presenter.AddEvent(startDateTime,duration,details,category);
         }
     }
 }

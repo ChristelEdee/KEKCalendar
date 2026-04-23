@@ -50,25 +50,23 @@
                     <RowDefinition/>
                     <RowDefinition/>
                 </Grid.RowDefinitions>
-                <TextBlock Text="Id" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="Aqua" FontSize="20"></TextBlock>
-                <TextBox Name="idInput" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Enter ID here" Width="200" Margin="0,15,0,0"></TextBox>
 
-                <TextBlock Text="Start Date Time" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="Aqua" FontSize="20"></TextBlock>
-                <TextBox Name="startDateTimeInput" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Enter startDateTime here" Width="200" Margin="0,15,0,0"></TextBox>
+                <TextBlock Text="Start Date Time" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="Aqua" FontSize="20"></TextBlock>
+                <TextBox Name="startDateTimeInput" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Enter startDateTime here" Width="200" Margin="0,15,0,0"></TextBox>
 
-                <TextBlock Text="Duration In Minutes" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="Aqua" FontSize="20"></TextBlock>
-                <TextBox Name="durationInMinutesInput" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Enter durationInMinutes here" Width="200" Margin="0,15,0,0"></TextBox>
+                <TextBlock Text="Duration In Minutes" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="Aqua" FontSize="20"></TextBlock>
+                <TextBox Name="durationInMinutesInput" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Enter durationInMinutes here" Width="200" Margin="0,15,0,0"></TextBox>
 
-                <TextBlock Text="Details" Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="Aqua" FontSize="20"></TextBlock>
-                <TextBox Name="detailsInput" Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Enter details here" Width="200" Margin="0,15,0,0"></TextBox>
+                <TextBlock Text="Details" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="Aqua" FontSize="20"></TextBlock>
+                <TextBox Name="detailsInput" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Enter details here" Width="200" Margin="0,15,0,0"></TextBox>
 
-                <TextBlock Text="Category" Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="Aqua" FontSize="20"></TextBlock>
-                <ComboBox Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,15,0,0"></ComboBox>
+                <TextBlock Text="Category" Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="Aqua" FontSize="20"></TextBlock>
+                <ComboBox x:Name="categorySelect" Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,15,0,0"></ComboBox>
 
-                <Button Grid.Row="6" HorizontalAlignment="Center" VerticalAlignment="Top" Content="Add To Calendar" Width="100"></Button>
-                <Button Grid.Row="6" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Cancel event" Width="100"></Button>
+                <Button Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Top" Content="Add To Calendar" Width="100"></Button>
+                <Button Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Cancel event" Width="100"></Button>
 
-                <TextBlock x:Name="MessageDisplay" HorizontalAlignment="Center" VerticalAlignment="Bottom" Grid.Row="6">AAAA</TextBlock>
+                <TextBlock x:Name="MessageDisplay" HorizontalAlignment="Center" VerticalAlignment="Top" Grid.Row="5"></TextBlock>
             </Grid>
         </Border>
     </Grid>

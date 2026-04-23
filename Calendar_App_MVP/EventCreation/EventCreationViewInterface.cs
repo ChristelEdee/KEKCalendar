@@ -8,6 +8,7 @@ namespace Calendar_App_MVP.EventCreation
 {
     internal interface EventCreationViewInterface
     {
-        
+        void ShowError(string message);
+        void ShowMessage(string message);
     }
 }
