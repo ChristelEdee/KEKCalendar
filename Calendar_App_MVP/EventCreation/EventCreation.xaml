@@ -32,7 +32,7 @@
                     </LinearGradientBrush>
                 </Button.Background>
             </Button>
-            <Button Content="Category" HorizontalAlignment="Left" FontSize="15" Background="Transparent" Foreground="White"></Button>
+            <Button Content="Category" HorizontalAlignment="Left" FontSize="15" Background="Transparent" Foreground="White" Click="CategoryButton_Click"></Button>
         </StackPanel>
         <TextBlock Grid.Row="0" Grid.Column="1" HorizontalAlignment="Center" Text="Event Creation" VerticalAlignment="Center" Foreground="White" FontWeight="Bold" FontSize="20"></TextBlock>
         <Button Content="X" HorizontalAlignment="Right" FontSize="15" Background="Transparent" Grid.Column="3" Foreground="White"></Button>
@@ -63,8 +63,8 @@
                 <TextBlock Text="Category" Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="Aqua" FontSize="20"></TextBlock>
                 <ComboBox x:Name="categorySelect" Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,15,0,0"></ComboBox>
 
-                <Button Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Top" Content="Add To Calendar" Width="100"></Button>
-                <Button Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Cancel event" Width="100"></Button>
+                <Button Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Top" Content="Add To Calendar" Width="100" Click="AddEventButton_Click"></Button>
+                <Button Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Cancel event" Width="100" Click="CancelEventButton_Click"></Button>
 
                 <TextBlock x:Name="MessageDisplay" HorizontalAlignment="Center" VerticalAlignment="Top" Grid.Row="5"></TextBlock>
             </Grid>

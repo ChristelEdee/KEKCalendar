@@ -47,7 +47,7 @@ namespace Calendar_App_MVP .EventCreation
             //this.Close();
             //categoryWindow.Show();
         }
-        private void AddEventButton_click(object sender, RoutedEventArgs e)
+        private void AddEventButton_Click(object sender, RoutedEventArgs e)
         {
             if (!DateTime.TryParse(startDateTimeInput.Text, out DateTime startDateTime))
             {
