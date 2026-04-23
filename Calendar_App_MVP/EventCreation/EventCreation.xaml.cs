@@ -14,19 +14,18 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using Calendar;
 
-namespace Calendar_App_MVP .EventCreation
+namespace Calendar_App_MVP
 {
     /// <summary>
     /// Interaction logic for EventCreation.xaml
     /// </summary>
-    public partial class EventCreation : Window, EventCreationViewInterface
+    partial class EventCreation : Window, EventCreationViewInterface
     {
         private readonly EventCreationPresenter _presenter;
         private readonly HomeCalendar _calendar;
 
-        public EventCreation(HomeCalendar calendar, MainWindowPresenter presenter)
+        internal EventCreation(MainWindowPresenter presenter)
         {
-            _calendar = calendar;
             InitializeComponent();
             _presenter = presenter.CreateEventsPresenter(this);
         }
@@ -62,7 +61,7 @@ namespace Calendar_App_MVP .EventCreation
             int category = 1; // temporary , will be replaced by a ComboBox in the future
             _presenter.AddEvent(startDateTime,duration,details,category);
         }
-        private void CancelButton_Click(object sender, RoutedEventArgs e)
+        private void CancelEventButton_Click(object sender, RoutedEventArgs e)
         {
             startDateTimeInput.Text = "";
             durationInMinutesInput.Text = "";

@@ -16,9 +16,10 @@ namespace Calendar_App_MVP
     /// Interaction logic for MainWindow.xaml
     /// </summary>
     /// 
-    public partial class MainWindow : Window
+    public partial class MainWindow : Window, MainWindowViewInterface
     {
 
+        private MainWindowPresenter presenter;
 
         public MainWindow()
         {
@@ -27,8 +28,11 @@ namespace Calendar_App_MVP
             // Keeping the color theme (in case of change in other windows) everytime this window opens:
             backgroundGradient.GradientStops[1].Color = ColorThemeManager.backgroundColor;
 
-            foreach (var child in menu.Children)
+            foreach (var child in stckPannel.Children)
             {
+                if (child is TextBlock block)
+                    block.Foreground = ColorThemeManager.textColor;
+
                 if(child is Button btn)
                 {
                     btn.Background = ColorThemeManager.btnColor;
@@ -38,8 +42,28 @@ namespace Calendar_App_MVP
             }
 
             titleTxtB.Foreground = ColorThemeManager.textColor;
-            stackTxt.Foreground = ColorThemeManager.textColor;
 
+            presenter = new MainWindowPresenter(this);
+        }
+
+        /// <summary>
+        /// Displays an error message to the user when an invalid input is provided.
+        /// </summary>
+        /// <param name="message">The error message to be displayed.</param>
+        public void ShowError(string message)
+        {
+            errorMessage.Text = message;
+        }
+
+
+        /// <summary>
+        /// Opens the Event creation window.
+        /// </summary>
+        public void OpenEventsWindow()
+        {
+            EventCreation eventWindow = new EventCreation(presenter);
+            eventWindow.Show();
+            this.Close();
         }
 
 
@@ -61,16 +85,20 @@ namespace Calendar_App_MVP
             //Changing main background color:
             backgroundGradient.GradientStops[1].Color = Colors.CornflowerBlue;
 
-            //Changing font colors:
+            //Changing font colors and buttons:
             titleTxtB.Foreground = Brushes.DarkBlue;
-            stackTxt.Foreground = Brushes.DarkBlue;
 
-            //Changing button styles:
-            existantCalendarBtn.Background = Brushes.CornflowerBlue;
-            existantCalendarBtn.BorderBrush = Brushes.DarkBlue;
-            newCalendarBtn.Background = Brushes.CornflowerBlue;
-            newCalendarBtn.BorderBrush = Brushes.DarkBlue;
+            foreach(var child in stckPannel.Children)
+            {
+                if (child is TextBlock txt)
+                    txt.Foreground = Brushes.DarkBlue;
 
+                if (child is Button btn)
+                {
+                    btn.Background = Brushes.CornflowerBlue;
+                    btn.BorderBrush = Brushes.DarkBlue;
+                }
+            }
 
             //Updating fields:
             ColorThemeManager.backgroundColor = Colors.CornflowerBlue;
@@ -96,15 +124,20 @@ namespace Calendar_App_MVP
             //Changing main background color:
             backgroundGradient.GradientStops[1].Color = Colors.Green;
 
-            //Changing font colors:
+            //Changing font colors and buttons:
             titleTxtB.Foreground = Brushes.DarkGreen;
-            stackTxt.Foreground = Brushes.DarkGreen;
 
-            //Changing button styles:
-            existantCalendarBtn.Background = Brushes.Green;
-            existantCalendarBtn.BorderBrush = Brushes.DarkGreen;
-            newCalendarBtn.Background = Brushes.Green;
-            newCalendarBtn.BorderBrush = Brushes.DarkGreen;
+            foreach (var child in stckPannel.Children)
+            {
+                if (child is TextBlock txt)
+                    txt.Foreground = Brushes.DarkGreen;
+
+                if (child is Button btn)
+                {
+                    btn.Background = Brushes.Green;
+                    btn.BorderBrush = Brushes.DarkGreen;
+                }
+            }
 
             //Updating fields:
             ColorThemeManager.backgroundColor = Colors.Green;
@@ -132,13 +165,18 @@ namespace Calendar_App_MVP
 
             //Changing font colors:
             titleTxtB.Foreground = Brushes.DarkOrchid;
-            stackTxt.Foreground = Brushes.DarkOrchid;
 
-            //Changing button styles:
-            existantCalendarBtn.Background = Brushes.BlueViolet;
-            existantCalendarBtn.BorderBrush = Brushes.DarkOrchid;
-            newCalendarBtn.Background = Brushes.BlueViolet;
-            newCalendarBtn.BorderBrush = Brushes.DarkOrchid;
+            foreach (var child in stckPannel.Children)
+            {
+                if (child is TextBlock txt)
+                    txt.Foreground = Brushes.DarkOrchid;
+
+                if (child is Button btn)
+                {
+                    btn.Background = Brushes.BlueViolet;
+                    btn.BorderBrush = Brushes.DarkOrchid;
+                }
+            }
 
             //Updating fields:
             ColorThemeManager.backgroundColor = Colors.BlueViolet;
@@ -164,15 +202,20 @@ namespace Calendar_App_MVP
             //Changing main background color:
             backgroundGradient.GradientStops[1].Color = Colors.IndianRed;
 
-            //Changing font colors:
+            //Changing font colors and buttons:
             titleTxtB.Foreground = Brushes.DarkRed;
-            stackTxt.Foreground = Brushes.DarkRed;
 
-            //Changing button styles:
-            existantCalendarBtn.Background = Brushes.Red;
-            existantCalendarBtn.BorderBrush = Brushes.DarkRed;
-            newCalendarBtn.Background = Brushes.Red;
-            newCalendarBtn.BorderBrush = Brushes.DarkRed;
+            foreach (var child in stckPannel.Children)
+            {
+                if (child is TextBlock txt)
+                    txt.Foreground = Brushes.DarkRed;
+
+                if (child is Button btn)
+                {
+                    btn.Background = Brushes.Red;
+                    btn.BorderBrush = Brushes.DarkRed;
+                }
+            }
 
             //Updating fields:
             ColorThemeManager.backgroundColor = Colors.IndianRed;
@@ -180,18 +223,15 @@ namespace Calendar_App_MVP
             ColorThemeManager.btnColor = Brushes.Red;
         }
 
-        private void existantCalendarBtn_Click(object sender, RoutedEventArgs e)
+        private void submitBtn_Click(object sender, RoutedEventArgs e)
         {
-            ExistantCalendar existantCalendarWindow = new ExistantCalendar();
-            this.Close();
-            existantCalendarWindow.Show();
-        }
-
-        private void newCalendarBtn_Click(object sender, RoutedEventArgs e)
-        {
-            NewCalendarWindow newCalendarWindow = new NewCalendarWindow();
-            this.Close();
-            newCalendarWindow.Show();
+            //Making sure that the user actually enters something:
+            if (folderInput.Text.Length == 0 || fileInput.Text.Length == 0)
+            {
+                ShowError("You must provide a folder and file name.");
+            }
+            else
+                presenter.LoadOrCreateCalendar(folderInput.Text, fileInput.Text);
         }
     }
 }
