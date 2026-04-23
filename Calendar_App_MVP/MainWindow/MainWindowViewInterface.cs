@@ -10,7 +10,5 @@ namespace Calendar_App_MVP
     public interface MainWindowViewInterface
     {
         void ShowError(string msg);
-
-        void GoToEventsWindow(HomeCalendar hc);
     }
 }

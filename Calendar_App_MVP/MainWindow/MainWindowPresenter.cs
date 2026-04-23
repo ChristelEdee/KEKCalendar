@@ -14,6 +14,8 @@ namespace Calendar_App_MVP
         private readonly MainWindowViewInterface view;
         private HomeCalendar? hc;
 
+        public string databasePath = "";
+
         public MainWindowPresenter(MainWindowViewInterface v)
         {
             view = v;
@@ -31,13 +33,19 @@ namespace Calendar_App_MVP
             if (File.Exists(database))
             {
                 hc = new HomeCalendar(database, false);
-                view.GoToEventsWindow(hc);
+                databasePath = database;
+                view.OpenEventsWindow();
             }
             else
                 view.ShowError("File does not exist!");
 
         }
 
+        /// <summary>
+        /// Handles the creation of a new calendar.
+        /// </summary>
+        /// <param name="folderName">The provided folder name.</param>
+        /// <param name="databaseName">The provided file name.</param>
         public void CreateNewCalendar(string folderName, string databaseName)
         {
             //Creating the provided folder if it doesn't exist:
@@ -46,8 +54,16 @@ namespace Calendar_App_MVP
 
             string database = $"{folderName}\\{databaseName}.db";
             hc = new HomeCalendar(database, true);
-            view.GoToEventsWindow(hc);
         }
 
+        //public EventsWindowPresenter CreateEventsPresenter(EventViewInterface view)
+        //{
+        //    return new EventsWindowPresenter(view, hc);
+        //}
+
+        public CategoryWindowPresenter CreateCategoryPresenter(CategoryWindowViewInterface view)
+        {
+            return new CategoryWindowPresenter(view, hc);
+        }
     }
 }
