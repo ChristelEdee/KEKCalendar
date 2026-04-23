@@ -40,6 +40,13 @@ namespace Calendar_App_MVP .EventCreation
             MessageDisplay.Text = message;
             MessageDisplay.Foreground = Brushes.Green;
         }
+        // event handlers
+        private void CategoryButton_Click(object sender, RoutedEventArgs e)
+        {
+            //CategoryWindow categoryWindow = new CategoryWindow(_calendar);
+            //this.Close();
+            //categoryWindow.Show();
+        }
         private void AddEventButton_click(object sender, RoutedEventArgs e)
         {
             if (!DateTime.TryParse(startDateTimeInput.Text, out DateTime startDateTime))
