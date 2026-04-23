@@ -76,7 +76,7 @@ namespace Calendar_App_MVP
         // Event Handlers
         private void EventsButton_Click(object sender, RoutedEventArgs e)
         {
-            
+
             //EventsWindow eventsWindow = new EventsWindow(hc);
             //this.Close();
             //eventsWindow.Show();
