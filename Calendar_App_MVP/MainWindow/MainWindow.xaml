@@ -37,10 +37,31 @@
             <Button Name="redThemeBtn" Margin="10" Grid.Column="3" Height="17" Width="17" Background="Red" BorderBrush="Transparent" BorderThickness="2" Click="redThemeBtn_Click"></Button>
         </Grid>
 
-        <StackPanel x:Name="menu" Grid.Row="2" HorizontalAlignment="Center" Margin="10" Background="White">
-            <TextBlock Name="stackTxt" Margin="15,15,15,30" FontSize="20" FontWeight="Bold" Foreground="DarkBlue">What would you like to do?</TextBlock>
-            <Button Name="existantCalendarBtn" Margin="10" Padding="5" Background="CornflowerBlue" Foreground="White" FontSize="15" FontWeight="SemiBold" BorderBrush="DarkBlue" BorderThickness="2" Click="existantCalendarBtn_Click">Use Existant Calendar</Button>
-            <Button Name="newCalendarBtn" Margin="10" Padding="5" Background="CornflowerBlue" Foreground="White" FontSize="15" FontWeight="SemiBold" BorderBrush="DarkBlue" BorderThickness="2" Click="newCalendarBtn_Click">Create New Calendar</Button>
+        <StackPanel Name="stckPannel" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Name="pageTitle" FontSize="35" HorizontalAlignment="Center" Margin="10" FontWeight="Bold">WELCOME!!!</TextBlock>
+            <TextBlock HorizontalAlignment="Center" FontWeight="Bold" Margin="10">Enter a folder and file name:</TextBlock>
+
+            <Grid Margin="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Margin="10" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Center" FontWeight="Bold">Folder Name:</TextBlock>
+                <TextBox Name="folderInput" Margin="10" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Top" Width="150"></TextBox>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" HorizontalAlignment="Center" FontWeight="Bold">File Name:</TextBlock>
+                <TextBox Name="fileInput" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Top" Width="150"></TextBox>
+            </Grid>
+
+            <TextBlock Name="errorMessage" HorizontalAlignment="Center" Foreground="White" FontWeight="Bold"></TextBlock>
+            <Button Name="submitBtn" Margin="10" BorderThickness="2" FontWeight="SemiBold" Foreground="White" Click="submitBtn_Click">Submit</Button>
+
         </StackPanel>
     </Grid>
 </Window>

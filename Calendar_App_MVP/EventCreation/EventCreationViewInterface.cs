@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Calendar_App_MVP.EventCreation
+namespace Calendar_App_MVP
 {
     internal interface EventCreationViewInterface
     {

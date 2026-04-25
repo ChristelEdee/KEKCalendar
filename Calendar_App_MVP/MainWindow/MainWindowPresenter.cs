@@ -15,46 +15,36 @@ namespace Calendar_App_MVP
         private readonly MainWindowViewInterface view;
         private HomeCalendar? hc;
 
-        public string databasePath = "";
-
         public MainWindowPresenter(MainWindowViewInterface v)
         {
             view = v;
         }
 
         /// <summary>
-        /// Handles the loading up of an existant calendar.
+        /// Handles the creation or loading of a Home Calendar.
         /// </summary>
         /// <param name="folderName">The provided folder name.</param>
-        /// <param name="databaseName">The provided file name.</param>
-        public void LoadExistantCalendar(string folderName, string databaseName)
+        /// <param name="databaseName">The provided database file name.</param>
+        public void LoadOrCreateCalendar(string folderName, string databaseName)
         {
             string database = $"{folderName}\\{databaseName}.db";
 
+            //If the file exists, we will load the calendar:
             if (File.Exists(database))
             {
                 hc = new HomeCalendar(database, false);
-                databasePath = database;
-                view.OpenEventsWindow();
             }
+
+            //If the file does not exist, we will create a new calendar:
             else
-                view.ShowError("File does not exist!");
+            {
+                if (!Directory.Exists(folderName))
+                    Directory.CreateDirectory(folderName);
 
-        }
+                hc = new HomeCalendar(database, true);
+            }
 
-        /// <summary>
-        /// Handles the creation of a new calendar.
-        /// </summary>
-        /// <param name="folderName">The provided folder name.</param>
-        /// <param name="databaseName">The provided file name.</param>
-        public void CreateNewCalendar(string folderName, string databaseName)
-        {
-            //Creating the provided folder if it doesn't exist:
-            if (!Directory.Exists(folderName))
-                Directory.CreateDirectory(folderName);
-
-            string database = $"{folderName}\\{databaseName}.db";
-            hc = new HomeCalendar(database, true);
+            view.OpenEventsWindow();
         }
 
         public EventCreationPresenter CreateEventsPresenter(EventCreationViewInterface view)
