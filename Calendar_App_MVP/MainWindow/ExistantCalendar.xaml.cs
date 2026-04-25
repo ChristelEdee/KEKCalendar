@@ -58,13 +58,6 @@ namespace Calendar_App_MVP
             errorMessage.Text = message;
         }
 
-        public void GoToEventsWindow(HomeCalendar hc)
-        {
-            //EventsWindow eventsWindow = new EventsWindow(hc);
-            //this.Close();
-            //eventsWindow.Show();      
-        }
-
         private void previousBtn_Click(object sender, RoutedEventArgs e)
         {
             MainWindow main = new MainWindow();
@@ -82,8 +75,21 @@ namespace Calendar_App_MVP
             else
             {
                 presenter.LoadExistantCalendar(folderInput.Text, fileInput.Text);
+                //EventsWindow eventsWindow = new EventsWindow();
+                //this.Close();
+                //eventsWindow.Show(); 
+
             }
-                
+
         }
+
+        //public void OpenEventsWindow()
+        //{
+        //    EventsWindow eventsWindow = new EventsWindow(presenter);
+        //    this.Close();
+        //    eventsWindow.Show(); 
+
+        //}
+
     }
 }
