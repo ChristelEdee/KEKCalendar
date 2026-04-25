@@ -1,4 +1,5 @@
 ﻿using Calendar;
+using Calendar_App_MVP.EventCreation;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -9,7 +10,7 @@ using System.Threading.Tasks;
 namespace Calendar_App_MVP
 {
 
-    internal class MainWindowPresenter
+    class MainWindowPresenter
     {
         private readonly MainWindowViewInterface view;
         private HomeCalendar? hc;
@@ -56,10 +57,10 @@ namespace Calendar_App_MVP
             hc = new HomeCalendar(database, true);
         }
 
-        //public EventsWindowPresenter CreateEventsPresenter(EventViewInterface view)
-        //{
-        //    return new EventsWindowPresenter(view, hc);
-        //}
+        public EventCreationPresenter CreateEventsPresenter(EventCreationViewInterface view)
+        {
+            return new EventCreationPresenter(view, hc);
+        }
 
         public CategoryWindowPresenter CreateCategoryPresenter(CategoryWindowViewInterface view)
         {

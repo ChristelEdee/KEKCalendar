@@ -19,7 +19,7 @@ namespace Calendar_App_MVP .EventCreation
     /// <summary>
     /// Interaction logic for EventCreation.xaml
     /// </summary>
-    public partial class EventCreation : Window, EventCreationViewInterface
+    public internal class EventCreation : Window, EventCreationViewInterface
     {
         private readonly EventCreationPresenter _presenter;
         private readonly HomeCalendar _calendar;
