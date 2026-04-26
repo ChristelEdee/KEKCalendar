@@ -22,11 +22,12 @@ namespace Calendar_App_MVP
     partial class EventCreation : Window, EventCreationViewInterface
     {
         private readonly EventCreationPresenter _presenter;
-        private readonly HomeCalendar _calendar;
+        private readonly MainWindowPresenter _mainPresenter;
 
         internal EventCreation(MainWindowPresenter presenter)
         {
             InitializeComponent();
+            _mainPresenter = presenter;
             _presenter = presenter.CreateEventsPresenter(this);
         }
         public void ShowError(string message)
@@ -39,12 +40,20 @@ namespace Calendar_App_MVP
             MessageDisplay.Text = message;
             MessageDisplay.Foreground = Brushes.Green;
         }
+
+        public void OpenCategoryWindow()
+        {
+            CategoryWindow categoryWindow = new CategoryWindow(_mainPresenter);
+            this.Close();
+            categoryWindow.Show();
+        }
+
         // event handlers
         private void CategoryButton_Click(object sender, RoutedEventArgs e)
         {
-            //CategoryWindow categoryWindow = new CategoryWindow(_calendar);
-            //this.Close();
-            //categoryWindow.Show();
+            CategoryWindow categoryWindow = new CategoryWindow(_mainPresenter);
+            this.Close();
+            categoryWindow.Show();
         }
         private void AddEventButton_Click(object sender, RoutedEventArgs e)
         {

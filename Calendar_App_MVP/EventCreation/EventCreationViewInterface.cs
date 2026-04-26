@@ -10,5 +10,7 @@ namespace Calendar_App_MVP
     {
         void ShowError(string message);
         void ShowMessage(string message);
+
+        void OpenCategoryWindow();
     }
 }

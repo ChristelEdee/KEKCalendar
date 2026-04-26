@@ -22,14 +22,13 @@ namespace Calendar_App_MVP
     public partial class CategoryWindow : Window, CategoryWindowViewInterface
     {
         private readonly CategoryWindowPresenter _presenter;
-        private readonly HomeCalendar _hc;
+        private readonly MainWindowPresenter _mainPresenter;
 
-        public CategoryWindow(HomeCalendar hc, MainWindowPresenter presenter)
+        internal CategoryWindow(MainWindowPresenter mainPresenter)
         {
-            
-            _hc = hc;
             InitializeComponent();
-            _presenter = presenter.CreateCategoryPresenter(this);
+            _mainPresenter = mainPresenter;
+            _presenter = mainPresenter.CreateCategoryPresenter(this);
 
             //Handling the color theming
             backgroundGradient.GradientStops[1].Color = ColorThemeManager.backgroundColor;
@@ -73,12 +72,11 @@ namespace Calendar_App_MVP
             CategoryDescription.Clear();
         }
 
-        // Event Handlers
         private void EventsButton_Click(object sender, RoutedEventArgs e)
         {
-            //EventCreation eventCreation = new EventCreation(hc);
-            //this.Close();
-            //eventCreation.Show();
+            EventCreation eventCreation = new EventCreation(_mainPresenter);
+            this.Close();
+            eventCreation.Show();
         }
 
         private void CategoryDescription_TextChanged(object sender, TextChangedEventArgs e)
