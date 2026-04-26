@@ -1,4 +1,5 @@
 ﻿using Calendar;
+using Calendar_App_MVP;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -9,7 +10,7 @@ using System.Threading.Tasks;
 namespace Calendar_App_MVP
 {
 
-    internal class MainWindowPresenter
+    class MainWindowPresenter
     {
         private readonly MainWindowViewInterface view;
         private HomeCalendar? hc;

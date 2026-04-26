@@ -46,5 +46,10 @@ namespace Calendar_App_MVP
                 _view.ShowError($"Failed to add event: {ex.Message}");
             }
         }
+
+        public void OpenCategoryWindow()
+        {
+            _view.OpenCategoryWindow();
+        }
     }
 }
