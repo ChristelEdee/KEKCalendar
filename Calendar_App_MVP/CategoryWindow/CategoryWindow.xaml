@@ -59,7 +59,7 @@
 
 
                 <Label Grid.Row="0" Content="Enter Cateory Description: " FontWeight="Bold"></Label>
-                <TextBox Grid.Row="0" Name="CategoryDescription" Width="360" Margin="0,20" TextChanged="CategoryDescription_TextChanged"/>
+                <TextBox Grid.Row="0" Name="CategoryDescription" Width="360" Margin="0,20"/>
 
                 <Label Grid.Row="1" Content="Choose Category Type:" FontWeight="Bold"></Label>
                 <ComboBox x:Name="CategoryTypeComboBox" Grid.Row="1" Width="120" Height="20" SelectedIndex="0" Margin="0,20" Background="White" FontWeight="Bold" >

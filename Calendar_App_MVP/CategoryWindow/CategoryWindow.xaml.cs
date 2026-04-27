@@ -79,11 +79,6 @@ namespace Calendar_App_MVP
             eventCreation.Show();
         }
 
-        private void CategoryDescription_TextChanged(object sender, TextChangedEventArgs e)
-        {
-            if (MessageBlock != null)
-                MessageBlock.Text = string.Empty;
-        }
 
         private void AddCategoryButton_Click(object sender, RoutedEventArgs e)
         {
