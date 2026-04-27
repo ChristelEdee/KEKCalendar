@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Calendar;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,5 +13,6 @@ namespace Calendar_App_MVP
         void ShowMessage(string message);
 
         void OpenCategoryWindow();
+        void LoadCategories(List<Category> categories);
     }
 }
