@@ -51,5 +51,10 @@ namespace Calendar_App_MVP
         {
             _view.OpenCategoryWindow();
         }
+        public void LoadCategories()
+        {
+            List<Category> categories = _calendar.categories.GetCategoriesList();
+            _view.LoadCategories(categories);
+        }
     }
 }

@@ -30,6 +30,7 @@ namespace Calendar_App_MVP
             _mainPresenter = presenter;
             _presenter = presenter.CreateEventsPresenter(this);
             startDateTimeInput.Text = DateTime.Now.ToShortDateString();
+            _presenter.LoadCategories();
         }
         public void ShowError(string message)
         {
@@ -68,7 +69,11 @@ namespace Calendar_App_MVP
             }
             
             String details = detailsInput.Text;
-            int category = 1; // temporary , will be replaced by a ComboBox in the future
+            if (categorySelect.SelectedValue == null)
+            {
+                ShowError("Please select a category."); return;
+            }
+            int category = (int)categorySelect.SelectedValue;
             _presenter.AddEvent(startDateTime,duration,details,category);
         }
         private void CancelEventButton_Click(object sender, RoutedEventArgs e)
@@ -79,6 +84,12 @@ namespace Calendar_App_MVP
             categorySelect.SelectedIndex = -1;
 
             MessageDisplay.Text = "";
+        }
+        public void LoadCategories(List<Category> categories)
+        {
+            categorySelect.ItemsSource = categories;
+            categorySelect.DisplayMemberPath = "Description";
+            categorySelect.SelectedValuePath = "Id";
         }
     }
 }
