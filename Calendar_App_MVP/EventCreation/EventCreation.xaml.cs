@@ -27,6 +27,27 @@ namespace Calendar_App_MVP
         internal EventCreation(MainWindowPresenter presenter)
         {
             InitializeComponent();
+
+            // Handling color theming:
+            backgroundGradient.GradientStops[1].Color = ColorThemeManager.backgroundColor;
+
+            navigationBar.Background = ColorThemeManager.btnColor;
+
+            eventsBtnColor.GradientStops[0].Color = ColorThemeManager.backgroundColor;
+            categoryBtn.Background = ColorThemeManager.btnColor;
+
+
+            shadowEffect.Color = ColorThemeManager.backgroundColor;
+            formBackground.Background = ColorThemeManager.btnColor;
+
+            foreach (var child in formGrid.Children)
+            {
+
+                if (child is Button btn)
+                    btn.Background = ColorThemeManager.textColor;
+            }
+
+
             _mainPresenter = presenter;
             _presenter = presenter.CreateEventsPresenter(this);
             startDateTimeInput.Text = DateTime.Now.ToShortDateString();
@@ -91,5 +112,171 @@ namespace Calendar_App_MVP
             categorySelect.DisplayMemberPath = "Description";
             categorySelect.SelectedValuePath = "Id";
         }
+
+        private void blueThemeBtn_Click(object sender, RoutedEventArgs e)
+        {
+            //"Refreshing" the selected button:
+            foreach (Button btn in colorThemesGrid.Children)
+            {
+                if (btn.BorderBrush != Brushes.Transparent)
+                {
+                    btn.BorderBrush = Brushes.Transparent;
+                    break;
+                }
+            }
+
+            //Make the clicked button appear selected:
+            greenThemeBtn.BorderBrush = Brushes.White;
+
+            //Changing main background color:
+            backgroundGradient.GradientStops[1].Color = Colors.CornflowerBlue;
+
+
+            navigationBar.Background = Brushes.CornflowerBlue;
+
+            //Changing button styles:
+            eventsBtnColor.GradientStops[0].Color = Colors.CornflowerBlue;
+            categoryBtn.Background = Brushes.DarkBlue;
+
+            foreach (var child in formGrid.Children)
+            {
+                if (child is Button btn)
+                    btn.Background = Brushes.DarkBlue;
+            }
+
+            shadowEffect.Color = Colors.CornflowerBlue;
+            formBackground.Background = Brushes.CornflowerBlue;
+
+
+            //Updating fields:
+            ColorThemeManager.backgroundColor = Colors.CornflowerBlue;
+            ColorThemeManager.textColor = Brushes.DarkBlue;
+            ColorThemeManager.btnColor = Brushes.CornflowerBlue;
+        }
+
+        private void greenThemeBtn_Click(object sender, RoutedEventArgs e)
+        {
+            //"Refreshing" the selected button:
+            foreach (Button btn in colorThemesGrid.Children)
+            {
+                if (btn.BorderBrush != Brushes.Transparent)
+                {
+                    btn.BorderBrush = Brushes.Transparent;
+                    break;
+                }
+            }
+
+            //Make the clicked button appear selected:
+            greenThemeBtn.BorderBrush = Brushes.White;
+
+            //Changing main background color:
+            backgroundGradient.GradientStops[1].Color = Colors.Green;
+
+            //Changing font colors:
+            navigationBar.Background = Brushes.Green;
+
+            //Changing button styles:
+            eventsBtnColor.GradientStops[0].Color = Colors.Green;
+            categoryBtn.Background = Brushes.DarkGreen;
+
+            foreach (var child in formGrid.Children)
+            {
+
+                if (child is Button btn)
+                    btn.Background = Brushes.DarkGreen;
+            }
+
+            shadowEffect.Color = Colors.Green;
+            formBackground.Background = Brushes.Green;
+
+            //Updating fields:
+            ColorThemeManager.backgroundColor = Colors.Green;
+            ColorThemeManager.textColor = Brushes.DarkGreen;
+            ColorThemeManager.btnColor = Brushes.Green;
+        }
+
+        private void purpleThemeBtn_Click(object sender, RoutedEventArgs e)
+        {
+            //"Refreshing" the selected button:
+            foreach (Button btn in colorThemesGrid.Children)
+            {
+                if (btn.BorderBrush != Brushes.Transparent)
+                {
+                    btn.BorderBrush = Brushes.Transparent;
+                    break;
+                }
+            }
+
+            //Make the clicked button appear selected:
+            greenThemeBtn.BorderBrush = Brushes.White;
+
+            //Changing main background color:
+            backgroundGradient.GradientStops[1].Color = Colors.BlueViolet;
+
+            //Changing font colors:
+            navigationBar.Background = Brushes.BlueViolet;
+
+            //Changing button styles:
+            eventsBtnColor.GradientStops[0].Color = Colors.BlueViolet;
+            categoryBtn.Background = Brushes.DarkOrchid;
+
+            foreach (var child in formGrid.Children)
+            {
+                if (child is Button btn)
+                    btn.Background = Brushes.DarkOrchid;
+            }
+
+            shadowEffect.Color = Colors.BlueViolet;
+            formBackground.Background = Brushes.BlueViolet;
+
+            //Updating fields:
+            ColorThemeManager.backgroundColor = Colors.BlueViolet;
+            ColorThemeManager.textColor = Brushes.DarkOrchid;
+            ColorThemeManager.btnColor = Brushes.BlueViolet;
+        }
+
+        private void redThemeBtn_Click(object sender, RoutedEventArgs e)
+        {
+            //"Refreshing" the selected button:
+            foreach (Button btn in colorThemesGrid.Children)
+            {
+                if (btn.BorderBrush != Brushes.Transparent)
+                {
+                    btn.BorderBrush = Brushes.Transparent;
+                    break;
+                }
+            }
+
+            //Make the clicked button appear selected:
+            greenThemeBtn.BorderBrush = Brushes.White;
+
+            //Changing main background color:
+            backgroundGradient.GradientStops[1].Color = Colors.IndianRed;
+
+            //Changing font colors:
+            navigationBar.Background = Brushes.Red;
+
+            //Changing button styles:
+            eventsBtnColor.GradientStops[0].Color = Colors.IndianRed;
+            categoryBtn.Background = Brushes.DarkRed;
+
+            foreach (var child in formGrid.Children)
+            {
+
+                if (child is Button btn)
+                    btn.Background = Brushes.DarkRed;
+            }
+
+            shadowEffect.Color = Colors.Red;
+            formBackground.Background = Brushes.Red;
+
+
+            //Updating fields:
+            ColorThemeManager.backgroundColor = Colors.IndianRed;
+            ColorThemeManager.textColor = Brushes.DarkRed;
+            ColorThemeManager.btnColor = Brushes.Red;
+        }
+
+
     }
 }
