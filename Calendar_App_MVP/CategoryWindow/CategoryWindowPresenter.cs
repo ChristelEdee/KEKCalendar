@@ -31,43 +31,33 @@ namespace Calendar_App_MVP
             {
                 _view.ShowError("Please enter a category description.");
             }
-
-            List<Category> categories = _hc.categories.GetCategoriesList();
-
-            bool descIsInvalid = false;
-
-            foreach (Category category in categories)
+            else if (_hc.categories.GetCategoriesList().Any(c => c.Description == description))
             {
-                if (category.Description == description)
+                _view.ShowError($"A category with the description \"{description}\" already exists.");
+            }
+            else
+            {
+                Category.CategoryType type;
+                switch (typeIndex)
                 {
-                    descIsInvalid = true;
-                    break;
+                    case 0: type = Category.CategoryType.Event; break;
+                    case 1: type = Category.CategoryType.AllDayEvent; break;
+                    case 2: type = Category.CategoryType.Holiday; break;
+                    case 3: type = Category.CategoryType.Availability; break;
+                    default:
+                        _view.ShowError("Invalid category type selected.");
+                        return; 
                 }
-            }
 
-            if (descIsInvalid)
-                _view.ShowError($"That category description already exists!");
-
-            Category.CategoryType type;
-            switch (typeIndex)
-            {
-                case 0: type = Category.CategoryType.Event; break;
-                case 1: type = Category.CategoryType.AllDayEvent; break;
-                case 2: type = Category.CategoryType.Holiday; break;
-                case 3: type = Category.CategoryType.Availability; break;
-                default:
-                    _view.ShowError("Invalid category type selected.");
-                    return;
-            }
-
-            try
-            {
-                _hc.categories.Add(description, type);
-                _view.ShowMessage($"Category \"{description}\" added successfully.");
-            }
-            catch (Exception ex)
-            {
-                _view.ShowError($"Failed to add category: {ex.Message}");
+                try
+                {
+                    _hc.categories.Add(description, type);
+                    _view.ShowMessage($"Category \"{description}\" added successfully.");
+                }
+                catch (Exception ex)
+                {
+                    _view.ShowError($"Failed to add category: {ex.Message}");
+                }
             }
         }
     }
