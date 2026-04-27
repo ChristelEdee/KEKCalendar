@@ -29,6 +29,7 @@ namespace Calendar_App_MVP
             InitializeComponent();
             _mainPresenter = presenter;
             _presenter = presenter.CreateEventsPresenter(this);
+            startDateTimeInput.Text = DateTime.Now.ToShortDateString();
         }
         public void ShowError(string message)
         {

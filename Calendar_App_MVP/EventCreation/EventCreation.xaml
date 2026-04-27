@@ -52,7 +52,7 @@
                 </Grid.RowDefinitions>
 
                 <TextBlock Text="Start Date Time" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="Aqua" FontSize="20"></TextBlock>
-                <TextBox Name="startDateTimeInput" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Enter startDateTime here" Width="200" Margin="0,15,0,0"></TextBox>
+                <TextBox Name="startDateTimeInput" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Width="200" Margin="0,15,0,0"></TextBox>
 
                 <TextBlock Text="Duration In Minutes" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="Aqua" FontSize="20"></TextBlock>
                 <TextBox Name="durationInMinutesInput" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Enter durationInMinutes here" Width="200" Margin="0,15,0,0"></TextBox>
