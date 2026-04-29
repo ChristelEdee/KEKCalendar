@@ -74,22 +74,13 @@ namespace Calendar_App_MVP
         // event handlers
         private void CategoryButton_Click(object sender, RoutedEventArgs e)
         {
-            CategoryWindow categoryWindow = new CategoryWindow(_mainPresenter);
-            this.Close();
-            categoryWindow.Show();
+            _presenter.OpenCategoryWindow();
         }
         private void AddEventButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!DateTime.TryParse(startDateTimeInput.Text, out DateTime startDateTime))
-            {
-                ShowError("Start date time must be a valid date time."); return;
-            }
-            if (!double.TryParse(durationInMinutesInput.Text, out double duration))
-            {
-                ShowError("Duration must be a valid number."); return;
-            }
-            
-            String details = detailsInput.Text;
+            string startDateTime = startDateTimeInput.Text;
+            string duration = durationInMinutesInput.Text;
+            string details = detailsInput.Text;
             if (categorySelect.SelectedValue == null)
             {
                 ShowError("Please select a category."); return;
