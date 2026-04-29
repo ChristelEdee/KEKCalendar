@@ -108,6 +108,8 @@ namespace Calendar_App_MVP
                     txtBox.Text = "";
 
             }
+
+            categorySelect.SelectedIndex = -1;
         }
         private void CancelEventButton_Click(object sender, RoutedEventArgs e)
         {
