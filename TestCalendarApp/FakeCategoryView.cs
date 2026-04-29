@@ -10,8 +10,9 @@ namespace TestCalendarApp
 {
     internal class FakeCategoryView: ICategoryView
     {
+        public string LastError { get; private set; }
 
-
+        public string LastMessage { get; private set; }
 
         // traclk methods called
         public bool ShowErrorCalled { get; private set; }
