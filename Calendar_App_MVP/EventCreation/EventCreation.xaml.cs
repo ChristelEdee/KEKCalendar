@@ -102,14 +102,8 @@ namespace Calendar_App_MVP
 
         private void RefreshForm()
         {
-            foreach (var child in formGrid.Children)
-            {
-                if (child is TextBox txtBox)
-                    txtBox.Text = "";
-
-            }
-
-            categorySelect.SelectedIndex = -1;
+            durationInMinutesInput.Text = "";
+            detailsInput.Text = "";
         }
         private void CancelEventButton_Click(object sender, RoutedEventArgs e)
         {
