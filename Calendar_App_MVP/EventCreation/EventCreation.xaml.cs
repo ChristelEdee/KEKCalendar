@@ -96,6 +96,18 @@ namespace Calendar_App_MVP
             }
             int category = (int)categorySelect.SelectedValue;
             _presenter.AddEvent(startDateTime,duration,details,category);
+
+            RefreshForm();
+        }
+
+        private void RefreshForm()
+        {
+            foreach (var child in formGrid.Children)
+            {
+                if (child is TextBox txtBox)
+                    txtBox.Text = "";
+
+            }
         }
         private void CancelEventButton_Click(object sender, RoutedEventArgs e)
         {
