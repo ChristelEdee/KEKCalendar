@@ -46,6 +46,7 @@ namespace Calendar_App_MVP
                 hc = new HomeCalendar(database, true);
             }
 
+
             view.OpenEventsWindow();
         }
 
