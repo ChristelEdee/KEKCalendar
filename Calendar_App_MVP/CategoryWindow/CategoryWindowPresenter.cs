@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Calendar_App_MVP
 {
-    class CategoryWindowPresenter
+    public class CategoryWindowPresenter
     {
         private readonly CategoryWindowViewInterface _view;
         private HomeCalendar _hc;

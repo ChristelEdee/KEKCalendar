@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,24 +13,29 @@ namespace TestCalendarApp
 
         public string LastMessage { get; private set; }
 
-        // traclk methods called
+        // track methods called
         public bool ShowErrorCalled { get; private set; }
 
         public bool ShowMessageCalled { get; private set; }
 
         public void ShowError(string msg)
         {
-            
+            LastError = msg;
+            ShowErrorCalled = true;
         }
 
         public void ShowMessage(string msg)
         {
-
+            LastMessage = msg;
+            ShowMessageCalled = true;
         }
 
         public void Reset()
         {
-
+            LastError = null;
+            LastMessage = null;
+            ShowErrorCalled = false;
+            ShowErrorCalled = false;
         }
     }
 }
