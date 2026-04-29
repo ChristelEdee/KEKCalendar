@@ -32,7 +32,7 @@ namespace Calendar_App_MVP
             //If the file exists, we will load the calendar:
             if (File.Exists(database))
             {
-                view.DisplaySuccessfullImportMessage("Calendar has been successfully imported.");
+                view.DisplayConfirmationMessage("Calendar has been successfully imported.");
                 hc = new HomeCalendar(database, false);
             }
 
@@ -42,7 +42,7 @@ namespace Calendar_App_MVP
                 if (!Directory.Exists(folderName))
                     Directory.CreateDirectory(folderName);
 
-                view.DisplaySuccessfullImportMessage("Calendar has been successfully created.");
+                view.DisplayConfirmationMessage("Calendar has been successfully created.");
                 hc = new HomeCalendar(database, true);
             }
 

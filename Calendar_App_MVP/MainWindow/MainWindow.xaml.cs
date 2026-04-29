@@ -67,15 +67,11 @@ namespace Calendar_App_MVP
             this.Close();
         }
 
-        public void DisplaySuccessfullImportMessage(string message)
+        public void DisplayConfirmationMessage(string message)
         {
             MessageBox.Show(message, "Success", MessageBoxButton.OK);
         }
 
-        public void DisplaySuccessfullCreationMessage(string message)
-        {
-            MessageBox.Show(message, "Success", MessageBoxButton.OK);
-        }
 
 
 
