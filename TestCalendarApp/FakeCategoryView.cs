@@ -8,7 +8,7 @@ using Calendar_App_MVP;
 
 namespace TestCalendarApp
 {
-    internal class FakeCategoryView: ICategoryView
+    internal class FakeCategoryView: CategoryWindowViewInterface
     {
         public string LastError { get; private set; }
 
