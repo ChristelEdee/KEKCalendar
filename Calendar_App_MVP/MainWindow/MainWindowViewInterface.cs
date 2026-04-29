@@ -12,5 +12,7 @@ namespace Calendar_App_MVP
         void ShowError(string msg);
 
         void OpenEventsWindow();
+
+        void DisplayConfirmationMessage(string msg);
     }
 }

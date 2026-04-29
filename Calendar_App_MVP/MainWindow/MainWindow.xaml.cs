@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -65,6 +66,13 @@ namespace Calendar_App_MVP
             eventWindow.Show();
             this.Close();
         }
+
+        public void DisplayConfirmationMessage(string message)
+        {
+            MessageBox.Show(message, "Success", MessageBoxButton.OK);
+        }
+
+
 
 
         private void blueThemeBtn_Click(object sender, RoutedEventArgs e)
