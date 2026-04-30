@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Calendar_App_MVP
 {
-    internal interface EventCreationViewInterface
+    public interface EventCreationViewInterface
     {
         void ShowError(string message);
         void ShowMessage(string message);
