@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 namespace Calendar_App_MVP
 {
 
-    class MainWindowPresenter
+    public class MainWindowPresenter
     {
         private readonly MainWindowViewInterface view;
         private HomeCalendar? hc;
@@ -27,27 +27,41 @@ namespace Calendar_App_MVP
         /// <param name="databaseName">The provided database file name.</param>
         public void LoadOrCreateCalendar(string folderName, string databaseName)
         {
-            string database = $"{folderName}\\{databaseName}.db";
-
-            //If the file exists, we will load the calendar:
-            if (File.Exists(database))
+            if(string.IsNullOrEmpty(folderName) || string.IsNullOrEmpty(databaseName))
             {
-                view.DisplayConfirmationMessage("Calendar has been successfully imported.");
-                hc = new HomeCalendar(database, false);
+                view.ShowError("Please provide a valid folder and file name.");
+                return;
             }
-
-            //If the file does not exist, we will create a new calendar:
-            else
+                
+            try
             {
-                if (!Directory.Exists(folderName))
-                    Directory.CreateDirectory(folderName);
+                string database = $"{folderName}\\{databaseName}.db";
 
-                view.DisplayConfirmationMessage("Calendar has been successfully created.");
-                hc = new HomeCalendar(database, true);
+                //If the file exists, we will load the calendar:
+                if (File.Exists(database))
+                {
+                    view.DisplayConfirmationMessage("Calendar has been successfully imported.");
+                    hc = new HomeCalendar(database, false);
+                }
+
+                //If the file does not exist, we will create a new calendar:
+                else
+                {
+                    if (!Directory.Exists(folderName))
+                        Directory.CreateDirectory(folderName);
+
+                    view.DisplayConfirmationMessage("Calendar has been successfully created.");
+                    hc = new HomeCalendar(database, true);
+                }
+
+
+                view.OpenEventsWindow();
             }
+            catch (Exception ex)
+            {
 
-
-            view.OpenEventsWindow();
+                view.ShowError(ex.Message);
+            }
         }
 
         public EventCreationPresenter CreateEventsPresenter(EventCreationViewInterface view)
