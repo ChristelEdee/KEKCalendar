@@ -35,7 +35,7 @@ namespace TestCalendarApp
             LastError = null;
             LastMessage = null;
             ShowErrorCalled = false;
-            ShowErrorCalled = false;
+            ShowMessageCalled = false;
         }
     }
 }
