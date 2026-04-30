@@ -8,7 +8,7 @@ using Calendar;
 
 namespace Calendar_App_MVP
 {
-    class EventCreationPresenter
+    public class EventCreationPresenter
     {
         private readonly EventCreationViewInterface _view;
         private HomeCalendar _calendar;
