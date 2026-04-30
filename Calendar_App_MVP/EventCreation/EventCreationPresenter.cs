@@ -19,23 +19,19 @@ namespace Calendar_App_MVP
             _calendar = calendar;
         }
 
-        public void AddEvent(DateTime startDateTime, Double durationInMinutes, String details, int category)
+        public void AddEvent(string startDateTimeString, string durationInMinutesString, string details, int category)
         {
-            if (durationInMinutes <= 0)
-            {
+            if (!DateTime.TryParse(startDateTimeString, out DateTime startDateTime))
+                _view.ShowError("Invalid start date and time format.");
+            else if (!double.TryParse(durationInMinutesString,out double durationInMinutes))
+                _view.ShowError("Duration must be a valid number.");
+            else if (durationInMinutes <= 0)
                 _view.ShowError("Duration must be a positive number.");
-                return;
-            }
-            if (category < 0)
-            {
+            else if (category < 0)
                 _view.ShowError("Category must be a non-negative integer.");
-                return;
-            }
-            if (string.IsNullOrWhiteSpace(details))
-            {
+            else if (string.IsNullOrWhiteSpace(details))
                 _view.ShowError("Details must be filled out.");
-                return;
-            }
+            else
             try
             {
                 _calendar.events.Add(startDateTime, category, durationInMinutes, details);
