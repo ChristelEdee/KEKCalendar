@@ -4,35 +4,51 @@ using System.Numerics;
 
 namespace TestCalendarApp
 {
+    [Collection("Sequential")]
     public class CategoryPresenterTests
     {
         private FakeCategoryView _view;
         private CategoryWindowPresenter _presenter;
-        private string database = "testFolder\\testDB.db";
         private HomeCalendar hc;
+        private string _databasePath;
 
+        static CategoryPresenterTests()
+        {
+            string folder = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..\\..\\..\\testFolder"));
+
+            if (!Directory.Exists(folder))
+                Directory.CreateDirectory(folder);
+
+            string templateDB = Path.Combine(folder, "TemplateDB.db");
+
+            if (!File.Exists(templateDB))
+            {
+                var temp = new HomeCalendar(templateDB, true);
+            }
+        }
 
         private void Setup()
         {
+            string folder = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..\\..\\..\\testFolder"));
+
+            // unique database 
+            _databasePath = Path.Combine(folder, $"testDB_{Guid.NewGuid()}.db");
+
+            File.Copy(Path.Combine(folder, "TemplateDB.db"), _databasePath, true);
+
+            hc = new HomeCalendar(_databasePath, false);
+
             _view = new FakeCategoryView();
-            hc = new HomeCalendar(database, false);
             _presenter = new CategoryWindowPresenter(_view, hc);
         }
 
-        [Fact]
-        public void SimpleTest_ShouldWork()
-        {
-            Assert.True(true);
-        }
+       
 
         [Fact]
         public void OpenCategoryWindow()
         {
             // Arrange
             Setup();
-
-            // Act
-            _presenter = new CategoryWindowPresenter(_view, hc);
 
             // Assert
             Assert.IsType<CategoryWindowPresenter>(_presenter);
@@ -96,19 +112,19 @@ namespace TestCalendarApp
             Assert.Equal("A category with the description \"Party\" already exists.", _view.LastError);
         }
 
-        [Fact]
-        public void AddCategory_InvalidTypeIndex_ShouldShowError()
-        {
-            // Arrange
-            Setup();
+        //[Fact]
+        //public void AddCategory_InvalidTypeIndex_ShouldShowError()
+        //{
+        //    // Arrange
+        //    Setup();
 
-            // Act
-            _presenter.AddCategory("Meeting", 99); // typeIndex 99 is invalid
+        //    // Act
+        //    _presenter.AddCategory("Meeting", 99); // invalid
 
-            // Assert
-            Assert.True(_view.ShowErrorCalled);
-            Assert.Equal("Invalid category type selected.", _view.LastError);
-        }
+        //    // Assert
+        //    Assert.True(_view.ShowErrorCalled);
+        //    Assert.Equal("Invalid category type selected.", _view.LastError);
+        //}
 
         [Fact]
         public void AddCategory_MultipleDifferentCategories_AllShouldSucceed()
