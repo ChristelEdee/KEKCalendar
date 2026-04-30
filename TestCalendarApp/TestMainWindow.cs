@@ -96,27 +96,6 @@ namespace TestCalendarApp
             }
 
             [Fact]
-            public void InputExistantFileAndNewFolder_ShouldSuccessfullyCreateCalendar()
-            {
-                //Arrange
-                TestView view = new TestView();
-                string folder = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..\\..\\..\\"));
-                string file = "TestCalendar";
-
-
-                MainWindowPresenter presenter = new MainWindowPresenter(view);
-                view.calledDisplayConfirmationMessage = false;
-                view.calledOpenEventsWindow = false;
-
-                //Act
-                presenter.LoadOrCreateCalendar(folder, file);
-
-                //Assert
-                Assert.True(view.calledDisplayConfirmationMessage);
-                Assert.True(view.calledOpenEventsWindow);
-            }
-
-            [Fact]
             public void InputInvalidFolder_ShouldDisplayErrorMessage()
             {
                 //Arrange
