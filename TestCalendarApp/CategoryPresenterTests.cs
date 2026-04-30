@@ -1,5 +1,6 @@
-using Calendar_App_MVP;
 using Calendar;
+using Calendar_App_MVP;
+using System.Numerics;
 
 namespace TestCalendarApp
 {
@@ -40,7 +41,16 @@ namespace TestCalendarApp
         [Fact]
         public void AddCategory_EmptyDescription_ShouldShowError()
         {
+            // Arrange
+            _view.Reset();
+            _presenter = new CategoryWindowPresenter(_view, hc);
 
+            // Act
+            _presenter.AddCategory("", 0);
+
+            // Assert
+            Assert.True(_view.ShowErrorCalled);
+            Assert.Equal("Please enter a category description.", _view.LastError);
         }
 
         [Fact]
