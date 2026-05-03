@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Calendar_App_MVP"
         mc:Ignorable="d"
-        Title="EventCreation" Height="450" Width="800">
+        Title="EventCreation" Height="600" Width="900">
     <Window.Background>
         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1" x:Name="backgroundGradient">
             <GradientStop Color="White" Offset="0"/>
@@ -15,7 +15,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="40"/>
-            <RowDefinition Height="25"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
@@ -25,19 +25,13 @@
         </Grid.ColumnDefinitions>
         <Border Background="CornflowerBlue" Grid.ColumnSpan="3" Name="navigationBar"></Border>
         <StackPanel Orientation="Horizontal" Grid.Row="0">
-            <Button Content="Event" HorizontalAlignment="Left" Width="75" FontSize="15" Foreground="White" Name="eventsBtn" BorderBrush="White" Margin="5">
-                <Button.Background>
-                    <LinearGradientBrush StartPoint="0,1" EndPoint="0,0" x:Name="eventsBtnColor">
-                        <GradientStop Color="Cyan" Offset="-0.2"/>
-                        <GradientStop Color="Transparent" Offset="1"/>
-                    </LinearGradientBrush>
-                </Button.Background>
+            <Button Content="Add Event(s)" HorizontalAlignment="Left" FontSize="14" Name="eventsBtn" Padding="5" BorderBrush="White" BorderThickness="2" FontWeight="Bold"  IsEnabled="False">
             </Button>
-            <Button Name="categoryBtn" Content="Category" HorizontalAlignment="Left" FontSize="15" Background="Transparent" Foreground="White" Click="CategoryButton_Click" FontWeight="SemiBold" BorderBrush="White" Padding="3" Margin="5"></Button>
+            <Button Name="categoryBtn" Content="Add Categories" HorizontalAlignment="Left" FontSize="14" Foreground="White" Click="CategoryButton_Click" FontWeight="Bold" BorderBrush="White" BorderThickness="2" Padding="5"></Button>
         </StackPanel>
 
 
-        <TextBlock Grid.Row="0" Grid.Column="1" HorizontalAlignment="Center" Text="Event Creation" VerticalAlignment="Center" Foreground="White" FontWeight="Bold" FontSize="20"></TextBlock>
+        <TextBlock Grid.Row="0" Grid.Column="1" HorizontalAlignment="Center" Text="EVENT CREATION" VerticalAlignment="Center" Foreground="White" FontWeight="Bold" FontSize="20"></TextBlock>
 
         <Grid x:Name="colorThemesGrid" Grid.Row="1" HorizontalAlignment="Right" Grid.Column="3">
             <Grid.ColumnDefinitions>
@@ -53,36 +47,41 @@
             <Button Name="redThemeBtn" Margin="5" Grid.Column="3" Height="17" Width="17" Background="Red" BorderBrush="Transparent" BorderThickness="2" Click="redThemeBtn_Click"></Button>
         </Grid>
 
-        <Border Grid.Row="2" Grid.Column="1" Background="CornflowerBlue" CornerRadius="30" Margin="10" x:Name="formBackground">
+        <Border Grid.Row="2" Grid.Column="1" Background="CornflowerBlue" CornerRadius="30" Margin="10" x:Name="formBackground" VerticalAlignment="Center">
             <Border.Effect>
                 <DropShadowEffect Color="Aqua" ShadowDepth="0" BlurRadius="30" x:Name="shadowEffect"/>
             </Border.Effect>
             <Grid x:Name="formGrid">
                 <Grid.RowDefinitions>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
-                    <RowDefinition/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
                 </Grid.RowDefinitions>
 
-                    <TextBlock Text="Start Date Time" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="White" FontSize="20" FontWeight="SemiBold"></TextBlock>
-                    <TextBox Name="startDateTimeInput" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Width="200" Margin="0,15,0,0"></TextBox>
+                    <TextBlock Text="Start Date (yyyy/mm/dd):" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="White" FontSize="20" FontWeight="Bold" Margin="10"></TextBlock>
+                <TextBox Name="startDateTimeInput" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Width="200" Margin="0,0,0,15" FontSize="20" TextAlignment="Center"></TextBox>
 
-                    <TextBlock Text="Duration In Minutes" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="White" FontSize="20" FontWeight="SemiBold"></TextBlock>
-                    <TextBox Name="durationInMinutesInput" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Width="75" Margin="0,15,0,0"></TextBox>
+                <TextBlock Text="Duration (Minutes):" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="White" FontSize="20" FontWeight="Bold" Margin="10"></TextBlock>
+                <TextBox Name="durationInMinutesInput" Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center" Width="75" Margin="0,0,0,15" FontSize="20" TextAlignment="Center"></TextBox>
 
-                    <TextBlock Text="Details" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="White" FontSize="20" FontWeight="SemiBold"></TextBlock>
-                    <TextBox Name="detailsInput" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center"  Width="200" Margin="0,15,0,0"></TextBox>
+                <TextBlock Text="Details:" Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="White" FontSize="20" FontWeight="Bold" Margin="10"></TextBlock>
+                    <TextBox Name="detailsInput" Grid.Row="5" HorizontalAlignment="Center" VerticalAlignment="Center"  Width="250" Height="25" Margin="0,0,0,15" FontSize="15"></TextBox>
 
-                    <TextBlock Text="Category" Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="White" FontSize="20" FontWeight="SemiBold"></TextBlock>
-                    <ComboBox x:Name="categorySelect" Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,15,0,0"></ComboBox>
+                <TextBlock Text="Category:" Grid.Row="6" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="White" FontSize="20" FontWeight="Bold" Margin="10"></TextBlock>
+                    <ComboBox x:Name="categorySelect" Grid.Row="7" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,15" FontWeight="SemiBold" FontSize="15"></ComboBox>
 
-                    <Button Grid.Row="4"  HorizontalAlignment="Center" VerticalAlignment="Top" Content="Add To Calendar" Foreground="White" Width="100" Click="AddEventButton_Click" FontWeight="SemiBold" BorderBrush="White"></Button>
-                    <Button Grid.Row="4"  HorizontalAlignment="Center" VerticalAlignment="Center" Content="Cancel Event" Foreground="White" Width="100" Click="CancelEventButton_Click" FontWeight="SemiBold" BorderBrush="White"></Button>
+                <Button Grid.Row="8"  HorizontalAlignment="Center" VerticalAlignment="Top" Content="Add To Calendar" Padding="4" Foreground="White" Width="150" Click="AddEventButton_Click" FontSize="15" FontWeight="Bold" BorderBrush="White" Margin="10"></Button>
+                <Button Grid.Row="9"  HorizontalAlignment="Center" VerticalAlignment="Center" Content="Cancel" Padding="4" Foreground="White" Width="100" Click="CancelEventButton_Click" FontSize="15" FontWeight="Bold" BorderBrush="White" Margin="5"></Button>
 
-                    <TextBlock x:Name="MessageDisplay" HorizontalAlignment="Center" VerticalAlignment="Top" Grid.Row="5" FontWeight="Bold"></TextBlock>
+                <TextBlock x:Name="MessageDisplay" HorizontalAlignment="Center" VerticalAlignment="Top" Grid.Row="10" FontWeight="Bold" FontSize="15" Margin="5"></TextBlock>
             </Grid>
         </Border>
     </Grid>

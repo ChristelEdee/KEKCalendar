@@ -23,9 +23,7 @@
         </Grid.RowDefinitions>
 
         <Border Grid.Row="1" Background="AliceBlue" Margin="20,15,20,10" BorderBrush="Black" BorderThickness="2" CornerRadius="10" Padding="10">
-            <TextBlock Name="windowTitle" Grid.Row="1" HorizontalAlignment="Center" FontSize="30" FontWeight="Bold"> 
-         Categories
-            </TextBlock>
+            <TextBlock Name="windowTitle" Grid.Row="1" HorizontalAlignment="Center" FontSize="30" FontWeight="Bold"> ADD A CATEGORY </TextBlock>
         </Border>
 
         <Grid x:Name="colorThemesGrid" Grid.Row="2" HorizontalAlignment="Right">
@@ -42,34 +40,34 @@
             <Button Name="redThemeBtn" Margin="10" Grid.Column="3" Height="17" Width="17" Background="Red" BorderBrush="Transparent" BorderThickness="2" Click="redThemeBtn_Click"></Button>
         </Grid>
 
-        <Button x:Name="EventsButton" Width="80" Padding="5" Margin="10,10,0,0"
-        HorizontalAlignment="Left" VerticalAlignment="Top" FontWeight="Bold" BorderBrush="Black" BorderThickness="2" Background="White" Click="EventsButton_Click" Foreground="White">Events</Button>
+        <Button x:Name="EventsButton" Padding="5" Margin="5,10,0,10"
+        HorizontalAlignment="Left" VerticalAlignment="Top" FontWeight="Bold" BorderBrush="Black" BorderThickness="2" FontSize="15" Background="White" Click="EventsButton_Click" Foreground="White">Add Event(s)</Button>
 
-        <Button x:Name="CategoriesButton" Width="80" Padding="5" Margin="90,10,0,0"
-        HorizontalAlignment="Left" VerticalAlignment="Top" FontWeight="Bold" BorderBrush="Black" BorderThickness="2" Background="White" Foreground="White" >Categories
+        <Button x:Name="CategoriesButton" Padding="5" Margin="109,10,0,0"
+        HorizontalAlignment="Left" VerticalAlignment="Top" FontWeight="SemiBold" BorderBrush="Black" BorderThickness="2" FontSize="15" Background="White" IsEnabled="False" >Add Categories
         </Button>
         
         <Border Grid.Row="3" Margin="10" BorderBrush="White" BorderThickness="5" CornerRadius="3">
             <Grid x:Name="categoriesFormGrid">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="auto"/>
-                    <RowDefinition Height="auto"/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
                 </Grid.RowDefinitions>
 
 
-                <Label Grid.Row="0" Content="Enter Category Description: " FontWeight="Bold"></Label>
-                <TextBox Grid.Row="0" Name="CategoryDescription" Width="360" Margin="0,20"/>
+                <Label Grid.Row="0" Content="Enter Category Description: " FontWeight="Bold" Margin="10" HorizontalAlignment="Left"></Label>
+                <TextBox Grid.Row="0" Name="CategoryDescription" Width="360" Height="30" Margin="10" HorizontalAlignment="Center" FontSize="15"/>
 
-                <Label Grid.Row="1" Content="Choose Category Type:" FontWeight="Bold"></Label>
-                <ComboBox x:Name="CategoryTypeComboBox" Grid.Row="1" Width="120" Height="20" SelectedIndex="0" Margin="0,20" Background="White" FontWeight="Bold" >
+                <Label Grid.Row="1"  Content="Choose Category Type:" FontWeight="Bold" Margin="10" HorizontalAlignment="Left"></Label>
+                <ComboBox x:Name="CategoryTypeComboBox" Grid.Row="1" Width="120" SelectedIndex="0" Margin="10" Background="White" FontWeight="SemiBold" FontSize="15" HorizontalAlignment="Center">
                     <ComboBoxItem Content="Event" />
                     <ComboBoxItem Content="All Day Event" />
                     <ComboBoxItem Content="Holiday" />
                     <ComboBoxItem Content="Availability" />
                 </ComboBox>
 
-                <Button x:Name="AddCategoryButton" Width="100" Height ="30" HorizontalAlignment="Center" Margin="15" Grid.Row="2" Background="White" Click="AddCategoryButton_Click" VerticalAlignment="Top" Foreground="White" FontWeight="Bold">
+                <Button x:Name="AddCategoryButton" Height="30" Padding="5" Width="150" HorizontalAlignment="Center" Margin="10"  Grid.Row="2" Background="White" Click="AddCategoryButton_Click" Foreground="White" FontWeight="Bold">
                     Add Category
                 </Button>
             </Grid>
