@@ -33,9 +33,8 @@ namespace Calendar_App_MVP
 
             navigationBar.Background = ColorThemeManager.btnColor;
 
-            eventsBtnColor.GradientStops[0].Color = ColorThemeManager.backgroundColor;
             categoryBtn.Background = ColorThemeManager.btnColor;
-
+            categoryBtn.BorderBrush = ColorThemeManager.textColor;
 
             shadowEffect.Color = ColorThemeManager.backgroundColor;
             formBackground.Background = ColorThemeManager.btnColor;
@@ -56,12 +55,12 @@ namespace Calendar_App_MVP
         public void ShowError(string message)
         {
             MessageDisplay.Text = message;
-            MessageDisplay.Foreground = Brushes.Red;
+            MessageDisplay.Foreground = Brushes.White;
         }
         public void ShowMessage(string message)
         {
             MessageDisplay.Text = message;
-            MessageDisplay.Foreground = Brushes.Green;
+            MessageDisplay.Foreground = Brushes.White;
         }
 
         public void OpenCategoryWindow()
@@ -134,8 +133,8 @@ namespace Calendar_App_MVP
             navigationBar.Background = Brushes.CornflowerBlue;
 
             //Changing button styles:
-            eventsBtnColor.GradientStops[0].Color = Colors.CornflowerBlue;
-            categoryBtn.Background = Brushes.DarkBlue;
+            categoryBtn.Background = Brushes.CornflowerBlue;
+            categoryBtn.BorderBrush = Brushes.DarkBlue;
 
             foreach (var child in formGrid.Children)
             {
@@ -171,12 +170,11 @@ namespace Calendar_App_MVP
             //Changing main background color:
             backgroundGradient.GradientStops[1].Color = Colors.Green;
 
-            //Changing font colors:
             navigationBar.Background = Brushes.Green;
 
             //Changing button styles:
-            eventsBtnColor.GradientStops[0].Color = Colors.Green;
-            categoryBtn.Background = Brushes.DarkGreen;
+            categoryBtn.Background = Brushes.Green;
+            categoryBtn.BorderBrush = Brushes.DarkGreen;
 
             foreach (var child in formGrid.Children)
             {
@@ -212,12 +210,11 @@ namespace Calendar_App_MVP
             //Changing main background color:
             backgroundGradient.GradientStops[1].Color = Colors.BlueViolet;
 
-            //Changing font colors:
             navigationBar.Background = Brushes.BlueViolet;
 
             //Changing button styles:
-            eventsBtnColor.GradientStops[0].Color = Colors.BlueViolet;
-            categoryBtn.Background = Brushes.DarkOrchid;
+            categoryBtn.Background = Brushes.BlueViolet;
+            categoryBtn.BorderBrush = Brushes.DarkOrchid;
 
             foreach (var child in formGrid.Children)
             {
@@ -252,12 +249,11 @@ namespace Calendar_App_MVP
             //Changing main background color:
             backgroundGradient.GradientStops[1].Color = Colors.IndianRed;
 
-            //Changing font colors:
             navigationBar.Background = Brushes.Red;
 
             //Changing button styles:
-            eventsBtnColor.GradientStops[0].Color = Colors.IndianRed;
-            categoryBtn.Background = Brushes.DarkRed;
+            categoryBtn.Background = Brushes.Red;
+            categoryBtn.BorderBrush = Brushes.DarkRed;
 
             foreach (var child in formGrid.Children)
             {
