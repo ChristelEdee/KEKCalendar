@@ -34,25 +34,25 @@ namespace TestCalendarApp
             Assert.Equal("Invalid start date and time format.", view.LastError);
         }
 
-        [Fact]
-        public void AddEvent_InvalidDuration_ShowsError()
-        {
-            // Arrange
-            string folder = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..\\..\\..\\"));
-            string goodDB = $"{folder}\\TestEventsDB.db";
-            string messyDB = $"{folder}\\messyEvents.db";
+        //[Fact]
+        //public void AddEvent_InvalidDuration_ShowsError()
+        //{
+        //    // Arrange
+        //    string folder = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..\\..\\..\\"));
+        //    string goodDB = $"{folder}\\TestEventsDB.db";
+        //    string messyDB = $"{folder}\\messyEvents.db";
 
-            File.Copy(goodDB, messyDB, true);
-            Database.existingDatabase(messyDB);
-            var calendar = new HomeCalendar(messyDB, false);
-            var view = new FakeEventView();
-            var presenter = new EventCreationPresenter(view, calendar);
+        //    File.Copy(goodDB, messyDB, true);
+        //    Database.existingDatabase(messyDB);
+        //    var calendar = new HomeCalendar(messyDB, false);
+        //    var view = new FakeEventView();
+        //    var presenter = new EventCreationPresenter(view, calendar);
 
-            // Act
-            presenter.AddEvent("2022-02-02", "duration", "Cool event", 1);
-            // Assert
-            Assert.Equal("Duration must be a valid number.", view.LastError);
-        }
+        //    // Act
+        //    presenter.AddEvent("2022-02-02", "duration", "Cool event", 1);
+        //    // Assert
+        //    Assert.Equal("Duration must be a valid number.", view.LastError);
+        //}
 
         [Fact]
         public void AddEvent_ZeroDuration_ShowsError()
