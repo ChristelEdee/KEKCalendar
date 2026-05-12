@@ -8,8 +8,8 @@
 
   <Identity
     Name="020ffe3a-57e2-4836-8f7f-1dbb22ae2e00"
-    Publisher="CN=Team Kek"
-    Version="1.0.1.0" />
+    Publisher="CN=Christel"
+    Version="1.0.4.0" />
 
   <Properties>
     <DisplayName>WapProject</DisplayName>
