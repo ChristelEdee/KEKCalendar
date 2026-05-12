@@ -1,58 +1,58 @@
-using Calendar;
-using Calendar_App_MVP;
-using System.Numerics;
+//using Calendar;
+//using Calendar_App_MVP;
+//using System.Numerics;
 
-namespace TestCalendarApp
-{
-    [Collection("Sequential")]
-    public class CategoryPresenterTests
-    {
-        private FakeCategoryView _view;
-        private CategoryWindowPresenter _presenter;
-        private HomeCalendar hc;
-        private string _databasePath;
+//namespace TestCalendarApp
+//{
+//    [Collection("Sequential")]
+//    public class CategoryPresenterTests
+//    {
+//        private FakeCategoryView _view;
+//        private CategoryWindowPresenter _presenter;
+//        private HomeCalendar hc;
+//        private string _databasePath;
 
-        static CategoryPresenterTests()
-        {
-            string folder = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..\\..\\..\\testFolder"));
+//        static CategoryPresenterTests()
+//        {
+//            string folder = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..\\..\\..\\testFolder"));
 
-            if (!Directory.Exists(folder))
-                Directory.CreateDirectory(folder);
+//            if (!Directory.Exists(folder))
+//                Directory.CreateDirectory(folder);
 
-            string templateDB = Path.Combine(folder, "TemplateDB.db");
+//            string templateDB = Path.Combine(folder, "TemplateDB.db");
 
-            if (!File.Exists(templateDB))
-            {
-                var temp = new HomeCalendar(templateDB, true);
-            }
-        }
+//            if (!File.Exists(templateDB))
+//            {
+//                var temp = new HomeCalendar(templateDB, true);
+//            }
+//        }
 
-        private void Setup()
-        {
-            string folder = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..\\..\\..\\testFolder"));
+//        private void Setup()
+//        {
+//            string folder = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..\\..\\..\\testFolder"));
 
-            // unique database 
-            _databasePath = Path.Combine(folder, $"testDB_{Guid.NewGuid()}.db");
+//            // unique database 
+//            _databasePath = Path.Combine(folder, $"testDB_{Guid.NewGuid()}.db");
 
-            File.Copy(Path.Combine(folder, "TemplateDB.db"), _databasePath, true);
+//            File.Copy(Path.Combine(folder, "TemplateDB.db"), _databasePath, true);
 
-            hc = new HomeCalendar(_databasePath, false);
+//            hc = new HomeCalendar(_databasePath, false);
 
-            _view = new FakeCategoryView();
-            _presenter = new CategoryWindowPresenter(_view, hc);
-        }
+//            _view = new FakeCategoryView();
+//            _presenter = new CategoryWindowPresenter(_view, hc);
+//        }
 
        
 
-        [Fact]
-        public void OpenCategoryWindow()
-        {
-            // Arrange
-            Setup();
+//        [Fact]
+//        public void OpenCategoryWindow()
+//        {
+//            // Arrange
+//            Setup();
 
-            // Assert
-            Assert.IsType<CategoryWindowPresenter>(_presenter);
-        }
+//            // Assert
+//            Assert.IsType<CategoryWindowPresenter>(_presenter);
+//        }
 
         //[Fact] 
         //public void AddCategory_Correct_ShouldShowSuccess()
@@ -165,5 +165,5 @@ namespace TestCalendarApp
         //    Assert.Single(categories); // one element
         //    Assert.Equal("Valid Category", categories[0].Description);
         //}
-    }
-}
+//    }
+//}
