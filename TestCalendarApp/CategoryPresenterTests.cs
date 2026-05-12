@@ -95,6 +95,7 @@ namespace TestCalendarApp
         //    Assert.True(_view.ShowErrorCalled);
         //    Assert.Equal("Please enter a category description.", _view.LastError);
         //}
+        
 
 
         //[Fact]
