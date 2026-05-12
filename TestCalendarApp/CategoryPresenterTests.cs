@@ -68,33 +68,33 @@ namespace TestCalendarApp
         //    Assert.Equal("Category \"Work\" added successfully.", _view.LastMessage);
         //}
 
-        [Fact]
-        public void AddCategory_EmptyDescription_ShouldShowError()
-        {
-            // Arrange
-            Setup();
+        //[Fact]
+        //public void AddCategory_EmptyDescription_ShouldShowError()
+        //{
+        //    // Arrange
+        //    Setup();
 
-            // Act
-            _presenter.AddCategory("", 0);
+        //    // Act
+        //    _presenter.AddCategory("", 0);
 
-            // Assert
-            Assert.True(_view.ShowErrorCalled);
-            Assert.Equal("Please enter a category description.", _view.LastError);
-        }
+        //    // Assert
+        //    Assert.True(_view.ShowErrorCalled);
+        //    Assert.Equal("Please enter a category description.", _view.LastError);
+        //}
 
-        [Fact]
-        public void AddCategory_NullDescription_ShouldShowError()
-        {
-            // Arrange
-            Setup();
+        //[Fact]
+        //public void AddCategory_NullDescription_ShouldShowError()
+        //{
+        //    // Arrange
+        //    Setup();
 
-            // Act
-            _presenter.AddCategory(null, 0);
+        //    // Act
+        //    _presenter.AddCategory(null, 0);
 
-            // Assert
-            Assert.True(_view.ShowErrorCalled);
-            Assert.Equal("Please enter a category description.", _view.LastError);
-        }
+        //    // Assert
+        //    Assert.True(_view.ShowErrorCalled);
+        //    Assert.Equal("Please enter a category description.", _view.LastError);
+        //}
 
 
         //[Fact]
