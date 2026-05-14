@@ -57,14 +57,14 @@
     <AppxPackageSigningEnabled>True</AppxPackageSigningEnabled>
     <NoWarn>$(NoWarn);NU1702</NoWarn>
     <EntryPointProjectUniqueName>..\Calendar_App_MVP\Calendar_App_MVP.csproj</EntryPointProjectUniqueName>
-    <PackageCertificateThumbprint>1C1B32DD8FFC72C011C4B63489E2AE8B4D55FB7E</PackageCertificateThumbprint>
+    <PackageCertificateThumbprint>D017C68B7BB2AC325FFCEA1C432620A44F0ED32D</PackageCertificateThumbprint>
     <GenerateAppInstallerFile>False</GenerateAppInstallerFile>
     <AppxPackageSigningTimestampDigestAlgorithm>SHA256</AppxPackageSigningTimestampDigestAlgorithm>
     <AppxAutoIncrementPackageRevision>True</AppxAutoIncrementPackageRevision>
     <GenerateTestArtifacts>True</GenerateTestArtifacts>
     <AppxBundlePlatforms>x86|x64</AppxBundlePlatforms>
     <HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
-    <AppxPackageDir>C:\Users\6250046\in\</AppxPackageDir>
+    <AppxPackageDir>C:\Users\HP\in\</AppxPackageDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x86'">
     <AppxBundle>Always</AppxBundle>
