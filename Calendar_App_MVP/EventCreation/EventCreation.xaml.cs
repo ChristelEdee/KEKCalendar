@@ -70,12 +70,23 @@ namespace Calendar_App_MVP
             this.Close();
             categoryWindow.Show();
         }
+        public void OpenCalendarWindow()
+        {
+            CalendarWindow calendarWindow = new CalendarWindow(_mainPresenter);
+            this.Close();
+            calendarWindow.Show();
+        }
 
         // event handlers
         private void CategoryButton_Click(object sender, RoutedEventArgs e)
         {
             _presenter.OpenCategoryWindow();
         }
+        private void CalendarButton_Click(object sender, RoutedEventArgs e)
+        {
+            _presenter.OpenCalendarWindow();
+        }
+
         private void AddEventButton_Click(object sender, RoutedEventArgs e)
         {
             string startDateTime = startDateTimeInput.Text;

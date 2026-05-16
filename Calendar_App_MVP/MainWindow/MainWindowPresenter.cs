@@ -1,5 +1,6 @@
 ﻿using Calendar;
 using Calendar_App_MVP;
+
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -72,6 +73,10 @@ namespace Calendar_App_MVP
         public CategoryWindowPresenter CreateCategoryPresenter(CategoryWindowViewInterface view)
         {
             return new CategoryWindowPresenter(view, hc);
+        }
+        public CalendarWindowPresenter CreateCalendarWindowPresenter(ICalendarWindowPresenter view)
+        {
+            return new CalendarWindowPresenter(view, hc);
         }
     }
 }

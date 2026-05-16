@@ -3,10 +3,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Calendar;
 
-namespace Calendar_App_MVP.CalendarWindow
+namespace Calendar_App_MVP
 {
-    class ICalendarWindowPresenter
+    public interface ICalendarWindowPresenter
     {
+        void LoadItems(List<CalendarItem> entries);
+        void ShowError(string message);
+
+        void OpenCategoryWindow();
+        void OpenEventCreation();
     }
 }

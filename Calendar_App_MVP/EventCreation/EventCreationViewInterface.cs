@@ -13,6 +13,7 @@ namespace Calendar_App_MVP
         void ShowMessage(string message);
 
         void OpenCategoryWindow();
+        void OpenCalendarWindow();
         void LoadCategories(List<Category> categories);
     }
 }

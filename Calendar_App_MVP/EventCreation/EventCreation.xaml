@@ -34,6 +34,7 @@
                 </Button.Background>
             </Button>
             <Button Name="categoryBtn" Content="Category" HorizontalAlignment="Left" FontSize="15" Background="Transparent" Foreground="White" Click="CategoryButton_Click" FontWeight="SemiBold" BorderBrush="White" Padding="3" Margin="5"></Button>
+            <Button Name="calendarBtn" Content="ViewCalendar" HorizontalAlignment="Left" FontSize="15" Background="Transparent" Foreground="White" Click="CalendarButton_Click" FontWeight="SemiBold" BorderBrush="White" Padding="3" Margin="5"></Button>
         </StackPanel>
 
 

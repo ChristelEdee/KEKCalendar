@@ -48,7 +48,10 @@
         <Button x:Name="CategoriesButton" Width="80" Padding="5" Margin="90,10,0,0"
         HorizontalAlignment="Left" VerticalAlignment="Top" FontWeight="Bold" BorderBrush="Black" BorderThickness="2" Background="White" Foreground="White" >Categories
         </Button>
-        
+        <Button x:Name="CalendarButton" Width="80" Padding="5" Margin="170,10,0,0"
+HorizontalAlignment="Left" VerticalAlignment="Top" FontWeight="Bold" BorderBrush="Black" BorderThickness="2" Background="White" Click="CalendarButton_Click" Foreground="White" >View Calendar
+        </Button>
+
         <Border Grid.Row="3" Margin="10" BorderBrush="White" BorderThickness="5" CornerRadius="3">
             <Grid x:Name="categoriesFormGrid">
                 <Grid.RowDefinitions>
