@@ -41,14 +41,6 @@ namespace Calendar_App_MVP
             EventsButton.Background = ColorThemeManager.btnColor;
             EventsButton.BorderBrush = ColorThemeManager.textColor;
 
-            foreach(var child in categoriesFormGrid.Children)
-            {
-                if(child is Label lbl)
-                {
-                    lbl.Foreground = ColorThemeManager.textColor;
-                }
-            }
-
             AddCategoryButton.Background = ColorThemeManager.btnColor;
             AddCategoryButton.BorderBrush= ColorThemeManager.textColor;
 
@@ -115,14 +107,6 @@ namespace Calendar_App_MVP
             //Changing font colors:
             windowTitle.Foreground = Brushes.DarkBlue;
 
-            foreach (var child in categoriesFormGrid.Children)
-            {
-                if (child is Label lbl)
-                {
-                    lbl.Foreground = Brushes.DarkBlue;
-                }
-            }
-
             //Changing button styles:
             CategoriesButton.Background = Brushes.CornflowerBlue;
             CategoriesButton.BorderBrush = Brushes.DarkBlue;
@@ -161,14 +145,6 @@ namespace Calendar_App_MVP
             //Changing font colors:
             windowTitle.Foreground = Brushes.DarkGreen;
 
-            foreach (var child in categoriesFormGrid.Children)
-            {
-                if (child is Label lbl)
-                {
-                    lbl.Foreground = Brushes.DarkGreen;
-                }
-            }
-
             //Changing button styles:
             CategoriesButton.Background = Brushes.Green;
             CategoriesButton.BorderBrush = Brushes.DarkGreen;
@@ -205,14 +181,6 @@ namespace Calendar_App_MVP
 
             //Changing font colors:
             windowTitle.Foreground = Brushes.DarkOrchid;
-
-            foreach (var child in categoriesFormGrid.Children)
-            {
-                if (child is Label lbl)
-                {
-                    lbl.Foreground = Brushes.DarkOrchid;
-                }
-            }
 
             //Changing button styles:
             CategoriesButton.Background = Brushes.BlueViolet;
@@ -251,14 +219,6 @@ namespace Calendar_App_MVP
 
             //Changing font colors:
             windowTitle.Foreground = Brushes.DarkRed;
-
-            foreach (var child in categoriesFormGrid.Children)
-            {
-                if (child is Label lbl)
-                {
-                    lbl.Foreground = Brushes.DarkRed;
-                }
-            }
 
             //Changing button styles:
             CategoriesButton.Background = Brushes.Red;

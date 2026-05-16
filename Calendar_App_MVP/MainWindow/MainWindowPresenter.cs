@@ -30,38 +30,41 @@ namespace Calendar_App_MVP
         {
             if(string.IsNullOrEmpty(folderName) || string.IsNullOrEmpty(databaseName))
             {
-                view.ShowError("Please provide a valid folder and file name.");
+                view.ShowError("You must provide a folder and file name.");
                 return;
             }
                 
             try
             {
-                string database = $"{folderName}\\{databaseName}.db";
+                string downloadsPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads", "TeamKEKCalendar");
+
+                string calendarFolder = Path.Combine(downloadsPath, folderName);
+
+                string databasePath = $"{calendarFolder}\\{databaseName}.db";
 
                 //If the file exists, we will load the calendar:
-                if (File.Exists(database))
+                if (File.Exists(databasePath))
                 {
-                    view.DisplayConfirmationMessage("Calendar has been successfully imported.");
-                    hc = new HomeCalendar(database, false);
+                    hc = new HomeCalendar(databasePath, false);
+                    view.DisplayConfirmationMessage($"Calendar has been successfully imported.");
                 }
 
                 //If the file does not exist, we will create a new calendar:
                 else
                 {
-                    if (!Directory.Exists(folderName))
-                        Directory.CreateDirectory(folderName);
+                    if (!Directory.Exists(calendarFolder))
+                        Directory.CreateDirectory(calendarFolder);
 
+                    hc = new HomeCalendar(databasePath, true);
                     view.DisplayConfirmationMessage("Calendar has been successfully created.");
-                    hc = new HomeCalendar(database, true);
                 }
-
 
                 view.OpenEventsWindow();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
-                view.ShowError(ex.Message);
+                view.ShowError("Folder or/and file name cannot be accepted. Please try again.");
             }
         }
 
