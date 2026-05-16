@@ -36,6 +36,9 @@ namespace Calendar_App_MVP
             categoryBtn.Background = ColorThemeManager.btnColor;
             categoryBtn.BorderBrush = ColorThemeManager.textColor;
 
+            calendarBtn.Background = ColorThemeManager.btnColor;
+            calendarBtn.BorderBrush = ColorThemeManager.textColor;
+
             shadowEffect.Color = ColorThemeManager.backgroundColor;
             formBackground.Background = ColorThemeManager.btnColor;
 
@@ -135,7 +138,7 @@ namespace Calendar_App_MVP
             }
 
             //Make the clicked button appear selected:
-            greenThemeBtn.BorderBrush = Brushes.White;
+            blueThemeBtn.BorderBrush = Brushes.White;
 
             //Changing main background color:
             backgroundGradient.GradientStops[1].Color = Colors.CornflowerBlue;
@@ -146,6 +149,9 @@ namespace Calendar_App_MVP
             //Changing button styles:
             categoryBtn.Background = Brushes.CornflowerBlue;
             categoryBtn.BorderBrush = Brushes.DarkBlue;
+
+            calendarBtn.Background = Brushes.CornflowerBlue;
+            calendarBtn.BorderBrush = Brushes.DarkBlue;
 
             foreach (var child in formGrid.Children)
             {
@@ -187,6 +193,9 @@ namespace Calendar_App_MVP
             categoryBtn.Background = Brushes.Green;
             categoryBtn.BorderBrush = Brushes.DarkGreen;
 
+            calendarBtn.Background = Brushes.Green;
+            calendarBtn.BorderBrush = Brushes.DarkGreen;
+
             foreach (var child in formGrid.Children)
             {
 
@@ -216,7 +225,7 @@ namespace Calendar_App_MVP
             }
 
             //Make the clicked button appear selected:
-            greenThemeBtn.BorderBrush = Brushes.White;
+            purpleThemeBtn.BorderBrush = Brushes.White;
 
             //Changing main background color:
             backgroundGradient.GradientStops[1].Color = Colors.BlueViolet;
@@ -226,6 +235,9 @@ namespace Calendar_App_MVP
             //Changing button styles:
             categoryBtn.Background = Brushes.BlueViolet;
             categoryBtn.BorderBrush = Brushes.DarkOrchid;
+
+            calendarBtn.Background = Brushes.BlueViolet;
+            calendarBtn.BorderBrush = Brushes.DarkOrchid;
 
             foreach (var child in formGrid.Children)
             {
@@ -255,7 +267,7 @@ namespace Calendar_App_MVP
             }
 
             //Make the clicked button appear selected:
-            greenThemeBtn.BorderBrush = Brushes.White;
+            redThemeBtn.BorderBrush = Brushes.White;
 
             //Changing main background color:
             backgroundGradient.GradientStops[1].Color = Colors.IndianRed;
@@ -265,6 +277,9 @@ namespace Calendar_App_MVP
             //Changing button styles:
             categoryBtn.Background = Brushes.Red;
             categoryBtn.BorderBrush = Brushes.DarkRed;
+
+            calendarBtn.Background = Brushes.Red;
+            calendarBtn.BorderBrush = Brushes.DarkRed;
 
             foreach (var child in formGrid.Children)
             {

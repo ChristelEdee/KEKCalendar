@@ -6,6 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -29,8 +30,19 @@ namespace Calendar_App_MVP
             _presenter = presenter.CreateCalendarWindowPresenter(this);
 
             _presenter.LoadItems();
+
+            //Handling the color theming
+            backgroundGradient.GradientStops[1].Color = ColorThemeManager.backgroundColor;
+
+            foreach(Button btn in navigationBtnsStack.Children)
+            {
+                btn.Background = ColorThemeManager.btnColor;
+                btn.BorderBrush = ColorThemeManager.textColor;
+            }
+
+            applyBtn.Background = ColorThemeManager.btnColor;
         }
-        public void LoadItems(List<CalendarItem> items)
+        public void LoadItems(List<Calendar.CalendarItem> items)
         {
             ItemsGrid.ItemsSource = items;
         }
@@ -59,6 +71,143 @@ namespace Calendar_App_MVP
         private void EventButton_Click(object sender, RoutedEventArgs e)
         {
             _presenter.OpenEventCreation();
+        }
+
+        // Color themes
+        private void blueThemeBtn_Click(object sender, RoutedEventArgs e)
+        {
+            //"Refreshing" the selected button:
+            foreach (Button btn in colorThemesGrid.Children)
+            {
+                if (btn.BorderBrush != Brushes.Transparent)
+                {
+                    btn.BorderBrush = Brushes.Transparent;
+                    break;
+                }
+            }
+
+            //Make the clicked button appear selected:
+            blueThemeBtn.BorderBrush = Brushes.White;
+
+            //Changing main background color:
+            backgroundGradient.GradientStops[1].Color = Colors.CornflowerBlue;
+
+
+            //Changing button styles:
+            foreach (Button btn in navigationBtnsStack.Children)
+            {
+                btn.Background = Brushes.CornflowerBlue;
+                btn.BorderBrush = Brushes.DarkBlue;
+            }
+
+            applyBtn.Background = Brushes.CornflowerBlue;
+
+
+            //Updating fields:
+            ColorThemeManager.backgroundColor = Colors.CornflowerBlue;
+            ColorThemeManager.textColor = Brushes.DarkBlue;
+            ColorThemeManager.btnColor = Brushes.CornflowerBlue;
+        }
+
+        private void greenThemeBtn_Click(object sender, RoutedEventArgs e)
+        {
+            //"Refreshing" the selected button:
+            foreach (Button btn in colorThemesGrid.Children)
+            {
+                if (btn.BorderBrush != Brushes.Transparent)
+                {
+                    btn.BorderBrush = Brushes.Transparent;
+                    break;
+                }
+            }
+
+            //Make the clicked button appear selected:
+            greenThemeBtn.BorderBrush = Brushes.White;
+
+            //Changing main background color:
+            backgroundGradient.GradientStops[1].Color = Colors.Green;
+
+            //Changing button styles:
+            foreach (Button btn in navigationBtnsStack.Children)
+            {
+                btn.Background = Brushes.Green;
+                btn.BorderBrush = Brushes.DarkGreen;
+            }
+
+            applyBtn.Background = Brushes.Green;
+
+            //Updating fields:
+            ColorThemeManager.backgroundColor = Colors.Green;
+            ColorThemeManager.textColor = Brushes.DarkGreen;
+            ColorThemeManager.btnColor = Brushes.Green;
+        }
+
+        private void purpleThemeBtn_Click(object sender, RoutedEventArgs e)
+        {
+            //"Refreshing" the selected button:
+            foreach (Button btn in colorThemesGrid.Children)
+            {
+                if (btn.BorderBrush != Brushes.Transparent)
+                {
+                    btn.BorderBrush = Brushes.Transparent;
+                    break;
+                }
+            }
+
+            //Make the clicked button appear selected:
+            purpleThemeBtn.BorderBrush = Brushes.White;
+
+            //Changing main background color:
+            backgroundGradient.GradientStops[1].Color = Colors.BlueViolet;
+
+            //Changing button styles:
+            foreach (Button btn in navigationBtnsStack.Children)
+            {
+                btn.Background = Brushes.BlueViolet;
+                btn.BorderBrush = Brushes.DarkOrchid;
+            }
+
+            applyBtn.Background = Brushes.DarkOrchid;
+
+
+            //Updating fields:
+            ColorThemeManager.backgroundColor = Colors.BlueViolet;
+            ColorThemeManager.textColor = Brushes.DarkOrchid;
+            ColorThemeManager.btnColor = Brushes.BlueViolet;
+        }
+
+        private void redThemeBtn_Click(object sender, RoutedEventArgs e)
+        {
+            //"Refreshing" the selected button:
+            foreach (Button btn in colorThemesGrid.Children)
+            {
+                if (btn.BorderBrush != Brushes.Transparent)
+                {
+                    btn.BorderBrush = Brushes.Transparent;
+                    break;
+                }
+            }
+
+            //Make the clicked button appear selected:
+            redThemeBtn.BorderBrush = Brushes.White;
+
+            //Changing main background color:
+            backgroundGradient.GradientStops[1].Color = Colors.IndianRed;
+
+            //Changing button styles:
+            foreach (Button btn in navigationBtnsStack.Children)
+            {
+                btn.Background = Brushes.Red;
+                btn.BorderBrush = Brushes.DarkRed;
+            }
+
+            applyBtn.Background = Brushes.Red;
+
+
+            //Updating fields:
+            ColorThemeManager.backgroundColor = Colors.IndianRed;
+            ColorThemeManager.textColor = Brushes.DarkRed;
+            ColorThemeManager.btnColor = Brushes.Red;
         }
     }
 }
