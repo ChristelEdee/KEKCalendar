@@ -44,11 +44,9 @@
         HorizontalAlignment="Left" VerticalAlignment="Top" FontWeight="Bold" BorderBrush="Black" BorderThickness="2" FontSize="15" Background="White" Click="EventsButton_Click" Foreground="White">Add Event(s)</Button>
 
         <Button x:Name="CategoriesButton" Padding="5" Margin="109,10,0,0"
-        HorizontalAlignment="Left" VerticalAlignment="Top" FontWeight="SemiBold" BorderBrush="Black" BorderThickness="2" FontSize="15" Background="White" IsEnabled="False" >Add Categories
+        HorizontalAlignment="Left" VerticalAlignment="Top" FontWeight="Bold" BorderBrush="Black" BorderThickness="2" FontSize="15" Background="White" IsEnabled="False" >Add Categories
         </Button>
-        <Button x:Name="CalendarButton" Width="80" Padding="5" Margin="170,10,0,0"
-HorizontalAlignment="Left" VerticalAlignment="Top" FontWeight="Bold" BorderBrush="Black" BorderThickness="2" Background="White" Click="CalendarButton_Click" Foreground="White" >View Calendar
-        </Button>
+        <Button x:Name="CalendarButton" Padding="5" Margin="231,10,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" FontWeight="Bold" BorderBrush="Black" BorderThickness="2" FontSize="15" Background="White" Click="CalendarButton_Click" Foreground="White" >View Calendar</Button>
 
         <Border Grid.Row="3" Margin="10" BorderBrush="White" BorderThickness="5" CornerRadius="3">
             <Grid x:Name="categoriesFormGrid">

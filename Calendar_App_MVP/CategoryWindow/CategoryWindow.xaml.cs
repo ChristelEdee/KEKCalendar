@@ -38,6 +38,10 @@ namespace Calendar_App_MVP
             CategoriesButton.Background = ColorThemeManager.btnColor;
             CategoriesButton.BorderBrush = ColorThemeManager.textColor;
 
+
+            CalendarButton.Background = ColorThemeManager.btnColor;
+            CalendarButton.BorderBrush = ColorThemeManager.textColor;
+
             EventsButton.Background = ColorThemeManager.btnColor;
             EventsButton.BorderBrush = ColorThemeManager.textColor;
 
@@ -111,6 +115,9 @@ namespace Calendar_App_MVP
             CategoriesButton.Background = Brushes.CornflowerBlue;
             CategoriesButton.BorderBrush = Brushes.DarkBlue;
 
+            CalendarButton.Background = Brushes.CornflowerBlue;
+            CalendarButton.BorderBrush = Brushes.DarkBlue;
+
             EventsButton.Background = Brushes.CornflowerBlue;
             EventsButton.BorderBrush = Brushes.DarkBlue;
 
@@ -149,6 +156,9 @@ namespace Calendar_App_MVP
             CategoriesButton.Background = Brushes.Green;
             CategoriesButton.BorderBrush = Brushes.DarkGreen;
 
+            CalendarButton.Background = Brushes.Green;
+            CalendarButton.BorderBrush = Brushes.DarkGreen;
+
             EventsButton.Background = Brushes.Green;
             EventsButton.BorderBrush = Brushes.DarkGreen;
 
@@ -185,6 +195,9 @@ namespace Calendar_App_MVP
             //Changing button styles:
             CategoriesButton.Background = Brushes.BlueViolet;
             CategoriesButton.BorderBrush = Brushes.DarkOrchid;
+
+            CalendarButton.Background = Brushes.BlueViolet;
+            CalendarButton.BorderBrush = Brushes.DarkOrchid;
 
             EventsButton.Background = Brushes.BlueViolet;
             EventsButton.BorderBrush = Brushes.DarkOrchid;
@@ -223,6 +236,9 @@ namespace Calendar_App_MVP
             //Changing button styles:
             CategoriesButton.Background = Brushes.Red;
             CategoriesButton.BorderBrush = Brushes.DarkRed;
+
+            CalendarButton.Background = Brushes.Red;
+            CalendarButton.BorderBrush = Brushes.DarkRed;
 
             EventsButton.Background = Brushes.Red;
             EventsButton.BorderBrush = Brushes.DarkRed;

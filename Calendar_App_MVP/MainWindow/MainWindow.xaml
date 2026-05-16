@@ -60,7 +60,7 @@
             </Grid>
 
             <TextBlock Name="errorMessage" HorizontalAlignment="Center" Foreground="White" FontWeight="Bold"></TextBlock>
-            <Button Name="submitBtn" Margin="10" BorderThickness="2" Padding="4" FontWeight="Bold" Foreground="White" Click="submitBtn_Click" FontSize="15">Submit</Button>
+            <Button Name="submitBtn" Margin="10" BorderThickness="2" Padding="4" FontWeight="Bold" Foreground="White" BorderBrush="White" Click="submitBtn_Click" FontSize="15">Submit</Button>
 
         </StackPanel>
     </Grid>
