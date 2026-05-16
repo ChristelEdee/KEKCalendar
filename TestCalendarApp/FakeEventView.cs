@@ -23,7 +23,11 @@ namespace TestCalendarApp
         {
             CategoryWindowOpened = true;
         }
-        
+        public void OpenCalendarWindow()
+        {
+            // Not needed for current tests
+        }
+
 
         public void ShowError(string message)
         {

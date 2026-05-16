@@ -71,6 +71,13 @@ namespace Calendar_App_MVP
             eventCreation.Show();
         }
 
+        private void CalendarButton_Click(object sender, RoutedEventArgs e)
+        {
+            CalendarWindow calendarWindow = new CalendarWindow(_mainPresenter);
+            this.Close();
+            calendarWindow.Show();
+        }
+
 
         private void AddCategoryButton_Click(object sender, RoutedEventArgs e)
         {

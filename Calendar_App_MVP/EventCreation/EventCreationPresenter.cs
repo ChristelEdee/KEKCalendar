@@ -1,9 +1,10 @@
-﻿using System;
+﻿using Calendar;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Calendar;
+using System.Windows;
 
 
 namespace Calendar_App_MVP
@@ -35,7 +36,7 @@ namespace Calendar_App_MVP
             try
             {
                 _calendar.events.Add(startDateTime, category, durationInMinutes, details);
-                _view.ShowMessage("Event added successfully.");
+                    _view.ShowMessage("Event added successfully.");
             }
             catch (Exception ex)
             {
@@ -46,6 +47,10 @@ namespace Calendar_App_MVP
         public void OpenCategoryWindow()
         {
             _view.OpenCategoryWindow();
+        }
+        public void OpenCalendarWindow()
+        {
+            _view.OpenCalendarWindow();
         }
         public void LoadCategories()
         {

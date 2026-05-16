@@ -27,7 +27,8 @@
         <StackPanel Orientation="Horizontal" Grid.Row="0">
             <Button Content="Add Event(s)" HorizontalAlignment="Left" FontSize="14" Name="eventsBtn" Padding="5" BorderBrush="White" BorderThickness="2" FontWeight="Bold"  IsEnabled="False">
             </Button>
-            <Button Name="categoryBtn" Content="Add Categories" HorizontalAlignment="Left" FontSize="14" Foreground="White" Click="CategoryButton_Click" FontWeight="Bold" BorderBrush="White" BorderThickness="2" Padding="5"></Button>
+            <Button Name="categoryBtn" Content="Category" HorizontalAlignment="Left" FontSize="15" Background="Transparent" Foreground="White" Click="CategoryButton_Click" FontWeight="SemiBold" BorderBrush="White" Padding="3" Margin="5"></Button>
+            <Button Name="calendarBtn" Content="ViewCalendar" HorizontalAlignment="Left" FontSize="15" Background="Transparent" Foreground="White" Click="CalendarButton_Click" FontWeight="SemiBold" BorderBrush="White" Padding="3" Margin="5"></Button>
         </StackPanel>
 
 
