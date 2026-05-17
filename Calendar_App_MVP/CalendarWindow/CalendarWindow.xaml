@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Calendar_App_MVP"
         mc:Ignorable="d"
-        Title="CalendarWindow" Height="450" Width="800">
+        Title="CalendarWindow" Height="550" Width="800">
     <Window.Background>
         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1" x:Name="backgroundGradient">
             <GradientStop Color="White" Offset="0"/>
@@ -47,32 +47,45 @@
             <TextBlock x:Name="smallTitle" Text="FILTERING OPTIONS" FontWeight="Bold" Grid.Row="1" Margin="0,25,0,10" HorizontalAlignment="Center" FontSize="18"></TextBlock>
             <StackPanel  Margin="10">
                 <TextBlock x:Name="startDateInput" Text="Start Date" Margin="0,5,0,5" FontWeight="Bold"></TextBlock>
-                <TextBox Margin="0,0,0,10"></TextBox>
+                <DatePicker Margin="0,0,0,10"></DatePicker>
                 <TextBlock x:Name="endDateInput" Text="End Date" Margin="0,5,0,5" FontWeight="Bold"></TextBlock>
-                <TextBox Margin="0,0,0,10"></TextBox>
+                <DatePicker Margin="0,0,0,10"></DatePicker>
 
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="auto"/>
                         <ColumnDefinition Width="auto"/>
                     </Grid.ColumnDefinitions>
-                    <CheckBox x:Name="categoryFilterCheckBox" Margin="0,5,5,0" Grid.Column="0"></CheckBox>
-                    <TextBlock Grid.Column="1" Margin="0,5,0,5" FontWeight="Bold">Apply category filter</TextBlock>
+                    <CheckBox x:Name="categoryFilterCheckBox" Margin="0,5,0,0" Grid.Column="0"></CheckBox>
+                    <TextBlock Grid.Column="1" Margin="5,5,0,5" FontWeight="Bold">Apply category filter</TextBlock>
                 </Grid>
-             
-                <ComboBox x:Name="categoryCmBox" FontSize="15" FontWeight="SemiBold"></ComboBox>
 
-                <Button x:Name="applyBtn" Padding="5" Margin="0,25,0,0" FontWeight="Bold" BorderBrush="White" BorderThickness="2" Foreground="White">Apply</Button>
-                
+                <ComboBox x:Name="categoryCmBox" FontSize="15" Margin="0,0,0,10" FontWeight="SemiBold"></ComboBox>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="auto"/>
+                    </Grid.ColumnDefinitions>
+                    <CheckBox x:Name="monthFilterCheckBox" Margin="0,5,5,0" Grid.Column="0"></CheckBox>
+                    <TextBlock Grid.Column="1" Margin="0,5,0,5" FontWeight="Bold">Apply month filter</TextBlock>
+                </Grid>
+
+
+                <ComboBox x:Name="monthCmBox" FontSize="15" FontWeight="SemiBold"></ComboBox>
+
+                <Button x:Name="applyBtn" Padding="5" Margin="0,25,0,0" FontWeight="Bold" BorderBrush="White" BorderThickness="2" Foreground="White" Click="applyBtn_Click">Apply</Button>
+                <Button x:Name="cancelBtn" Padding="5" Margin="0,25,0,0" FontWeight="Bold" BorderBrush="White" BorderThickness="2" Foreground="White" Click="cancelBtn_Click">Cancel</Button>
+
             </StackPanel>
         </StackPanel>
         <DataGrid Grid.Row="1" Grid.Column="1" Margin="10" Name="ItemsGrid" AutoGenerateColumns="False">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Start Date" Binding="{Binding StartDate}" Width="*"/>
-                <DataGridTextColumn Header="Start Time" Binding="{Binding StartTime}" Width="*"/>
+                <DataGridTextColumn Header="Event" Binding="{Binding ShortDescription}" Width="*"/>
+                <DataGridTextColumn Header="Date" Binding="{Binding StartDateTime, StringFormat=d}" Width="*"/>
+                <DataGridTextColumn Header="Time" Binding="{Binding StartDateTime, StringFormat=t}" Width="*"/>
+                <DataGridTextColumn Header="Duration" Binding="{Binding DurationInMinutes}" Width="*"/>
                 <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="*"/>
-                <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*"/>
-                <DataGridTextColumn Header="Duration" Binding="{Binding Duration}" Width="*"/>
                 <DataGridTextColumn Header="Busy Time" Binding="{Binding BusyTime}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>

@@ -19,14 +19,19 @@ namespace Calendar_App_MVP
             _view = view;
             _calendar = calendar;
         }
-        
+
+        public void LoadCategories()
+        {
+            List<Category> categories = _calendar.categories.GetCategoriesList();
+            _view.LoadCategories(categories);
+        }
 
         public void LoadItems(DateTime? start = null, DateTime? end = null, bool filterByCategory = false, int categoryId = 0)
         {
             try
             { 
-                List<CalendarItem> item = _calendar.GetCalendarItems(start, end, filterByCategory, categoryId);
-                _view.LoadItems(item);
+                List<CalendarItem> items = _calendar.GetCalendarItems(start, end, filterByCategory, categoryId);
+                _view.LoadItems(items);
             }
             catch (Exception ex)
             {
@@ -41,5 +46,7 @@ namespace Calendar_App_MVP
         {
             _view.OpenEventCreation();
         }
+
+
     }
 }

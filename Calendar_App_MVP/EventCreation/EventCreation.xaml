@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Calendar_App_MVP"
         mc:Ignorable="d"
-        Title="EventCreation" Height="600" Width="1000">
+        Title="EventCreation" Height="650" Width="1000">
     <Window.Background>
         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1" x:Name="backgroundGradient">
             <GradientStop Color="White" Offset="0"/>
@@ -66,9 +66,22 @@
                     <RowDefinition Height="auto"/>
                     <RowDefinition Height="auto"/>
                 </Grid.RowDefinitions>
+                    
+                <TextBlock Text="Start DateTime:" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="White" FontSize="20" FontWeight="Bold" Margin="10"></TextBlock>
 
-                    <TextBlock Text="Start Date (yyyy/mm/dd):" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="White" FontSize="20" FontWeight="Bold" Margin="10"></TextBlock>
-                <TextBox Name="startDateTimeInput" Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center" Width="200" Margin="0,0,0,15" FontSize="20" TextAlignment="Center"></TextBox>
+                <Grid Grid.Row="1" Margin="0,0,0,15" HorizontalAlignment="Center">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="auto"/>
+                    </Grid.ColumnDefinitions>
+                    <DatePicker Name="dateInput" Margin="0,0,10,0" Grid.Column="0" Width="200" FontSize="23"></DatePicker>
+                    <ComboBox Name="hourCB" Grid.Column="1" FontSize="23" Height="45"></ComboBox>
+                    <TextBlock Grid.Column="2" FontSize="30" Foreground="White" Margin="5,0,5,0">:</TextBlock>
+                    <ComboBox Name="minuteCB" Grid.Column="3" FontSize="23" Height="45"></ComboBox>
+                </Grid>
 
                 <TextBlock Text="Duration (Minutes):" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Top" Foreground="White" FontSize="20" FontWeight="Bold" Margin="10"></TextBlock>
                 <TextBox Name="durationInMinutesInput" Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center" Width="75" Margin="0,0,0,15" FontSize="20" TextAlignment="Center"></TextBox>

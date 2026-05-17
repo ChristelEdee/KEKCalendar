@@ -27,6 +27,7 @@ namespace Calendar_App_MVP
         internal EventCreation(MainWindowPresenter presenter)
         {
             InitializeComponent();
+            PopulateTimeComboBoxes();
 
             // Handling color theming:
             backgroundGradient.GradientStops[1].Color = ColorThemeManager.backgroundColor;
@@ -52,7 +53,9 @@ namespace Calendar_App_MVP
 
             _mainPresenter = presenter;
             _presenter = presenter.CreateEventsPresenter(this);
-            startDateTimeInput.Text = DateTime.Now.ToShortDateString();
+            dateInput.SelectedDate = DateTime.Now;
+            hourCB.SelectedItem = "00";
+            minuteCB.SelectedItem = "00";
             _presenter.LoadCategories();
         }
         public void ShowError(string message)
@@ -91,7 +94,15 @@ namespace Calendar_App_MVP
 
         private void AddEventButton_Click(object sender, RoutedEventArgs e)
         {
-            string startDateTime = startDateTimeInput.Text;
+
+            if (dateInput.SelectedDate == null)
+            {
+                ShowError("Please select a date."); 
+                return;
+            }
+
+
+            string startDateTimeString = $"{dateInput.SelectedDate:yyyy-MM-dd} {hourCB.SelectedItem}:{minuteCB.SelectedItem}";
             string duration = durationInMinutesInput.Text;
             string details = detailsInput.Text;
             if (categorySelect.SelectedValue == null)
@@ -99,7 +110,7 @@ namespace Calendar_App_MVP
                 ShowError("Please select a category."); return;
             }
             int category = (int)categorySelect.SelectedValue;
-            _presenter.AddEvent(startDateTime,duration,details,category);
+            _presenter.AddEvent(startDateTimeString,duration,details,category);
 
             RefreshForm();
         }
@@ -111,13 +122,35 @@ namespace Calendar_App_MVP
         }
         private void CancelEventButton_Click(object sender, RoutedEventArgs e)
         {
-            startDateTimeInput.Text = "";
+            dateInput.SelectedDate = null;
             durationInMinutesInput.Text = "";
             detailsInput.Text = "";
             categorySelect.SelectedIndex = -1;
 
             MessageDisplay.Text = "";
         }
+
+        private void PopulateTimeComboBoxes()
+        {
+            List<string> hours = new List<string>() 
+            { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", 
+              "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23"
+            };
+
+            List<string> minutes = new List<string>()
+            {
+                "00", "01", "02", "03", "04", "05", "06", "07", "08", "09",
+                "10", "11", "12", "13", "14", "15", "16", "17", "18", "19",
+                "20", "21", "22", "23", "24", "25", "26", "27", "28", "29",
+                "30", "31", "32", "33", "34", "35", "36", "37", "38", "39",
+                "40", "41", "42", "43", "44", "45", "46", "47", "48", "49",
+                "50", "51", "52", "53", "54", "55", "56", "57", "58", "59"
+            };
+
+            hourCB.ItemsSource = hours;
+            minuteCB.ItemsSource = minutes;
+        }
+
         public void LoadCategories(List<Category> categories)
         {
             categorySelect.ItemsSource = categories;
