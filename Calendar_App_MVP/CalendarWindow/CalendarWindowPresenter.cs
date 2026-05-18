@@ -47,6 +47,32 @@ namespace Calendar_App_MVP
             _view.OpenEventCreation();
         }
 
+        /// <summary>
+        /// Filters calendar items to only those starting within the given month of the current year.
+        /// Results are sorted by date (earliest first)
+        /// </summary>
+        /// <param name="monthName"> Month name matching the ComboBox item </param>
+        public void FilterByMonth(string monthName)
+        {
+            int monthNumber;
+            try
+            {
+                monthNumber = DateTime.ParseExact(monthName, "MMMM",
+                    System.Globalization.CultureInfo.InvariantCulture).Month;
+            }
+            catch
+            {
+                _view.ShowError("Please select a valid month.");
+                return;
+            }
+
+            int year = DateTime.Now.Year;
+            DateTime start = new DateTime(year, monthNumber, 1);
+            DateTime end = start.AddMonths(1).AddSeconds(-1);
+
+            LoadItems(start, end);
+        }
+
 
     }
 }
