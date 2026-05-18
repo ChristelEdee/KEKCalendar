@@ -239,12 +239,12 @@ namespace Calendar_App_MVP
 
         private void cancelBtn_Click(object sender, RoutedEventArgs e)
         {
-            //monthFilterCheckBox.IsChecked = false;
-            //monthCmBox.SelectedIndex = -1;
-            //categoryFilterCheckBox.IsChecked = false;
-            //categoryCmBox.SelectedIndex = -1;
+            monthFilterCheckBox.IsChecked = false;
+            monthCmBox.SelectedIndex = -1;
+            categoryFilterCheckBox.IsChecked = false;
+            categoryCmBox.SelectedIndex = -1;
 
-            //_presenter.LoadItems();
+            _presenter.LoadItems();
         }
 
         private void applyBtn_Click(object sender, RoutedEventArgs e)
