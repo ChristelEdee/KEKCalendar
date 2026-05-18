@@ -14,33 +14,60 @@ namespace TestCalendarApp
         public List<CalendarItem>? LastLoadedItems { get; private set; }
         public List<Category>? LastLoadedCategories { get; private set; }
         public string? LastError { get; private set; }
-        public bool CategoryWindowOpened { get; private set; }
-        public bool EventCreationOpened { get; private set; }
 
-        public void LoadItems(List<CalendarItem> entries) => LastLoadedItems = entries;
-        public void LoadCategories(List<Category> categories) => LastLoadedCategories = categories;
-        public void ShowError(string message) => LastError = message;
-        public void OpenCategoryWindow() => CategoryWindowOpened = true;
-        public void OpenEventCreation() => EventCreationOpened = true;
-    }
+        public bool CalledLoadItems = false;
+        public bool CalledLoadCategories = false;
+        public bool CalledShowError = false;
+        public bool CalledOpenCategoryWindow = false;
+        public bool CalledOpenEventCreation = false;
 
-    internal static class Helper
-    {
-        public static (HomeCalendar calendar, string dbPath) CreateTempCalendar(
-            IEnumerable<(DateTime start, double durationMins, int categoryId, string details)> events)
+
+        public void LoadItems(List<CalendarItem> entries)
         {
-            string dbPath = Path.Combine(Path.GetTempPath(), $"test_{Guid.NewGuid():N}.db");
-            var calendar = new HomeCalendar(dbPath, newDB: true);
-            foreach (var (start, dur, cat, details) in events)
-                calendar.events.Add(start, cat, dur, details);
-            return (calendar, dbPath);
+            LastLoadedItems = entries;
+            CalledLoadItems = true;
         }
 
-        public static void Cleanup(string dbPath)
+        public void LoadCategories(List<Category> categories)
         {
-            try { File.Delete(dbPath); } catch { }
+            LastLoadedCategories = categories;
+            CalledLoadCategories = true;
+        }
+
+        public void ShowError(string message)
+        {
+            LastError = message;
+            CalledShowError = true;
+        }
+        public void OpenCategoryWindow()
+        {
+            CalledOpenCategoryWindow = true;
+        }
+
+        public void OpenEventCreation()
+        {
+            CalledOpenEventCreation = true;
+
         }
     }
+        internal static class Helper
+        {
+            public static (HomeCalendar calendar, string dbPath) CreateTempCalendar(
+                IEnumerable<(DateTime start, double durationMins, int categoryId, string details)> events)
+            {
+                string dbPath = Path.Combine(Path.GetTempPath(), $"test_{Guid.NewGuid():N}.db");
+                var calendar = new HomeCalendar(dbPath, newDB: true);
+                foreach (var (start, dur, cat, details) in events)
+                    calendar.events.Add(start, cat, dur, details);
+                return (calendar, dbPath);
+            }
+
+            public static void Cleanup(string dbPath)
+            {
+                try { File.Delete(dbPath); } catch { }
+            }
+        }
+
 
     public class TestCalendarWindowPresenter
     {
@@ -60,6 +87,8 @@ namespace TestCalendarApp
             var presenter = new CalendarWindowPresenter(view, calendar);
 
             presenter.FilterByMonth("March");
+
+            Assert.True(view.CalledLoadItems);
 
             Assert.NotNull(view.LastLoadedItems);
             Assert.Single(view.LastLoadedItems!);
@@ -81,6 +110,7 @@ namespace TestCalendarApp
 
             presenter.FilterByMonth("June");
 
+            Assert.True(view.CalledLoadItems);
             Assert.Equal(3, view.LastLoadedItems!.Count);
             Assert.Equal("Early", view.LastLoadedItems[0].ShortDescription);
             Assert.Equal("Mid", view.LastLoadedItems[1].ShortDescription);
@@ -100,6 +130,7 @@ namespace TestCalendarApp
 
             presenter.FilterByMonth("February");
 
+            Assert.True(view.CalledLoadItems);
             Assert.NotNull(view.LastLoadedItems);
             Assert.Empty(view.LastLoadedItems!);
             Helper.Cleanup(db);
@@ -117,6 +148,7 @@ namespace TestCalendarApp
 
             presenter.FilterByMonth("May");
 
+            Assert.True(view.CalledLoadItems);
             Assert.Single(view.LastLoadedItems!);
             Helper.Cleanup(db);
         }
@@ -133,6 +165,7 @@ namespace TestCalendarApp
 
             presenter.FilterByMonth("September");
 
+            Assert.True(view.CalledLoadItems);
             Assert.Single(view.LastLoadedItems!);
             Helper.Cleanup(db);
         }
