@@ -30,6 +30,8 @@ namespace Calendar_App_MVP
             _presenter = presenter.CreateCalendarWindowPresenter(this);
 
             _presenter.LoadItems();
+            _presenter.LoadCategories();
+            PopulateMonthComboBox();
 
             //Handling the color theming
             backgroundGradient.GradientStops[1].Color = ColorThemeManager.backgroundColor;
@@ -41,11 +43,21 @@ namespace Calendar_App_MVP
             }
 
             applyBtn.Background = ColorThemeManager.btnColor;
+            cancelBtn.Background = ColorThemeManager.btnColor;
         }
         public void LoadItems(List<Calendar.CalendarItem> items)
         {
             ItemsGrid.ItemsSource = items;
         }
+
+        public void LoadCategories(List<Category> categories)
+        {
+            categoryCmBox.ItemsSource = categories;
+            categoryCmBox.DisplayMemberPath = "Description";
+            categoryCmBox.SelectedValuePath = "Id";
+        }
+
+
         public void ShowError(string message)
         {
             MessageBox.Show(message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -61,6 +73,13 @@ namespace Calendar_App_MVP
             EventCreation eventCreation = new EventCreation(_mainPresenter);
             this.Close();
             eventCreation.Show();
+        }
+
+        private void PopulateMonthComboBox()
+        {
+            List<string> months = new List<string>() { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" };
+
+            monthCmBox.ItemsSource = months;
         }
 
         // event handlers
@@ -101,6 +120,8 @@ namespace Calendar_App_MVP
             }
 
             applyBtn.Background = Brushes.CornflowerBlue;
+            cancelBtn.Background = Brushes.CornflowerBlue;
+
 
 
             //Updating fields:
@@ -135,6 +156,8 @@ namespace Calendar_App_MVP
             }
 
             applyBtn.Background = Brushes.Green;
+            cancelBtn.Background = Brushes.Green;
+
 
             //Updating fields:
             ColorThemeManager.backgroundColor = Colors.Green;
@@ -168,6 +191,8 @@ namespace Calendar_App_MVP
             }
 
             applyBtn.Background = Brushes.DarkOrchid;
+            cancelBtn.Background = Brushes.DarkOrchid;
+
 
 
             //Updating fields:
@@ -202,12 +227,24 @@ namespace Calendar_App_MVP
             }
 
             applyBtn.Background = Brushes.Red;
+            cancelBtn.Background = Brushes.Red;
+
 
 
             //Updating fields:
             ColorThemeManager.backgroundColor = Colors.IndianRed;
             ColorThemeManager.textColor = Brushes.DarkRed;
             ColorThemeManager.btnColor = Brushes.Red;
+        }
+
+        private void cancelBtn_Click(object sender, RoutedEventArgs e)
+        {
+            //RESETS THE FIELDS OF THE FILTER THING WTV
+        }
+
+        private void applyBtn_Click(object sender, RoutedEventArgs e)
+        {
+            //APPLIES THE FILTER
         }
     }
 }

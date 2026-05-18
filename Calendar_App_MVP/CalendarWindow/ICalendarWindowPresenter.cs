@@ -10,6 +10,7 @@ namespace Calendar_App_MVP
     public interface ICalendarWindowPresenter
     {
         void LoadItems(List<CalendarItem> entries);
+        void LoadCategories(List<Category> categories);
         void ShowError(string message);
 
         void OpenCategoryWindow();
