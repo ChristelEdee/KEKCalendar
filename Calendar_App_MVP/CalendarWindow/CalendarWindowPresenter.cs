@@ -110,5 +110,24 @@ namespace Calendar_App_MVP
             }
         }
 
+
+        public void LoadItemsByMonth(DateTime? start = null, DateTime? end = null, bool filterByCategory = false, int categoryId = 0)
+        {
+            try
+            {
+                List<CalendarItemsByMonth> items = _calendar.GetCalendarItemsByMonth(start, end, filterByCategory, categoryId);
+                _view.LoadItemsByMonth(items);
+            }
+            catch (Exception ex)
+            {
+                _view.ShowError($"Failed to load calendar items by month: {ex.Message}");
+            }
+        }
+
+        public void OpenUpdateEventWindow(CalendarItem item)
+        {
+            _view.OpenUpdateEventWindow(item);
+        }
+
     }
 }

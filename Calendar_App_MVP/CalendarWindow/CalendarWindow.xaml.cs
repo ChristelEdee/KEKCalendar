@@ -1,4 +1,5 @@
-﻿using Calendar;
+﻿using CalendarItem = Calendar.CalendarItem;
+using Calendar;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -24,6 +25,8 @@ namespace Calendar_App_MVP
     {
         private readonly CalendarWindowPresenter _presenter;
         private readonly MainWindowPresenter _mainPresenter;
+        private bool _isMonthView = false;
+
         public CalendarWindow(MainWindowPresenter presenter)
         {
             InitializeComponent();
@@ -52,6 +55,8 @@ namespace Calendar_App_MVP
         /// <param name="items">A list of calendar items.</param>
         public void LoadItems(List<Calendar.CalendarItem> items)
         {
+            _isMonthView = false;
+            ShowCalendarItemColumns();
             ItemsGrid.ItemsSource = items;
         }
 
@@ -267,26 +272,22 @@ namespace Calendar_App_MVP
 
         private void applyBtn_Click(object sender, RoutedEventArgs e)
         {
-            if (monthSummaryCheckBox.IsChecked == true)
-            {
-                if(startDateInput.SelectedDate == null || endDateInput.SelectedDate == null)
-                    return;
-
-               // _presenter.FilterByMonth(monthCmBox.SelectedItem.ToString());
-            }
-            else
-            {
-                _presenter.LoadItems();
-            }
+            ApplyCurrentFilter();
         }
 
         private void MenuItem_Modify_Clicked(object sender, RoutedEventArgs e)
         {
-            //TODO
+            OpenModifyForSelected();
         }
 
         private void MenuItem_Delete_Clicked(object sender, RoutedEventArgs e)
         {
+            if (_isMonthView)
+            {
+                MessageBox.Show("Switch to the default view to delete individual events.", "Not available", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
             var selected = ItemsGrid.SelectedItem as Calendar.CalendarItem;
       
             if (selected != null)
@@ -316,6 +317,106 @@ namespace Calendar_App_MVP
             }
         }
 
-        
+        public void LoadItemsByMonth(List<CalendarItemsByMonth> entries)
+        {
+            _isMonthView = true;
+            ShowMonthSummaryColumns();
+            ItemsGrid.ItemsSource = entries;
+        }
+
+        public void OpenUpdateDialog(CalendarItem item)
+        {
+            var dialog = new UpdateEventWindow(item, _presenter, _mainPresenter);
+            dialog.Owner = this;
+            if (dialog.ShowDialog() == true)
+                _presenter.LoadItems();
+        }
+
+        public class CalendarItemsByMonth
+        {
+            public string Month { get; set; }
+            public int TotalBusyTime { get; set; }
+        }
+
+        public void OpenUpdateEventWindow(CalendarItem item)
+        {
+            int eventId = item.EventID;
+
+            var updateWindow = new UpdateEventWindow(_mainPresenter, item) { Owner = this };
+            bool? result = updateWindow.ShowDialog();
+
+            if (result == true)
+            {
+                ApplyCurrentFilter();
+
+                foreach (var gridItem in ItemsGrid.Items)
+                {
+                    if (gridItem is CalendarItem ci && ci.EventID == eventId)
+                    {
+                        ItemsGrid.SelectedItem = ci;
+                        ItemsGrid.ScrollIntoView(ci);
+                        ItemsGrid.Focus();
+                        break;
+                    }
+                }
+            }
+        }
+
+        private void ApplyCurrentFilter()
+        {
+            DateTime? start = startDateInput.SelectedDate;
+            DateTime? end = endDateInput.SelectedDate;
+            bool filterByCategory = categoryFilterCheckBox.IsChecked == true;
+            int categoryId = filterByCategory && categoryCmBox.SelectedValue != null
+                ? (int)categoryCmBox.SelectedValue
+                : 0;
+
+            if (monthSummaryCheckBox.IsChecked == true)
+                _presenter.LoadItemsByMonth(start, end, filterByCategory, categoryId);
+            else
+                _presenter.LoadItems(start, end, filterByCategory, categoryId);
+        }
+
+        private void ShowCalendarItemColumns()
+        {
+            ItemsGrid.Columns.Clear();
+            ItemsGrid.Columns.Add(new DataGridTextColumn { Header = "Event", Binding = new System.Windows.Data.Binding("ShortDescription"), Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
+            ItemsGrid.Columns.Add(new DataGridTextColumn { Header = "Date", Binding = new System.Windows.Data.Binding("StartDateTime") { StringFormat = "d" }, Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
+            ItemsGrid.Columns.Add(new DataGridTextColumn { Header = "Time", Binding = new System.Windows.Data.Binding("StartDateTime") { StringFormat = "t" }, Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
+            ItemsGrid.Columns.Add(new DataGridTextColumn { Header = "Duration", Binding = new System.Windows.Data.Binding("DurationInMinutes"), Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
+            ItemsGrid.Columns.Add(new DataGridTextColumn { Header = "Category", Binding = new System.Windows.Data.Binding("Category"), Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
+            ItemsGrid.Columns.Add(new DataGridTextColumn { Header = "Busy Time", Binding = new System.Windows.Data.Binding("BusyTime"), Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
+        }
+
+        private void ShowMonthSummaryColumns()
+        {
+            ItemsGrid.Columns.Clear();
+            ItemsGrid.Columns.Add(new DataGridTextColumn { Header = "Month", Binding = new System.Windows.Data.Binding("Month"), Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
+            ItemsGrid.Columns.Add(new DataGridTextColumn { Header = "Total Events", Binding = new System.Windows.Data.Binding("Items.Count"), Width = new DataGridLength(1, DataGridLengthUnitType.Star) });
+            ItemsGrid.Columns.Add(new DataGridTextColumn { Header = "Total Busy Time", Binding = new System.Windows.Data.Binding("TotalBusyTime"), Width = new DataGridLength(2, DataGridLengthUnitType.Star) });
+        }
+
+        private void ItemsGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            var dep = (DependencyObject)e.OriginalSource;
+            while (dep != null && !(dep is DataGridRow))
+                dep = VisualTreeHelper.GetParent(dep);
+
+            if (dep is DataGridRow)
+                OpenModifyForSelected();
+        }
+
+        private void OpenModifyForSelected()
+        {
+            if (_isMonthView)
+            {
+                MessageBox.Show("Switch to the standard view to edit individual events.", "Month Summary View", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            var selected = ItemsGrid.SelectedItem as CalendarItem;
+            if (selected != null)
+                _presenter.OpenUpdateEventWindow(selected);
+        }
     }
 }
