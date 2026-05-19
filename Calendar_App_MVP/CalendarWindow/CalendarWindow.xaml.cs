@@ -239,12 +239,29 @@ namespace Calendar_App_MVP
 
         private void cancelBtn_Click(object sender, RoutedEventArgs e)
         {
-            //RESETS THE FIELDS OF THE FILTER THING WTV
+            monthFilterCheckBox.IsChecked = false;
+            monthCmBox.SelectedIndex = -1;
+            categoryFilterCheckBox.IsChecked = false;
+            categoryCmBox.SelectedIndex = -1;
+
+            _presenter.LoadItems();
         }
 
         private void applyBtn_Click(object sender, RoutedEventArgs e)
         {
-            //APPLIES THE FILTER
+            if (monthFilterCheckBox.IsChecked == true)
+            {
+                if (monthCmBox.SelectedItem == null)
+                {
+                    ShowError("Please select a month before applying the month filter.");
+                    return;
+                }
+                _presenter.FilterByMonth(monthCmBox.SelectedItem.ToString());
+            }
+            else
+            {
+                _presenter.LoadItems();
+            }
         }
     }
 }

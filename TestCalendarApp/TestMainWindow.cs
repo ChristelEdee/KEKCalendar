@@ -161,11 +161,7 @@ namespace TestCalendarApp
             //    //Assert
             //    Assert.IsType<CategoryWindowPresenter>(newPresenter);
             //}
-            [Fact]
-            public void Test1()
-            {
-
-            }
+            
         }
     }
 }
