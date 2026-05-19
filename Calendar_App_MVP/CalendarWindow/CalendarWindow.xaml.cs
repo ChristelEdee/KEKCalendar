@@ -256,7 +256,17 @@ namespace Calendar_App_MVP
                     ShowError("Please select a month before applying the month filter.");
                     return;
                 }
-                _presenter.FilterByMonth(monthCmBox.SelectedItem.ToString());
+                if (startDatePicker.SelectedDate == null || endDatePicker.SelectedDate == null)
+                {
+                    ShowError("Please select a start and end date.");
+                    return;
+                }
+
+                int month = monthCmBox.SelectedIndex + 1;
+                DateTime start = startDatePicker.SelectedDate.Value;
+                DateTime end = endDatePicker.SelectedDate.Value;
+
+                _presenter.FilterByMonth(month, start.Year, end.Year);
             }
             else
             {

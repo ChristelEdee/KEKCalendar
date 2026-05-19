@@ -86,7 +86,7 @@ namespace TestCalendarApp
             var view = new FakeCalendarWindowView();
             var presenter = new CalendarWindowPresenter(view, calendar);
 
-            presenter.FilterByMonth("March");
+            presenter.FilterByMonth(3, CurrentYear, CurrentYear);
 
             Assert.True(view.CalledLoadItems);
 
@@ -108,7 +108,7 @@ namespace TestCalendarApp
             var view = new FakeCalendarWindowView();
             var presenter = new CalendarWindowPresenter(view, calendar);
 
-            presenter.FilterByMonth("June");
+            presenter.FilterByMonth(6, CurrentYear, CurrentYear);
 
             Assert.True(view.CalledLoadItems);
             Assert.Equal(3, view.LastLoadedItems!.Count);
@@ -128,7 +128,7 @@ namespace TestCalendarApp
             var view = new FakeCalendarWindowView();
             var presenter = new CalendarWindowPresenter(view, calendar);
 
-            presenter.FilterByMonth("February");
+            presenter.FilterByMonth(2, CurrentYear, CurrentYear);
 
             Assert.True(view.CalledLoadItems);
             Assert.NotNull(view.LastLoadedItems);
@@ -146,7 +146,7 @@ namespace TestCalendarApp
             var view = new FakeCalendarWindowView();
             var presenter = new CalendarWindowPresenter(view, calendar);
 
-            presenter.FilterByMonth("May");
+            presenter.FilterByMonth(5, CurrentYear, CurrentYear);
 
             Assert.True(view.CalledLoadItems);
             Assert.Single(view.LastLoadedItems!);
@@ -163,7 +163,7 @@ namespace TestCalendarApp
             var view = new FakeCalendarWindowView();
             var presenter = new CalendarWindowPresenter(view, calendar);
 
-            presenter.FilterByMonth("September");
+            presenter.FilterByMonth(9, CurrentYear, CurrentYear);
 
             Assert.True(view.CalledLoadItems);
             Assert.Single(view.LastLoadedItems!);

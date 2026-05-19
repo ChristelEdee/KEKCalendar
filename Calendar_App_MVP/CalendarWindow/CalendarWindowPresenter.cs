@@ -48,29 +48,30 @@ namespace Calendar_App_MVP
         }
 
         /// <summary>
-        /// Filters calendar items to only those starting within the given month of the current year.
+        /// Filters calendar items to only those starting within the given month.
         /// Results are sorted by date (earliest first)
         /// </summary>
         /// <param name="monthName"> Month name matching the ComboBox item </param>
-        public void FilterByMonth(string monthName)
+        public void FilterByMonth(int month, int startYear, int endYear)
         {
-            int monthNumber;
             try
             {
-                monthNumber = DateTime.ParseExact(monthName, "MMMM",
-                    System.Globalization.CultureInfo.InvariantCulture).Month;
+                List<CalendarItem> allItems = _calendar.GetCalendarItems(
+                    new DateTime(startYear, 1, 1),
+                    new DateTime(endYear, 12, 31, 23, 59, 59),
+                    false, 0);
+
+                List<CalendarItem> filtered = allItems
+                    .Where(item => item.StartDateTime.Month == month)
+                    .ToList();
+
+                _view.LoadItems(filtered);
             }
-            catch
+            catch (Exception ex)
             {
-                _view.ShowError("Please select a valid month.");
-                return;
+                _view.ShowError($"Failed to load calendar items: {ex.Message}");
             }
 
-            int year = DateTime.Now.Year;
-            DateTime start = new DateTime(year, monthNumber, 1);
-            DateTime end = start.AddMonths(1).AddSeconds(-1);
-
-            LoadItems(start, end);
         }
 
 
