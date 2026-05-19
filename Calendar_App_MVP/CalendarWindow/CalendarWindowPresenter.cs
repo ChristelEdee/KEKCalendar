@@ -52,13 +52,17 @@ namespace Calendar_App_MVP
         /// Results are sorted by date (earliest first)
         /// </summary>
         /// <param name="monthName"> Month name matching the ComboBox item </param>
-        public void FilterByMonth(int month, int startYear, int endYear)
+        public void FilterByMonth(int month, int? startYear = null, int? endYear = null)
         {
             try
             {
+                // Use current year if not specified
+                int actualStartYear = startYear ?? DateTime.Now.Year;
+                int actualEndYear = endYear ?? DateTime.Now.Year;
+
                 List<CalendarItem> allItems = _calendar.GetCalendarItems(
-                    new DateTime(startYear, 1, 1),
-                    new DateTime(endYear, 12, 31, 23, 59, 59),
+                    new DateTime(actualStartYear, 1, 1),
+                    new DateTime(actualEndYear, 12, 31, 23, 59, 59),
                     false, 0);
 
                 List<CalendarItem> filtered = allItems
