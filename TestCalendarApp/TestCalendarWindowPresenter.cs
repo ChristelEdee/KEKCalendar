@@ -164,7 +164,6 @@ namespace TestCalendarApp
             var presenter = new CalendarWindowPresenter(view, calendar);
 
             presenter.FilterByMonth(9, CurrentYear, CurrentYear);
-
             Assert.True(view.CalledLoadItems);
             Assert.Single(view.LastLoadedItems!);
             Helper.Cleanup(db);
