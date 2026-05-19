@@ -117,12 +117,17 @@ namespace Calendar_App_MVP
 
         private void RefreshForm()
         {
+            hourCB.SelectedItem = "00";
+            minuteCB.SelectedItem = "00";
             durationInMinutesInput.Text = "";
             detailsInput.Text = "";
         }
         private void CancelEventButton_Click(object sender, RoutedEventArgs e)
         {
             dateInput.SelectedDate = null;
+            hourCB.SelectedItem = "00";
+            minuteCB.SelectedItem = "00";
+
             durationInMinutesInput.Text = "";
             detailsInput.Text = "";
             categorySelect.SelectedIndex = -1;

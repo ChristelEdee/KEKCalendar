@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -45,11 +46,20 @@ namespace Calendar_App_MVP
             applyBtn.Background = ColorThemeManager.btnColor;
             cancelBtn.Background = ColorThemeManager.btnColor;
         }
+
+        /// <summary>
+        /// Loads the items in the user's calendar into the data grid.
+        /// </summary>
+        /// <param name="items">A list of calendar items.</param>
         public void LoadItems(List<Calendar.CalendarItem> items)
         {
             ItemsGrid.ItemsSource = items;
         }
 
+        /// <summary>
+        /// Populated the categories combobox with all the existant categories in the app.
+        /// </summary>
+        /// <param name="categories">A list of categories.</param>
         public void LoadCategories(List<Category> categories)
         {
             categoryCmBox.ItemsSource = categories;
@@ -57,23 +67,35 @@ namespace Calendar_App_MVP
             categoryCmBox.SelectedValuePath = "Id";
         }
 
-
+        /// <summary>
+        /// Displays a message box error to the user.
+        /// </summary>
+        /// <param name="message">An error message to be displayed.</param>
         public void ShowError(string message)
         {
             MessageBox.Show(message, "Error", MessageBoxButton.OK, MessageBoxImage.Error);
         }
+
+        /// <summary>
+        /// Closes the current window and opens the category window.
+        /// </summary>
         public void OpenCategoryWindow()
         {
             CategoryWindow categoryWindow = new CategoryWindow(_mainPresenter);
             this.Close();
             categoryWindow.Show();
         }
+
+        /// <summary>
+        /// Closes the current window and opens the events window.
+        /// </summary>
         public void OpenEventCreation()
         {
             EventCreation eventCreation = new EventCreation(_mainPresenter);
             this.Close();
             eventCreation.Show();
         }
+
 
         private void PopulateMonthComboBox()
         {
@@ -82,7 +104,7 @@ namespace Calendar_App_MVP
             monthCmBox.ItemsSource = months;
         }
 
-        // event handlers
+        // ---------------- EVENT HANDLERS --------------------------------
         private void CategoryButton_Click(object sender, RoutedEventArgs e)
         {
             _presenter.OpenCategoryWindow();
@@ -92,7 +114,8 @@ namespace Calendar_App_MVP
             _presenter.OpenEventCreation();
         }
 
-        // Color themes
+
+        //---------------- COLOR THEMES MANAGER ----------------------------
         private void blueThemeBtn_Click(object sender, RoutedEventArgs e)
         {
             //"Refreshing" the selected button:
@@ -237,6 +260,8 @@ namespace Calendar_App_MVP
             ColorThemeManager.btnColor = Brushes.Red;
         }
 
+
+        //---------------- FILTERING AND MENU ITEMS ---------------------------
         private void cancelBtn_Click(object sender, RoutedEventArgs e)
         {
             monthFilterCheckBox.IsChecked = false;
@@ -263,5 +288,43 @@ namespace Calendar_App_MVP
                 _presenter.LoadItems();
             }
         }
+
+        private void MenuItem_Modify_Clicked(object sender, RoutedEventArgs e)
+        {
+            //TODO
+        }
+
+        private void MenuItem_Delete_Clicked(object sender, RoutedEventArgs e)
+        {
+            var selected = ItemsGrid.SelectedItem as Calendar.CalendarItem;
+      
+            if (selected != null)
+            {
+                MessageBoxResult result = MessageBox.Show($"Are you sure you want to delete the following event: '{selected.ShortDescription}'? This action cannot be undone.", "Delete event", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+
+                int index = ItemsGrid.SelectedIndex;
+
+                if (result == MessageBoxResult.Yes)
+                {
+                    _presenter.DeleteEvent(selected.EventID);
+
+
+                    //Selecting the next row:
+                    if (ItemsGrid.Items.Count > 0)
+                    {
+                        if (index >= ItemsGrid.Items.Count)
+                            index = ItemsGrid.Items.Count - 1;
+
+                        var nextItem = ItemsGrid.Items[index];
+
+                        ItemsGrid.SelectedItem = nextItem;
+                        ItemsGrid.Focus();
+                    }
+                }
+                    
+            }
+        }
+
+        
     }
 }

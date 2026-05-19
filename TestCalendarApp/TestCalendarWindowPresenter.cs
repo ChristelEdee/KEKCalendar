@@ -169,5 +169,35 @@ namespace TestCalendarApp
             Assert.Single(view.LastLoadedItems!);
             Helper.Cleanup(db);
         }
+
+
+        [Fact]
+        public void DeleteEvent_SelectedEvent_IsSuccessfullyDeleted()
+        {
+            //Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+                (new DateTime(CurrentYear, 9, 1, 0, 0, 0), 30.0, DefaultCategoryId, "First of September"),
+                (new DateTime(CurrentYear, 9, 2, 0, 0, 0), 30.0, DefaultCategoryId, "Second of September"),
+                (new DateTime(CurrentYear, 9, 3, 0, 0, 0), 30.0, DefaultCategoryId, "Third of September"),
+
+            });
+
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+            
+            presenter.FilterByMonth("September");
+            int eventsCount = view.LastLoadedItems.Count;
+            CalendarItem itemToDelete = view.LastLoadedItems[0];
+
+
+            //Act
+            presenter.DeleteEvent(itemToDelete.EventID);
+
+            //Assert
+            Assert.Equal(eventsCount - 1, view.LastLoadedItems.Count);
+            Assert.DoesNotContain(itemToDelete, view.LastLoadedItems);
+            Helper.Cleanup(db);
+        }
     }
 }

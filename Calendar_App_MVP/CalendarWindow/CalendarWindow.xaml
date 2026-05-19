@@ -79,7 +79,7 @@
 
             </StackPanel>
         </StackPanel>
-        <DataGrid Grid.Row="1" Grid.Column="1" Margin="10" Name="ItemsGrid" AutoGenerateColumns="False">
+        <DataGrid Grid.Row="1" Grid.Column="1" Margin="10" Name="ItemsGrid" AutoGenerateColumns="False" IsReadOnly="True">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Event" Binding="{Binding ShortDescription}" Width="*"/>
                 <DataGridTextColumn Header="Date" Binding="{Binding StartDateTime, StringFormat=d}" Width="*"/>
@@ -88,6 +88,14 @@
                 <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="*"/>
                 <DataGridTextColumn Header="Busy Time" Binding="{Binding BusyTime}" Width="*"/>
             </DataGrid.Columns>
+
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Click="MenuItem_Modify_Clicked" Header="Modify"></MenuItem>
+                    <MenuItem Click="MenuItem_Delete_Clicked" Header="Delete"></MenuItem>
+                </ContextMenu>
+
+            </DataGrid.ContextMenu>
         </DataGrid>
     </Grid>
 </Window>
