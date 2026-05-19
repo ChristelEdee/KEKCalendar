@@ -110,5 +110,16 @@ namespace Calendar_App_MVP
             }
         }
 
+        public void LoadItemsByMonth(DateTime? start, DateTime? end, bool filterByCategory, int categoryId)
+        {
+            
+        }
+
+        public void OpenUpdateDialog(Calendar.CalendarItem item)
+        {
+           
+            _view.OpenUpdateDialog(item);
+        }
+
     }
 }
