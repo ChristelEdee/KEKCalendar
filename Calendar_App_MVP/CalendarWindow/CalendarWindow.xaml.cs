@@ -15,6 +15,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Calendar_App_MVP.CalendarWindow;
 
 namespace Calendar_App_MVP
 {
@@ -317,7 +318,7 @@ namespace Calendar_App_MVP
             }
         }
 
-        public void LoadItemsByMonth(List<CalendarItemsByMonth> entries)
+        public void LoadItemsByMonths(List<CalendarItemsByMonth> entries)
         {
             _isMonthView = true;
             ShowMonthSummaryColumns();
@@ -326,7 +327,7 @@ namespace Calendar_App_MVP
 
         public void OpenUpdateDialog(CalendarItem item)
         {
-            var dialog = new UpdateEventWindow(item, _presenter, _mainPresenter);
+            var dialog = new Calendar_App_MVP.CalendarWindow.UpdateEventWindow(item, _presenter, _mainPresenter);
             dialog.Owner = this;
             if (dialog.ShowDialog() == true)
                 _presenter.LoadItems();
@@ -342,7 +343,7 @@ namespace Calendar_App_MVP
         {
             int eventId = item.EventID;
 
-            var updateWindow = new UpdateEventWindow(_mainPresenter, item) { Owner = this };
+            var updateWindow = new Calendar_App_MVP.CalendarWindow.UpdateEventWindow(_mainPresenter, item) { Owner = this };
             bool? result = updateWindow.ShowDialog();
 
             if (result == true)

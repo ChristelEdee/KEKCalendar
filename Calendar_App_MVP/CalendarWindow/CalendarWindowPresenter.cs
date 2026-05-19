@@ -116,7 +116,7 @@ namespace Calendar_App_MVP
             try
             {
                 List<CalendarItemsByMonth> items = _calendar.GetCalendarItemsByMonth(start, end, filterByCategory, categoryId);
-                _view.LoadItemsByMonth(items);
+                _view.LoadItemsByMonths(items);
             }
             catch (Exception ex)
             {
