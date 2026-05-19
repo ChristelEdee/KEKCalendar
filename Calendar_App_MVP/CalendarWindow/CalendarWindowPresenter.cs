@@ -20,12 +20,22 @@ namespace Calendar_App_MVP
             _calendar = calendar;
         }
 
+        /// <summary>
+        /// Gets a list of all the categories in the app.
+        /// </summary>
         public void LoadCategories()
         {
             List<Category> categories = _calendar.categories.GetCategoriesList();
             _view.LoadCategories(categories);
         }
 
+        /// <summary>
+        /// Gets a list of all the items in the user's calendar.
+        /// </summary>
+        /// <param name="start">A possible starting date for filtering.</param>
+        /// <param name="end">A possible ending date for filtering.</param>
+        /// <param name="filterByCategory">True if the user wants to filter the calendar by category, flase otherwise. </param>
+        /// <param name="categoryId">The ID of the category the user wants to filter the calendar with.</param>
         public void LoadItems(DateTime? start = null, DateTime? end = null, bool filterByCategory = false, int categoryId = 0)
         {
             try
@@ -38,14 +48,23 @@ namespace Calendar_App_MVP
                 _view.ShowError($"Failed to load calendar items: {ex.Message}");
             }
         }
+
+        /// <summary>
+        /// Closes the current window to open the category window.
+        /// </summary>
         public void OpenCategoryWindow()
         {
             _view.OpenCategoryWindow();
         }
+
+        /// <summary>
+        /// Closes the current window to open the events window.
+        /// </summary>
         public void OpenEventCreation()
         {
             _view.OpenEventCreation();
         }
+
 
         /// <summary>
         /// Filters calendar items to only those starting within the given month of the current year.
@@ -73,6 +92,23 @@ namespace Calendar_App_MVP
             LoadItems(start, end);
         }
 
+
+        /// <summary>
+        /// Deletes an event from the calendar.
+        /// </summary>
+        /// <param name="eventId">The ID of the event to be deleted.</param>
+        public void DeleteEvent(int eventId)
+        {
+            try
+            {
+                _calendar.events.Delete(eventId);
+                LoadItems();
+            }
+            catch (Exception)
+            {
+                _view.ShowError("Event could not be deleted.");
+            }
+        }
 
     }
 }
