@@ -58,7 +58,7 @@ namespace Calendar_App_MVP
             {
                 // Use current year if not specified
                 int actualStartYear = startYear ?? DateTime.Now.Year;
-                int actualEndYear = endYear ?? DateTime.Now.Year; 
+                int actualEndYear = endYear ?? DateTime.Now.Year;   
 
                 List<CalendarItem> allItems = _calendar.GetCalendarItems(
                     new DateTime(actualStartYear, 1, 1),
