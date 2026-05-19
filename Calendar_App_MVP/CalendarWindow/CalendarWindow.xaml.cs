@@ -32,7 +32,6 @@ namespace Calendar_App_MVP
 
             _presenter.LoadItems();
             _presenter.LoadCategories();
-            PopulateMonthComboBox();
 
             //Handling the color theming
             backgroundGradient.GradientStops[1].Color = ColorThemeManager.backgroundColor;
@@ -94,14 +93,6 @@ namespace Calendar_App_MVP
             EventCreation eventCreation = new EventCreation(_mainPresenter);
             this.Close();
             eventCreation.Show();
-        }
-
-
-        private void PopulateMonthComboBox()
-        {
-            List<string> months = new List<string>() { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" };
-
-            monthCmBox.ItemsSource = months;
         }
 
         // ---------------- EVENT HANDLERS --------------------------------
@@ -264,8 +255,10 @@ namespace Calendar_App_MVP
         //---------------- FILTERING AND MENU ITEMS ---------------------------
         private void cancelBtn_Click(object sender, RoutedEventArgs e)
         {
-            monthFilterCheckBox.IsChecked = false;
-            monthCmBox.SelectedIndex = -1;
+            startDateInput.SelectedDate = null;
+            endDateInput.SelectedDate = null;
+            monthSummaryCheckBox.IsChecked = false;
+            categorySummaryCheckbox.IsChecked = false;
             categoryFilterCheckBox.IsChecked = false;
             categoryCmBox.SelectedIndex = -1;
 
@@ -274,14 +267,12 @@ namespace Calendar_App_MVP
 
         private void applyBtn_Click(object sender, RoutedEventArgs e)
         {
-            if (monthFilterCheckBox.IsChecked == true)
+            if (monthSummaryCheckBox.IsChecked == true)
             {
-                if (monthCmBox.SelectedItem == null)
-                {
-                    ShowError("Please select a month before applying the month filter.");
+                if(startDateInput.SelectedDate == null || endDateInput.SelectedDate == null)
                     return;
-                }
-                _presenter.FilterByMonth(monthCmBox.SelectedItem.ToString());
+
+               // _presenter.FilterByMonth(monthCmBox.SelectedItem.ToString());
             }
             else
             {
