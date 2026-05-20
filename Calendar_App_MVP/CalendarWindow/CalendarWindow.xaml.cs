@@ -85,7 +85,7 @@ namespace Calendar_App_MVP
             CategorySummaryGrid.ItemsSource = categoryItems;
         }
 
-        public void LoadMonthAndCategoryItems(List<Dictionary<string, object>> items)
+        public void LoadMonthAndCategoryItems(List<Dictionary<string, object>> items, List<Category> allCategories)
         {
             ItemsGrid.Visibility = Visibility.Collapsed;
             MonthSummaryGrid.Visibility = Visibility.Collapsed;
@@ -94,30 +94,19 @@ namespace Calendar_App_MVP
 
             DataTable table = new DataTable();
 
-            // getting the all the keys
-            List<string> allKeys = new List<string>();
-            foreach (Dictionary<string, object> record in items)
-            {
-                foreach (string key in record.Keys)
-                {
-                    if (!key.StartsWith("items:") && !allKeys.Contains(key))
-                        allKeys.Add(key);
-                }
-            }
+            table.Columns.Add("Month", typeof(object));
+            foreach (Category cat in allCategories)
+                table.Columns.Add(cat.Description, typeof(object));
+            table.Columns.Add("TotalBusyTime", typeof(object));
 
-            allKeys.Remove("TotalBusyTime");
-            allKeys.Add("TotalBusyTime");
-
-            foreach (string key in allKeys)
-                table.Columns.Add(key, typeof(object));
 
             // filling the rows
             foreach (Dictionary<string, object> record in items)
             {
                 DataRow row = table.NewRow();
-                foreach (string key in allKeys)
+                foreach (string key in record.Keys)
                 {
-                    if (record.ContainsKey(key))
+                    if (!key.StartsWith("items:") && table.Columns.Contains(key))
                         row[key] = record[key];
                 }
                 table.Rows.Add(row);

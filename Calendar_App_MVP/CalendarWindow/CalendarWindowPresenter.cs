@@ -119,7 +119,8 @@ namespace Calendar_App_MVP
             {
                 List<Dictionary<string, object>> items =
                     _calendar.GetCalendarDictionaryByCategoryAndMonth(start, end, filterByCategory, categoryId);
-                _view.LoadMonthAndCategoryItems(items);
+                List<Category> allCategories = _calendar.categories.GetCategoriesList();
+                _view.LoadMonthAndCategoryItems(items, allCategories);
             }
             catch (Exception ex)
             {
