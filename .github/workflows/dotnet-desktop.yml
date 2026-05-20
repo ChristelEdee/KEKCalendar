@@ -104,7 +104,7 @@ jobs:
         BuildMode: SideloadOnly
         Configuration: ${{ matrix.Configuration }}
         GenerateAppInstallerFile: True
-        TargetPlatform: ${{ matrix.targetPlatform }}}
+        TargetPlatform: ${{ matrix.targetPlatform }}
 
     # Remove the pfx
     - name: Remove the pfx
