@@ -15,5 +15,7 @@ namespace Calendar_App_MVP
 
         void OpenCategoryWindow();
         void OpenEventCreation();
+
+        void LoadMonthItems(List<CalendarItemsByMonth> monthItems);
     }
 }
