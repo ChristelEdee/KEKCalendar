@@ -52,9 +52,17 @@ namespace Calendar_App_MVP
         /// <param name="items">A list of calendar items.</param>
         public void LoadItems(List<Calendar.CalendarItem> items)
         {
+            MonthSummaryGrid.Visibility = Visibility.Collapsed;
+            ItemsGrid.Visibility = Visibility.Visible;
             ItemsGrid.ItemsSource = items;
         }
 
+        public void LoadMonthItems(List<CalendarItemsByMonth> monthItems)
+        {
+            ItemsGrid.Visibility = Visibility.Collapsed;
+            MonthSummaryGrid.Visibility = Visibility.Visible;
+            MonthSummaryGrid.ItemsSource = monthItems;
+        }
         /// <summary>
         /// Populated the categories combobox with all the existant categories in the app.
         /// </summary>
@@ -267,22 +275,29 @@ namespace Calendar_App_MVP
 
         private void applyBtn_Click(object sender, RoutedEventArgs e)
         {
+            DateTime? start = startDateInput.SelectedDate;
+            DateTime? end = endDateInput.SelectedDate;
+            bool filterByCategory = categoryFilterCheckBox.IsChecked == true;
+
+            int categoryId = filterByCategory && categoryCmBox.SelectedValue != null
+                ? (int)categoryCmBox.SelectedValue
+                : 0;
+
             if (monthSummaryCheckBox.IsChecked == true)
             {
-                if(startDateInput.SelectedDate == null || endDateInput.SelectedDate == null)
-                    return;
-
-               // _presenter.FilterByMonth(monthCmBox.SelectedItem.ToString());
+                _presenter.LoadItemsByMonth(start, end, filterByCategory, categoryId);
             }
             else
             {
-                _presenter.LoadItems();
+                _presenter.LoadItems(start, end, filterByCategory, categoryId);
             }
         }
 
         private void MenuItem_Modify_Clicked(object sender, RoutedEventArgs e)
         {
-            //TODO
+            var selected = ItemsGrid.SelectedItem as Calendar.CalendarItem;
+            if (selected != null)
+                ShowEditWindow(selected);
         }
 
         private void MenuItem_Delete_Clicked(object sender, RoutedEventArgs e)
@@ -316,6 +331,23 @@ namespace Calendar_App_MVP
             }
         }
 
-        
+        private void ItemsGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            var selected = ItemsGrid.SelectedItem as Calendar.CalendarItem;
+
+            if (selected == null)
+                return;
+
+            ShowEditWindow(selected);
+        }
+
+        private void ShowEditWindow(Calendar.CalendarItem item)
+        {
+            var categories = _presenter.GetCategories();
+            EditEventWindow editWindow = new EditEventWindow(item, _presenter, categories);
+            editWindow.Owner = this;
+            editWindow.ShowDialog();
+        }
+
     }
 }

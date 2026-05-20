@@ -86,7 +86,7 @@
 
             </StackPanel>
         </StackPanel>
-        <DataGrid Grid.Row="1" Grid.Column="1" Margin="10" Name="ItemsGrid" AutoGenerateColumns="False" IsReadOnly="True">
+        <DataGrid Grid.Row="1" Grid.Column="1" Margin="10" Name="ItemsGrid" AutoGenerateColumns="False" IsReadOnly="True" MouseDoubleClick="ItemsGrid_MouseDoubleClick">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Event" Binding="{Binding ShortDescription}" Width="*"/>
                 <DataGridTextColumn Header="Date" Binding="{Binding StartDateTime, StringFormat=d}" Width="*"/>
@@ -103,6 +103,16 @@
                 </ContextMenu>
 
             </DataGrid.ContextMenu>
+        </DataGrid>
+
+        <!-- Month summary grid (shown when "By Month" is checked) -->
+        <DataGrid Grid.Row="1" Grid.Column="1" Margin="10" Name="MonthSummaryGrid"
+          AutoGenerateColumns="False" IsReadOnly="True"
+          Visibility="Collapsed">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Month" Binding="{Binding Month}" Width="*"/>
+                <DataGridTextColumn Header="Total Busy Time (min)" Binding="{Binding TotalBusyTime}" Width="*"/>
+            </DataGrid.Columns>
         </DataGrid>
     </Grid>
 </Window>

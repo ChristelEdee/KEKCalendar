@@ -66,32 +66,7 @@ namespace Calendar_App_MVP
         }
 
 
-        /// <summary>
-        /// Filters calendar items to only those starting within the given month of the current year.
-        /// Results are sorted by date (earliest first)
-        /// </summary>
-        /// <param name="monthName"> Month name matching the ComboBox item </param>
-        public void FilterByMonth(string monthName)
-        {
-            int monthNumber;
-            try
-            {
-                monthNumber = DateTime.ParseExact(monthName, "MMMM",
-                    System.Globalization.CultureInfo.InvariantCulture).Month;
-            }
-            catch
-            {
-                _view.ShowError("Please select a valid month.");
-                return;
-            }
-
-            int year = DateTime.Now.Year;
-            DateTime start = new DateTime(year, monthNumber, 1);
-            DateTime end = start.AddMonths(1).AddSeconds(-1);
-
-            LoadItems(start, end);
-        }
-
+        
 
         /// <summary>
         /// Deletes an event from the calendar.
@@ -110,5 +85,37 @@ namespace Calendar_App_MVP
             }
         }
 
+        public void LoadItemsByMonth(DateTime? start = null, DateTime? end = null, bool filterByCategory = false, int categoryId = 0)
+        {
+            try
+            {
+                List<CalendarItemsByMonth> monthItems =
+                    _calendar.GetCalendarItemsByMonth(start, end, filterByCategory, categoryId);
+
+                _view.LoadMonthItems(monthItems);
+            }
+            catch (Exception ex)
+            {
+                _view.ShowError($"Failed to load monthly summary: {ex.Message}");
+            }
+        }
+
+        public void UpdateEvent(int eventId, DateTime startDateTime, double durationInMinutes, string details, int categoryId)
+        {
+            try
+            {
+                _calendar.events.UpdateProperties(eventId, startDateTime, categoryId, durationInMinutes, details);
+                LoadItems();
+            }
+            catch (Exception ex)
+            {
+                _view.ShowError($"Failed to update event: {ex.Message}");
+            }
+        }
+
+        public List<Category> GetCategories()
+        {
+            return _calendar.categories.GetCategoriesList();
+        }
     }
 }

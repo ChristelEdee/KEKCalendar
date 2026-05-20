@@ -1,0 +1,96 @@
+﻿<Window x:Class="Calendar_App_MVP.EditEventWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Edit Event" Height="650" Width="600">
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1" x:Name="backgroundGradient">
+            <GradientStop Color="White" Offset="0"/>
+            <GradientStop Color="MidnightBlue" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Background>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <Border Background="CornflowerBlue" Name="headerBar" Grid.Row="0"/>
+        <TextBlock Grid.Row="0" HorizontalAlignment="Center" Text="EDIT EVENT" 
+                VerticalAlignment="Center" Foreground="White" 
+                FontWeight="Bold" FontSize="20"/>
+
+        <Border Grid.Row="1" Background="CornflowerBlue" CornerRadius="30" 
+             Margin="50,20,50,50" x:Name="formBackground" VerticalAlignment="Center">
+            <Border.Effect>
+                <DropShadowEffect Color="Aqua" ShadowDepth="0" BlurRadius="30" x:Name="shadowEffect"/>
+            </Border.Effect>
+
+            <Grid x:Name="formGrid">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Start DateTime:" Grid.Row="0" HorizontalAlignment="Center" 
+                        VerticalAlignment="Top" Foreground="White" FontSize="20" 
+                        FontWeight="Bold" Margin="10"/>
+
+                <Grid Grid.Row="1" Margin="0,0,0,15" HorizontalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="auto"/>
+                        <ColumnDefinition Width="auto"/>
+                    </Grid.ColumnDefinitions>
+                    <DatePicker Name="dateInput" Margin="0,0,10,0" Grid.Column="0" 
+                             Width="200" FontSize="23" Background="White"/>
+                    <ComboBox Name="hourCB" Grid.Column="1" FontSize="23" Height="45" Width="80" Background="White"/>
+                    <TextBlock Grid.Column="2" FontSize="30" Foreground="White" Margin="5,0,5,0">:</TextBlock>
+                    <ComboBox Name="minuteCB" Grid.Column="3" FontSize="23" Height="45" Width="80" Background="White"/>
+                </Grid>
+
+                <TextBlock Text="Description:" Grid.Row="2" HorizontalAlignment="Center" 
+                        VerticalAlignment="Top" Foreground="White" FontSize="20" 
+                        FontWeight="Bold" Margin="10,20,10,10"/>
+                <TextBox Name="descriptionInput" Grid.Row="3" HorizontalAlignment="Center" 
+                      VerticalAlignment="Center" Width="350" Height="60" Margin="0,0,0,15" 
+                      FontSize="15" TextWrapping="Wrap" AcceptsReturn="True" Background="White"/>
+
+                <TextBlock Text="Duration (Minutes):" Grid.Row="4" HorizontalAlignment="Center" 
+                        VerticalAlignment="Top" Foreground="White" FontSize="20" 
+                        FontWeight="Bold" Margin="10"/>
+                <TextBox Name="durationInMinutesInput" Grid.Row="5" HorizontalAlignment="Center" 
+                      VerticalAlignment="Center" Width="120" Margin="0,0,0,15" 
+                      FontSize="20" TextAlignment="Center" Background="White"/>
+
+                <TextBlock Text="Category:" Grid.Row="6" HorizontalAlignment="Center" 
+                        VerticalAlignment="Top" Foreground="White" FontSize="20" 
+                        FontWeight="Bold" Margin="10"/>
+                <ComboBox x:Name="categorySelect" Grid.Row="7" HorizontalAlignment="Center" 
+                       VerticalAlignment="Center" Margin="0,0,0,15" FontWeight="SemiBold" 
+                       FontSize="15" Width="200" Background="White"/>
+
+                <Button Grid.Row="8" HorizontalAlignment="Center" VerticalAlignment="Top" 
+                     Content="Save Changes" Padding="4" Foreground="White" Width="150" 
+                     Click="SaveButton_Click" FontSize="15" FontWeight="Bold" 
+                     BorderBrush="White" Margin="10" Name="saveBtn"/>
+                <Button Grid.Row="9" HorizontalAlignment="Center" VerticalAlignment="Center" 
+                     Content="Cancel" Padding="4" Foreground="White" Width="100" 
+                     Click="CancelButton_Click" FontSize="15" FontWeight="Bold" 
+                     BorderBrush="White" Margin="5"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
