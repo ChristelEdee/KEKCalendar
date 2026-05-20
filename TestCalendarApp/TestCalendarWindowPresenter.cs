@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace TestCalendarApp
 {
-
+    
     internal class FakeCalendarWindowView : ICalendarWindowPresenter
     {
         public List<CalendarItem>? LastLoadedItems { get; private set; }
@@ -90,7 +90,7 @@ namespace TestCalendarApp
             }
         }
 
-
+    [Collection("Sequential")]
     public class TestCalendarWindowPresenter
     {
 
