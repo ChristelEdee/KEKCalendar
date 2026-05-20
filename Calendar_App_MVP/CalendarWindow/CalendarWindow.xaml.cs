@@ -1,6 +1,7 @@
 ﻿using Calendar;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -53,6 +54,8 @@ namespace Calendar_App_MVP
         public void LoadItems(List<Calendar.CalendarItem> items)
         {
             MonthSummaryGrid.Visibility = Visibility.Collapsed;
+            CategorySummaryGrid.Visibility = Visibility.Collapsed;
+            MonthCategorySummaryGrid.Visibility = Visibility.Collapsed;
             ItemsGrid.Visibility = Visibility.Visible;
             ItemsGrid.ItemsSource = items;
         }
@@ -60,8 +63,60 @@ namespace Calendar_App_MVP
         public void LoadMonthItems(List<CalendarItemsByMonth> monthItems)
         {
             ItemsGrid.Visibility = Visibility.Collapsed;
+            CategorySummaryGrid.Visibility = Visibility.Collapsed;
+            MonthCategorySummaryGrid.Visibility = Visibility.Collapsed;
             MonthSummaryGrid.Visibility = Visibility.Visible;
             MonthSummaryGrid.ItemsSource = monthItems;
+        }
+
+        public void LoadCategoryItems(List<CalendarItemsByCategory> categoryItems)
+        {
+            ItemsGrid.Visibility = Visibility.Collapsed;
+            MonthSummaryGrid.Visibility = Visibility.Collapsed;
+            MonthCategorySummaryGrid.Visibility = Visibility.Collapsed;
+            CategorySummaryGrid.Visibility = Visibility.Visible;
+            CategorySummaryGrid.ItemsSource = categoryItems;
+        }
+
+        public void LoadMonthAndCategoryItems(List<Dictionary<string, object>> items)
+        {
+            ItemsGrid.Visibility = Visibility.Collapsed;
+            MonthSummaryGrid.Visibility = Visibility.Collapsed;
+            CategorySummaryGrid.Visibility = Visibility.Collapsed;
+            MonthCategorySummaryGrid.Visibility = Visibility.Visible;
+
+            DataTable table = new DataTable();
+
+            // getting the all the keys
+            List<string> allKeys = new List<string>();
+            foreach (Dictionary<string, object> record in items)
+            {
+                foreach (string key in record.Keys)
+                {
+                    if (!key.StartsWith("items:") && !allKeys.Contains(key))
+                        allKeys.Add(key);
+                }
+            }
+
+            allKeys.Remove("TotalBusyTime");
+            allKeys.Add("TotalBusyTime");
+
+            foreach (string key in allKeys)
+                table.Columns.Add(key, typeof(object));
+
+            // filling the rows
+            foreach (Dictionary<string, object> record in items)
+            {
+                DataRow row = table.NewRow();
+                foreach (string key in allKeys)
+                {
+                    if (record.ContainsKey(key))
+                        row[key] = record[key];
+                }
+                table.Rows.Add(row);
+            }
+
+            MonthCategorySummaryGrid.ItemsSource = table.DefaultView;
         }
         /// <summary>
         /// Populated the categories combobox with all the existant categories in the app.
@@ -283,9 +338,15 @@ namespace Calendar_App_MVP
                 ? (int)categoryCmBox.SelectedValue
                 : 0;
 
-            if (monthSummaryCheckBox.IsChecked == true)
+            if (monthSummaryCheckBox.IsChecked == true && categorySummaryCheckbox.IsChecked == true)
+                _presenter.LoadItemsByMonthAndCategory(start, end, filterByCategory, categoryId);
+            else if (monthSummaryCheckBox.IsChecked == true)
             {
                 _presenter.LoadItemsByMonth(start, end, filterByCategory, categoryId);
+            }
+            else if (categorySummaryCheckbox.IsChecked == true)
+            {
+                _presenter.LoadItemsByCategory(start, end, filterByCategory, categoryId);
             }
             else
             {

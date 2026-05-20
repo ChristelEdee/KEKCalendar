@@ -100,6 +100,33 @@ namespace Calendar_App_MVP
             }
         }
 
+        public void LoadItemsByCategory(DateTime? start = null, DateTime? end = null, bool filterByCategory = false, int categoryId = 0)
+        {
+            try
+            {
+                List<CalendarItemsByCategory> categoryItems =
+                    _calendar.GetCalendarItemsByCategory(start, end, filterByCategory, categoryId);
+                _view.LoadCategoryItems(categoryItems);
+            }
+            catch (Exception ex)
+            {
+                _view.ShowError($"Failed to load category summary: {ex.Message}");
+            }
+        }
+        public void LoadItemsByMonthAndCategory(DateTime? start = null, DateTime? end = null, bool filterByCategory = false, int categoryId = 0)
+        {
+            try
+            {
+                List<Dictionary<string, object>> items =
+                    _calendar.GetCalendarDictionaryByCategoryAndMonth(start, end, filterByCategory, categoryId);
+                _view.LoadMonthAndCategoryItems(items);
+            }
+            catch (Exception ex)
+            {
+                _view.ShowError($"Failed to load month+category summary: {ex.Message}");
+            }
+        }
+
         public void UpdateEvent(int eventId, DateTime startDateTime, double durationInMinutes, string details, int categoryId)
         {
             try

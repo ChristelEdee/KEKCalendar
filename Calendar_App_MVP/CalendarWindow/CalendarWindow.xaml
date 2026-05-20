@@ -114,5 +114,18 @@
                 <DataGridTextColumn Header="Total Busy Time (min)" Binding="{Binding TotalBusyTime}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
+        <!-- Category summary grid (shown when "By Category" is checked) -->
+        <DataGrid Grid.Row="1" Grid.Column="1" Margin="10" Name="CategorySummaryGrid"
+            AutoGenerateColumns="False" IsReadOnly="True"
+            Visibility="Collapsed">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="*"/>
+                <DataGridTextColumn Header="Total Busy Time (min)" Binding="{Binding TotalBusyTime}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <!-- Month + Category summary grid -->
+        <DataGrid Grid.Row="1" Grid.Column="1" Margin="10" Name="MonthCategorySummaryGrid"
+        AutoGenerateColumns="True" IsReadOnly="True"
+        Visibility="Collapsed"/>
     </Grid>
 </Window>
