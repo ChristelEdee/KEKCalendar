@@ -43,6 +43,21 @@ namespace Calendar_App_MVP
                 else if (e.Key == Key.Escape)
                     CancelButton_Click(null, null);
             };
+
+            //Color theming:
+            backgroundGradient.GradientStops[1].Color = ColorThemeManager.backgroundColor;
+
+            headerBar.Background = ColorThemeManager.btnColor;
+
+            shadowEffect.Color = ColorThemeManager.backgroundColor;
+            formBackground.Background = ColorThemeManager.btnColor;
+
+            foreach (var child in formGrid.Children)
+            {
+
+                if (child is Button btn)
+                    btn.Background = ColorThemeManager.textColor;
+            }
         }
 
         private void LoadEventData()

@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="Edit Event" Height="650" Width="600">
+        Title="Edit Event" Height="650" Width="500">
     <Window.Background>
         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1" x:Name="backgroundGradient">
             <GradientStop Color="White" Offset="0"/>
@@ -55,10 +55,10 @@
                         <ColumnDefinition Width="auto"/>
                     </Grid.ColumnDefinitions>
                     <DatePicker Name="dateInput" Margin="0,0,10,0" Grid.Column="0" 
-                             Width="200" FontSize="23" Background="White"/>
-                    <ComboBox Name="hourCB" Grid.Column="1" FontSize="23" Height="45" Width="80" Background="White"/>
+                             Width="200" FontSize="20" Background="White"/>
+                    <ComboBox Name="hourCB" Grid.Column="1" FontSize="20"  Width="60" Background="White"/>
                     <TextBlock Grid.Column="2" FontSize="30" Foreground="White" Margin="5,0,5,0">:</TextBlock>
-                    <ComboBox Name="minuteCB" Grid.Column="3" FontSize="23" Height="45" Width="80" Background="White"/>
+                    <ComboBox Name="minuteCB" Grid.Column="3" FontSize="20" Width="60" Background="White"/>
                 </Grid>
 
                 <TextBlock Text="Description:" Grid.Row="2" HorizontalAlignment="Center" 
