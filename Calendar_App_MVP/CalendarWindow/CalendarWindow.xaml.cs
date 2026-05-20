@@ -24,6 +24,7 @@ namespace Calendar_App_MVP
     {
         private readonly CalendarWindowPresenter _presenter;
         private readonly MainWindowPresenter _mainPresenter;
+
         public CalendarWindow(MainWindowPresenter presenter)
         {
             InitializeComponent();
@@ -36,7 +37,13 @@ namespace Calendar_App_MVP
             //Handling the color theming
             backgroundGradient.GradientStops[1].Color = ColorThemeManager.backgroundColor;
 
-            foreach(Button btn in navigationBtnsStack.Children)
+            ItemsGrid.HorizontalGridLinesBrush = ColorThemeManager.textColor;
+            ItemsGrid.VerticalGridLinesBrush = ColorThemeManager.textColor;
+
+            MonthSummaryGrid.VerticalGridLinesBrush = ColorThemeManager.textColor;
+            MonthSummaryGrid.HorizontalGridLinesBrush = ColorThemeManager.textColor;
+
+            foreach (Button btn in navigationBtnsStack.Children)
             {
                 btn.Background = ColorThemeManager.btnColor;
                 btn.BorderBrush = ColorThemeManager.textColor;
@@ -133,6 +140,12 @@ namespace Calendar_App_MVP
             //Changing main background color:
             backgroundGradient.GradientStops[1].Color = Colors.CornflowerBlue;
 
+            ItemsGrid.HorizontalGridLinesBrush = Brushes.DarkBlue;
+            ItemsGrid.VerticalGridLinesBrush = Brushes.DarkBlue;
+
+            MonthSummaryGrid.VerticalGridLinesBrush = Brushes.DarkBlue;
+            MonthSummaryGrid.HorizontalGridLinesBrush = Brushes.DarkBlue;
+
 
             //Changing button styles:
             foreach (Button btn in navigationBtnsStack.Children)
@@ -170,6 +183,12 @@ namespace Calendar_App_MVP
             //Changing main background color:
             backgroundGradient.GradientStops[1].Color = Colors.Green;
 
+            ItemsGrid.HorizontalGridLinesBrush = Brushes.DarkGreen;
+            ItemsGrid.VerticalGridLinesBrush = Brushes.DarkGreen;
+
+            MonthSummaryGrid.VerticalGridLinesBrush = Brushes.DarkGreen;
+            MonthSummaryGrid.HorizontalGridLinesBrush = Brushes.DarkGreen;
+
             //Changing button styles:
             foreach (Button btn in navigationBtnsStack.Children)
             {
@@ -204,6 +223,12 @@ namespace Calendar_App_MVP
 
             //Changing main background color:
             backgroundGradient.GradientStops[1].Color = Colors.BlueViolet;
+
+            ItemsGrid.HorizontalGridLinesBrush = Brushes.DarkOrchid;
+            ItemsGrid.VerticalGridLinesBrush = Brushes.DarkOrchid;
+
+            MonthSummaryGrid.VerticalGridLinesBrush = Brushes.DarkOrchid;
+            MonthSummaryGrid.HorizontalGridLinesBrush = Brushes.DarkOrchid;
 
             //Changing button styles:
             foreach (Button btn in navigationBtnsStack.Children)
@@ -240,6 +265,12 @@ namespace Calendar_App_MVP
 
             //Changing main background color:
             backgroundGradient.GradientStops[1].Color = Colors.IndianRed;
+
+            ItemsGrid.HorizontalGridLinesBrush = Brushes.DarkRed;
+            ItemsGrid.VerticalGridLinesBrush = Brushes.DarkRed;
+
+            MonthSummaryGrid.VerticalGridLinesBrush = Brushes.DarkRed;
+            MonthSummaryGrid.HorizontalGridLinesBrush = Brushes.DarkRed;
 
             //Changing button styles:
             foreach (Button btn in navigationBtnsStack.Children)
