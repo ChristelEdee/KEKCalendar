@@ -13,6 +13,9 @@ namespace TestCalendarApp
     {
         public List<CalendarItem>? LastLoadedItems { get; private set; }
         public List<Category>? LastLoadedCategories { get; private set; }
+        public List<CalendarItemsByMonth>? LastLoadedMonthItems { get; private set; }
+        public List<CalendarItemsByCategory>? LastLoadedCategoryItems { get; private set; }
+        public List<Dictionary<string, object>>? LastLoadedMonthAndCategoryItems { get; private set; }
         public string? LastError { get; private set; }
 
         public bool CalledLoadItems = false;
@@ -20,12 +23,31 @@ namespace TestCalendarApp
         public bool CalledShowError = false;
         public bool CalledOpenCategoryWindow = false;
         public bool CalledOpenEventCreation = false;
+        public bool CalledLoadMonthItems = false;
+        public bool CalledLoadCategoryItems = false;
+        public bool CalledLoadMonthAndCategoryItems = false;
 
 
         public void LoadItems(List<CalendarItem> entries)
         {
             LastLoadedItems = entries;
             CalledLoadItems = true;
+        }
+
+        public void LoadMonthItems(List<CalendarItemsByMonth> monthItems)
+        {
+            LastLoadedMonthItems = monthItems;
+            CalledLoadMonthItems = true;
+        }
+        public void LoadMonthAndCategoryItems(List<Dictionary<string, object>> monthAndCategoryItems)
+        {
+            LastLoadedMonthAndCategoryItems = monthAndCategoryItems;
+            CalledLoadMonthAndCategoryItems = true;
+        }
+        public void LoadCategoryItems(List<CalendarItemsByCategory> categoryItems)
+        {
+            LastLoadedCategoryItems = categoryItems;
+            CalledLoadCategoryItems = true;
         }
 
         public void LoadCategories(List<Category> categories)
@@ -48,11 +70,6 @@ namespace TestCalendarApp
         {
             CalledOpenEventCreation = true;
 
-        }
-
-        public void LoadMonthItems(List<CalendarItemsByMonth> monthItems)
-        {
-            
         }
     }
         internal static class Helper
