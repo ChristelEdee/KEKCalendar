@@ -39,7 +39,7 @@ namespace TestCalendarApp
             LastLoadedMonthItems = monthItems;
             CalledLoadMonthItems = true;
         }
-        public void LoadMonthAndCategoryItems(List<Dictionary<string, object>> monthAndCategoryItems)
+        public void LoadMonthAndCategoryItems(List<Dictionary<string, object>> monthAndCategoryItems, List<Category> allCategories)
         {
             LastLoadedMonthAndCategoryItems = monthAndCategoryItems;
             CalledLoadMonthAndCategoryItems = true;

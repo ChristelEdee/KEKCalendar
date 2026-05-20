@@ -20,6 +20,6 @@ namespace Calendar_App_MVP
 
         void LoadCategoryItems(List<CalendarItemsByCategory> categoryItems);
 
-        void LoadMonthAndCategoryItems(List<Dictionary<string, object>> items);
+        void LoadMonthAndCategoryItems(List<Dictionary<string, object>> items, List<Category> allCategories);
     }
 }
