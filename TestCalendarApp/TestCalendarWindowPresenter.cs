@@ -529,5 +529,445 @@ namespace TestCalendarApp
             Assert.Contains(view.LastLoadedItems, item => item.ShortDescription == "Event Two");
             Helper.Cleanup(db);
         }
+
+        // -----------------------------------------------------------------------
+        // LoadItemsByCategory
+        // -----------------------------------------------------------------------
+
+        [Fact]
+        public void LoadItemsByCategory_NoFilters_CallsLoadCategoryItems()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(Array.Empty<(DateTime, double, int, string)>());
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByCategory();
+
+            // Assert
+            Assert.True(view.CalledLoadCategoryItems);
+            Assert.False(view.CalledShowError);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItemsByCategory_OneEvent_ReturnsOneCategoryEntry()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+        (new DateTime(2025, 3, 10), 60.0, DefaultCategoryId, "March event")
+    });
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByCategory();
+
+            // Assert
+            Assert.Single(view.LastLoadedCategoryItems);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItemsByCategory_OneEvent_TotalBusyTimeIsCorrect()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+        (new DateTime(2025, 3, 10), 60.0, DefaultCategoryId, "March event")
+    });
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByCategory();
+
+            // Assert
+            Assert.Equal(60, view.LastLoadedCategoryItems[0].TotalBusyTime);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItemsByCategory_OneEvent_ItemsListHasOneEntry()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+        (new DateTime(2025, 3, 10), 60.0, DefaultCategoryId, "March event")
+    });
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByCategory();
+
+            // Assert
+            Assert.Single(view.LastLoadedCategoryItems[0].Items);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItemsByCategory_TwoEventsSameCategory_GroupedIntoOne()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+        (new DateTime(2025, 4, 5),  30.0, DefaultCategoryId, "Event A"),
+        (new DateTime(2025, 4, 20), 45.0, DefaultCategoryId, "Event B")
+    });
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByCategory();
+
+            // Assert
+            Assert.Single(view.LastLoadedCategoryItems);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItemsByCategory_TwoEventsSameCategory_SumsTotalBusyTime()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+        (new DateTime(2025, 4, 5),  30.0, DefaultCategoryId, "Event A"),
+        (new DateTime(2025, 4, 20), 45.0, DefaultCategoryId, "Event B")
+    });
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByCategory();
+
+            // Assert
+            Assert.Equal(75, view.LastLoadedCategoryItems[0].TotalBusyTime);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItemsByCategory_TwoEventsSameCategory_ItemsListHasTwoEntries()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+        (new DateTime(2025, 4, 5),  30.0, DefaultCategoryId, "Event A"),
+        (new DateTime(2025, 4, 20), 45.0, DefaultCategoryId, "Event B")
+    });
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByCategory();
+
+            // Assert
+            Assert.Equal(2, view.LastLoadedCategoryItems[0].Items.Count);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItemsByCategory_TwoEventsDifferentCategories_TwoEntries()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(Array.Empty<(DateTime, double, int, string)>());
+            var categories = calendar.categories.GetCategoriesList();
+            int catId1 = categories[0].Id;
+            int catId2 = categories[1].Id;
+            calendar.events.Add(new DateTime(2025, 3, 10), catId1, 60, "Cat1 event");
+            calendar.events.Add(new DateTime(2025, 3, 15), catId2, 90, "Cat2 event");
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByCategory();
+
+            // Assert
+            Assert.Equal(2, view.LastLoadedCategoryItems.Count);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItemsByCategory_TwoEventsDifferentCategories_CorrectBusyTimePerCategory()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(Array.Empty<(DateTime, double, int, string)>());
+            var categories = calendar.categories.GetCategoriesList();
+            int catId1 = categories[0].Id;
+            int catId2 = categories[1].Id;
+            calendar.events.Add(new DateTime(2025, 3, 10), catId1, 60, "Cat1 event");
+            calendar.events.Add(new DateTime(2025, 3, 15), catId2, 90, "Cat2 event");
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByCategory();
+
+            // Assert
+            var cat1Entry = view.LastLoadedCategoryItems.First(c => c.Category == categories[0].Description);
+            var cat2Entry = view.LastLoadedCategoryItems.First(c => c.Category == categories[1].Description);
+            Assert.Equal(60, cat1Entry.TotalBusyTime);
+            Assert.Equal(90, cat2Entry.TotalBusyTime);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItemsByCategory_WithStartDateFilter_ExcludesEarlierEvents()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+        (new DateTime(2025, 1, 10), 60.0, DefaultCategoryId, "January event"),
+        (new DateTime(2025, 6, 10), 60.0, DefaultCategoryId, "June event")
+    });
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByCategory(start: new DateTime(2025, 4, 1));
+
+            // Assert
+            Assert.Single(view.LastLoadedCategoryItems);
+            Assert.Equal(60, view.LastLoadedCategoryItems[0].TotalBusyTime);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItemsByCategory_WithEndDateFilter_ExcludesLaterEvents()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+        (new DateTime(2025, 1, 10), 60.0, DefaultCategoryId, "January event"),
+        (new DateTime(2025, 6, 10), 60.0, DefaultCategoryId, "June event")
+    });
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByCategory(end: new DateTime(2025, 3, 31));
+
+            // Assert
+            Assert.Single(view.LastLoadedCategoryItems);
+            Assert.Equal(60, view.LastLoadedCategoryItems[0].TotalBusyTime);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItemsByCategory_WithStartAndEndDateFilter_IncludesOnlyEventsInRange()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+        (new DateTime(2025, 1, 10), 60.0, DefaultCategoryId, "January event"),
+        (new DateTime(2025, 4, 10), 60.0, DefaultCategoryId, "April event"),
+        (new DateTime(2025, 9, 10), 60.0, DefaultCategoryId, "September event")
+    });
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByCategory(start: new DateTime(2025, 3, 1), end: new DateTime(2025, 6, 30));
+
+            // Assert
+            Assert.Single(view.LastLoadedCategoryItems);
+            Assert.Equal(60, view.LastLoadedCategoryItems[0].TotalBusyTime);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItemsByCategory_WithCategoryFilter_ExcludesNonMatchingCategories()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(Array.Empty<(DateTime, double, int, string)>());
+            var categories = calendar.categories.GetCategoriesList();
+            int catId1 = categories[0].Id;
+            int catId2 = categories[1].Id;
+            calendar.events.Add(new DateTime(2025, 3, 10), catId1, 60, "Cat1 event");
+            calendar.events.Add(new DateTime(2025, 3, 15), catId2, 90, "Cat2 event");
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByCategory(filterByCategory: true, categoryId: catId1);
+
+            // Assert
+            Assert.Single(view.LastLoadedCategoryItems);
+            Assert.Equal(60, view.LastLoadedCategoryItems[0].TotalBusyTime);
+            Assert.False(view.CalledShowError);
+            Helper.Cleanup(db);
+        }
+
+        // -----------------------------------------------------------------------
+        // LoadItemsByMonthAndCategory
+        // -----------------------------------------------------------------------
+
+        [Fact]
+        public void LoadItemsByMonthAndCategory_NoFilters_CallsLoadMonthAndCategoryItems()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(Array.Empty<(DateTime, double, int, string)>());
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByMonthAndCategory();
+
+            // Assert
+            Assert.True(view.CalledLoadMonthAndCategoryItems);
+            Assert.False(view.CalledShowError);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItemsByMonthAndCategory_OneEvent_ReturnsOneMonthRow()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+        (new DateTime(2025, 3, 10), 60.0, DefaultCategoryId, "March event")
+    });
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByMonthAndCategory();
+
+            // Assert
+            // One month row + one TOTALS row
+            Assert.Equal(2, view.LastLoadedMonthAndCategoryItems.Count);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItemsByMonthAndCategory_TwoEventsDifferentMonths_TwoMonthRows()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+        (new DateTime(2025, 3, 10), 60.0, DefaultCategoryId, "March event"),
+        (new DateTime(2025, 5, 15), 60.0, DefaultCategoryId, "May event")
+    });
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByMonthAndCategory();
+
+            // Assert
+            // Two month rows + one TOTALS row
+            Assert.Equal(3, view.LastLoadedMonthAndCategoryItems.Count);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItemsByMonthAndCategory_TwoEventsSameMonth_OneMonthRow()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+        (new DateTime(2025, 4, 5),  30.0, DefaultCategoryId, "Event A"),
+        (new DateTime(2025, 4, 20), 45.0, DefaultCategoryId, "Event B")
+    });
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByMonthAndCategory();
+
+            // Assert
+            // One month row + one TOTALS row
+            Assert.Equal(2, view.LastLoadedMonthAndCategoryItems.Count);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItemsByMonthAndCategory_WithStartDateFilter_ExcludesEarlierMonths()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+        (new DateTime(2025, 1, 10), 60.0, DefaultCategoryId, "January event"),
+        (new DateTime(2025, 6, 10), 60.0, DefaultCategoryId, "June event")
+    });
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByMonthAndCategory(start: new DateTime(2025, 4, 1));
+
+            // Assert
+            Assert.Equal(2, view.LastLoadedMonthAndCategoryItems.Count);
+            Assert.Equal("2025/06", view.LastLoadedMonthAndCategoryItems[0]["Month"]);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItemsByMonthAndCategory_WithEndDateFilter_ExcludesLaterMonths()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+        (new DateTime(2025, 1, 10), 60.0, DefaultCategoryId, "January event"),
+        (new DateTime(2025, 6, 10), 60.0, DefaultCategoryId, "June event")
+    });
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByMonthAndCategory(end: new DateTime(2025, 3, 31));
+
+            // Assert
+            Assert.Equal(2, view.LastLoadedMonthAndCategoryItems.Count);
+            Assert.Equal("2025/01", view.LastLoadedMonthAndCategoryItems[0]["Month"]);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItemsByMonthAndCategory_WithStartAndEndDateFilter_IncludesOnlyMonthsInRange()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+        (new DateTime(2025, 1, 10), 60.0, DefaultCategoryId, "January event"),
+        (new DateTime(2025, 4, 10), 60.0, DefaultCategoryId, "April event"),
+        (new DateTime(2025, 9, 10), 60.0, DefaultCategoryId, "September event")
+    });
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByMonthAndCategory(start: new DateTime(2025, 3, 1), end: new DateTime(2025, 6, 30));
+
+            // Assert
+            Assert.Equal(2, view.LastLoadedMonthAndCategoryItems.Count);
+            Assert.Equal("2025/04", view.LastLoadedMonthAndCategoryItems[0]["Month"]);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItemsByMonthAndCategory_WithCategoryFilter_ExcludesNonMatchingCategories()
+        {
+            // Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(Array.Empty<(DateTime, double, int, string)>());
+            var categories = calendar.categories.GetCategoriesList();
+            int catId1 = categories[0].Id;
+            int catId2 = categories[1].Id;
+            string catName2 = categories[1].Description;
+            calendar.events.Add(new DateTime(2025, 3, 10), catId1, 60, "Cat1 event");
+            calendar.events.Add(new DateTime(2025, 3, 15), catId2, 90, "Cat2 event");
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+
+            // Act
+            presenter.LoadItemsByMonthAndCategory(filterByCategory: true, categoryId: catId1);
+
+            // Assert
+            var monthRow = view.LastLoadedMonthAndCategoryItems[0];
+            Assert.False(monthRow.ContainsKey(catName2));
+            Helper.Cleanup(db);
+        }
     }
 }
