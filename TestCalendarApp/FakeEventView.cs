@@ -12,6 +12,7 @@ namespace TestCalendarApp
     {
         public List<Category> LoadedCategories { get; private set; }
         public bool CategoryWindowOpened { get; private set; }
+        public bool CalendarWindowOpened { get; private set; }
         public string LastError { get; private set; }
         public string LastMessage { get; private set; }
         public void LoadCategories(List<Category> categories)
@@ -25,7 +26,7 @@ namespace TestCalendarApp
         }
         public void OpenCalendarWindow()
         {
-            // Not needed for current tests
+            CalendarWindowOpened = true;
         }
 
 
