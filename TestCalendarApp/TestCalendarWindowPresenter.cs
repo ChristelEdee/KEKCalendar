@@ -96,36 +96,262 @@ namespace TestCalendarApp
 
         private const int DefaultCategoryId = 1;
 
+        // -----------------------------------------------------------------------
+        // LoadItems + DeleteEvent
+        // -----------------------------------------------------------------------
+
+        [Fact]
+        public void LoadItems_NoFilters_GetsAllItems()
+        {
+            //Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+                (new DateTime(2025, 3, 1), 60.0, DefaultCategoryId, "March 1st"),
+                (new DateTime(2025, 3, 2), 60.0, DefaultCategoryId, "March 2nd"),
+                (new DateTime(2025, 3, 3), 60.0, DefaultCategoryId, "March 3nd"),
+            });
+
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+            int eventCount = 3;
+
+            //Act
+            presenter.LoadItems();
+
+            //Assert
+            Assert.True(view.CalledLoadItems);
+            Assert.False(view.CalledShowError);
+            Assert.Equal(eventCount, view.LastLoadedItems.Count);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItems_CategoryFilter_GetsAllItemsWithCategory()
+        {
+            //Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+                (new DateTime(2025, 3, 1), 60.0, DefaultCategoryId, "March 1st"),
+                (new DateTime(2025, 3, 2), 60.0, DefaultCategoryId, "March 2nd"),
+                (new DateTime(2025, 3, 3), 60.0, 2, "March 3nd"),
+            });
+
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+            int eventCount = 2;
+
+            //Act
+            presenter.LoadItems(null, null, true, DefaultCategoryId);
+
+            //Assert
+            Assert.True(view.CalledLoadItems);
+            Assert.False(view.CalledShowError);
+            Assert.Equal(eventCount, view.LastLoadedItems.Count);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItems_DateFilter_GetsAllItemsWithinTimeFrame()
+        {
+            //Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+                (new DateTime(2025, 3, 1), 60.0, DefaultCategoryId, "March 1st 2025"),
+                (new DateTime(2025, 6, 20), 60.0, DefaultCategoryId, "June 20th 2025"),
+                (new DateTime(2026, 3, 2), 60.0, DefaultCategoryId, "March 2nd 2026"),
+                (new DateTime(2027, 3, 3), 60.0, 2, "March 3rd 2027"),
+                (new DateTime(2025, 11, 12), 60.0, DefaultCategoryId, "November 12th 2025"),
+            });
+
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+            int eventCount = 3;
+            DateTime start = new DateTime(2025, 1, 1);
+            DateTime end = new DateTime(2025, 12, 31);
+
+            //Act
+            presenter.LoadItems(start, end, false, DefaultCategoryId);
+
+            //Assert
+            Assert.True(view.CalledLoadItems);
+            Assert.False(view.CalledShowError);
+            Assert.Equal(eventCount, view.LastLoadedItems.Count);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItems_DateAndCategoryFilter_GetsAllItemsWithinTimeFrameAndCategory()
+        {
+            //Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+                (new DateTime(2025, 3, 1), 60.0, DefaultCategoryId, "March 1st 2025"),
+                (new DateTime(2025, 6, 20), 60.0, 2, "June 20th 2025"),
+                (new DateTime(2026, 3, 2), 60.0, DefaultCategoryId, "March 2nd 2026"),
+                (new DateTime(2027, 3, 3), 60.0, 2, "March 3rd 2027"),
+                (new DateTime(2025, 11, 12), 60.0, 2, "November 12th 2025"),
+            });
+
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+            int eventCount = 1;
+            DateTime start = new DateTime(2025, 1, 1);
+            DateTime end = new DateTime(2025, 12, 31);
+
+            //Act
+            presenter.LoadItems(start, end, true, DefaultCategoryId);
+
+            //Assert
+            Assert.True(view.CalledLoadItems);
+            Assert.False(view.CalledShowError);
+            Assert.Equal(eventCount, view.LastLoadedItems.Count);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItems_StartDateNoEndFilter_GetsAllItemsWithinTimeFrame()
+        {
+            //Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+                 (new DateTime(2019, 3, 1), 60.0, DefaultCategoryId, "March 1st 2019"),
+                (new DateTime(2025, 3, 1), 60.0, DefaultCategoryId, "March 1st 2025"),
+                (new DateTime(2025, 6, 20), 60.0, 2, "June 20th 2025"),
+                (new DateTime(2026, 3, 2), 60.0, DefaultCategoryId, "March 2nd 2026"),
+                (new DateTime(2027, 3, 3), 60.0, 2, "March 3rd 2027"),
+                (new DateTime(2025, 11, 12), 60.0, 2, "November 12th 2025"),
+            });
+
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+            int eventCount = 5;
+            DateTime start = new DateTime(2025, 1, 1);
+
+            //Act
+            presenter.LoadItems(start, null, false, DefaultCategoryId);
+
+            //Assert
+            Assert.True(view.CalledLoadItems);
+            Assert.False(view.CalledShowError);
+            Assert.Equal(eventCount, view.LastLoadedItems.Count);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItems_EndDateNoStartFilter_GetsAllItemsWithinTimeFrame()
+        {
+            //Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+                (new DateTime(2019, 3, 1), 60.0, DefaultCategoryId, "March 1st 2019"),
+                (new DateTime(2025, 3, 1), 60.0, DefaultCategoryId, "March 1st 2025"),
+                (new DateTime(2025, 6, 20), 60.0, 2, "June 20th 2025"),
+                (new DateTime(2026, 3, 2), 60.0, DefaultCategoryId, "March 2nd 2026"),
+                (new DateTime(2027, 3, 3), 60.0, 2, "March 3rd 2027"),
+                (new DateTime(2025, 11, 12), 60.0, 2, "November 12th 2025"),
+            });
+
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
+            int eventCount = 4;
+
+            DateTime end = new DateTime(2025, 12, 31);
+
+            //Act
+            presenter.LoadItems(null, end, false, DefaultCategoryId);
+
+            //Assert
+            Assert.True(view.CalledLoadItems);
+            Assert.False(view.CalledShowError);
+            Assert.Equal(eventCount, view.LastLoadedItems.Count);
+            Helper.Cleanup(db);
+        }
+
+        [Fact]
+        public void LoadItems_ItemsAreSortedByDate()
+        {
+            //Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+                (new DateTime(2025, 3, 1), 60.0, DefaultCategoryId, "March 1st 2025"),
+                (new DateTime(2025, 6, 20), 60.0, 2, "June 20th 2025"),
+                 (new DateTime(2019, 3, 1), 60.0, DefaultCategoryId, "March 1st 2019"),
+                (new DateTime(2026, 3, 2), 60.0, DefaultCategoryId, "March 2nd 2026"),
+                (new DateTime(2027, 3, 3), 60.0, 2, "March 3rd 2027"),
+                (new DateTime(2025, 11, 12), 60.0, 2, "November 12th 2025"),
+            });
+
+            //Arrange
+            var (sortedCalendar, dB) = Helper.CreateTempCalendar(new[]
+            {
+                 (new DateTime(2019, 3, 1), 60.0, DefaultCategoryId, "March 1st 2019"),
+                (new DateTime(2025, 3, 1), 60.0, DefaultCategoryId, "March 1st 2025"),
+                (new DateTime(2026, 3, 2), 60.0, DefaultCategoryId, "March 2nd 2026"),
+                (new DateTime(2025, 6, 20), 60.0, 2, "June 20th 2025"),
+                (new DateTime(2025, 11, 12), 60.0, 2, "November 12th 2025"),
+                (new DateTime(2027, 3, 3), 60.0, 2, "March 3rd 2027"),
+            });
+
+            var view1 = new FakeCalendarWindowView();
+            var view2 = new FakeCalendarWindowView();
+
+            var presenter1 = new CalendarWindowPresenter(view1, calendar);
+            var presenter2 = new CalendarWindowPresenter(view2, sortedCalendar);
+
+            int eventCount = 6;
+
+            DateTime end = new DateTime(2025, 12, 31);
+
+            //Act
+            presenter1.LoadItems();
+            presenter2.LoadItems();
+
+            //Assert
+            Assert.True(view1.CalledLoadItems);
+            Assert.False(view1.CalledShowError);
+            Assert.Equal(eventCount, view1.LastLoadedItems.Count);
+
+            int index = 0;
+            foreach (CalendarItem item in view1.LastLoadedItems)
+            {
+                Assert.Equal(view2.LastLoadedItems[index].ShortDescription, item.ShortDescription);
+                index++;
+            }
+
+            Helper.Cleanup(db);
+        }
 
 
-        //[Fact]
-        //public void DeleteEvent_SelectedEvent_IsSuccessfullyDeleted()
-        //{
-        //    //Arrange
-        //    var (calendar, db) = Helper.CreateTempCalendar(new[]
-        //    {
-        //        (new DateTime(CurrentYear, 9, 1, 0, 0, 0), 30.0, DefaultCategoryId, "First of September"),
-        //        (new DateTime(CurrentYear, 9, 2, 0, 0, 0), 30.0, DefaultCategoryId, "Second of September"),
-        //        (new DateTime(CurrentYear, 9, 3, 0, 0, 0), 30.0, DefaultCategoryId, "Third of September"),
+        [Fact]
+        public void DeleteEvent_SelectedEvent_IsSuccessfullyDeleted()
+        {
+            //Arrange
+            var (calendar, db) = Helper.CreateTempCalendar(new[]
+            {
+                (new DateTime(2025, 3, 1), 60.0, DefaultCategoryId, "March 1st"),
+                (new DateTime(2025, 3, 2), 60.0, DefaultCategoryId, "March 2nd"),
+                (new DateTime(2025, 3, 3), 60.0, DefaultCategoryId, "March 3nd"),
+            });
 
-        //    });
+            var view = new FakeCalendarWindowView();
+            var presenter = new CalendarWindowPresenter(view, calendar);
 
-        //    var view = new FakeCalendarWindowView();
-        //    var presenter = new CalendarWindowPresenter(view, calendar);
+            presenter.LoadItems();
+            int eventsCount = view.LastLoadedItems.Count;
+            CalendarItem itemToDelete = view.LastLoadedItems[0];
 
-        //    presenter.FilterByMonth("September");
-        //    int eventsCount = view.LastLoadedItems.Count;
-        //    CalendarItem itemToDelete = view.LastLoadedItems[0];
+            //Act
+            presenter.DeleteEvent(itemToDelete.EventID);
+
+            //Assert
+            Assert.Equal(eventsCount - 1, view.LastLoadedItems.Count);
+            Assert.False(view.CalledShowError);
+            Assert.DoesNotContain(itemToDelete, view.LastLoadedItems);
+            Helper.Cleanup(db);
+        }
 
 
-        //    //Act
-        //    presenter.DeleteEvent(itemToDelete.EventID);
 
-        //    //Assert
-        //    Assert.Equal(eventsCount - 1, view.LastLoadedItems.Count);
-        //    Assert.DoesNotContain(itemToDelete, view.LastLoadedItems);
-        //    Helper.Cleanup(db);
-        //}
 
         // -----------------------------------------------------------------------
         // LoadItemsByMonth 
