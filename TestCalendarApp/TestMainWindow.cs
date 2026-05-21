@@ -14,11 +14,13 @@ namespace TestCalendarApp
             public bool calledShowError;
             public bool calledOpenEventsWindow;
             public bool calledDisplayConfirmationMessage;
+            public string displayedMessage;
 
             //---- VIEW INTERFACE METHODS ----
             public void ShowError(string message)
             {
                 calledShowError = true;
+                displayedMessage = message;
             }
 
             public void OpenEventsWindow()
@@ -29,6 +31,7 @@ namespace TestCalendarApp
             public void DisplayConfirmationMessage(string message)
             {
                 calledDisplayConfirmationMessage = true;
+                displayedMessage = message;
             }
         }
         [Collection("Sequential")]
@@ -71,6 +74,7 @@ namespace TestCalendarApp
 
                 //Assert
                 Assert.True(view.calledDisplayConfirmationMessage);
+                Assert.Equal("Calendar has been successfully created.", view.displayedMessage);
                 Assert.True(view.calledOpenEventsWindow);
             }
 
@@ -92,6 +96,7 @@ namespace TestCalendarApp
 
                 //Assert
                 Assert.True(view.calledDisplayConfirmationMessage);
+                Assert.Equal("Calendar has been successfully imported.", view.displayedMessage);
                 Assert.True(view.calledOpenEventsWindow);
             }
 
@@ -111,6 +116,8 @@ namespace TestCalendarApp
 
                 //Assert
                 Assert.True(view.calledShowError);
+                Assert.Equal("Folder or/and file name cannot be accepted. Please try again.", view.displayedMessage);
+
             }
 
             [Fact]
@@ -129,6 +136,8 @@ namespace TestCalendarApp
 
                 //Assert
                 Assert.True(view.calledShowError);
+                Assert.Equal("You must provide a folder and file name.", view.displayedMessage);
+
             }
 
             [Fact]
