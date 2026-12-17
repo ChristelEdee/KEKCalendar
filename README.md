@@ -29,7 +29,3 @@ When the app opens, enter a folder name and a calendar name. The app creates or 
 - **C# and .NET 8** for the application
 - **WPF and XAML** for the desktop interface
 - **SQLite** for local calendar storage
-
-## My contribution
-
-I contributed to both the code and the interface design. I focused on what information should stand out at a glance and where someone would look first to find a date or event. Working in an Agile team gave me practice explaining my design choices and incorporating different perspectives on the same screen.
